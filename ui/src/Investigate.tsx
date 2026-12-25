@@ -20,7 +20,7 @@ export function Investigate({ choices, evidence, act, answer, secondsLeft }: Pro
       <div className="complaint">
         <h1 tabIndex={-1}>What broke the store?</h1>
         <blockquote>{choices.complaint}</blockquote>
-        <p className="quiet">The agent got exactly this message, and nothing else.</p>
+        <p className="quiet">The agent got the same message, the same lists and a short description of the store.</p>
       </div>
       <div className="columns">
         <div>
