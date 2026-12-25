@@ -10,7 +10,7 @@ from pathlib import Path
 import httpx
 from fastapi import FastAPI, HTTPException
 
-from investigator import instructions, investigation, recovery
+from investigator import instructions, investigation, recovery, visitor
 from investigator.gemini import GeminiChat
 from investigator.tools import Window
 
@@ -31,7 +31,8 @@ class Runs:
         self._model = model
         self._busy = threading.Lock()
 
-    def start(self):
+    def start(self, for_game=False):
+        """In a game the visitor chooses the fix, so the run ends with the answer."""
         if not self._busy.acquire(blocking=False):
             return None
         now = time.time()
@@ -39,6 +40,7 @@ class Runs:
             "id": datetime.fromtimestamp(now, UTC).strftime("%Y%m%d-%H%M%S"),
             "status": "investigating",
             "started_at": now,
+            "for_game": for_game,
             "provider": self._provider,
             "model": self._model,
             "instructions_version": instructions.version(),
@@ -53,6 +55,15 @@ class Runs:
         except FileNotFoundError:
             return None
 
+    def evidence(self, record):
+        return visitor.evidence(self._http, Window.ending(record["started_at"]))
+
+    def live(self, since):
+        return visitor.live(self._http, since)
+
+    def choices(self):
+        return {**visitor.choices(), "model": self._model}
+
     def _run(self, record):
         try:
             chat = PROVIDERS[self._provider](
@@ -61,7 +72,7 @@ class Runs:
             window = Window.ending(record["started_at"])
             investigation.investigate(chat, self._http, window, record, on_step=lambda: self._save(record))
             record["answered_at"] = time.time()
-            if record["outcome"] == "answered" and record["answer"]["fix"] != "none":
+            if not record["for_game"] and record["outcome"] == "answered" and record["answer"]["fix"] != "none":
                 self._follow_fix(record)
         except Exception as error:
             record["problem"] = f"{type(error).__name__}: {error}"
@@ -103,18 +114,33 @@ def create_app(runs):
     app = FastAPI(openapi_url=None)
 
     @app.post("/runs")
-    def start():
-        run_id = runs.start()
+    def start(for_game: bool = False):
+        run_id = runs.start(for_game)
         if run_id is None:
             raise HTTPException(409, "An investigation is already running or waiting for approval.")
         return {"id": run_id}
 
-    @app.get("/runs/{run_id}")
-    def read(run_id: str):
+    def saved_run(run_id):
         record = runs.read(run_id) if run_id.replace("-", "").isdigit() else None
         if record is None:
             raise HTTPException(404, "There is no such run.")
         return record
+
+    @app.get("/runs/{run_id}")
+    def read(run_id: str):
+        return saved_run(run_id)
+
+    @app.get("/runs/{run_id}/evidence")
+    def evidence(run_id: str):
+        return runs.evidence(saved_run(run_id))
+
+    @app.get("/store")
+    def store(since: float):
+        return runs.live(since)
+
+    @app.get("/choices")
+    def choices():
+        return runs.choices()
 
     return app
 

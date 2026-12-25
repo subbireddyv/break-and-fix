@@ -67,3 +67,13 @@ def test_a_failed_run_does_not_block_the_next_one(client, network):
 def test_a_run_id_cannot_name_another_file(client):
     assert client.get("/runs/..%2f..%2fetc%2fpasswd").status_code == 404
     assert client.get("/runs/passwd").status_code == 404
+
+
+def test_a_run_of_a_game_ends_with_the_answer(client, network):
+    network.model_replies = [saved_reply(SEARCH), saved_reply(("give_answer", answer()))]
+
+    record = wait_for(client, client.post("/runs?for_game=true").json()["id"], "finished")
+
+    assert record["answer"]["fix"] == "restore-payments-permissions"
+    assert "approve_before" not in record
+    assert "decision" not in record
