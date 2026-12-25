@@ -36,6 +36,10 @@ final class MonitoringApi {
         return get("http://localhost:3200/api/v2/traces/" + traceId);
     }
 
+    static String grafana(String path) {
+        return get("http://localhost:3000" + path);
+    }
+
     private static String encode(String value) {
         return URLEncoder.encode(value, StandardCharsets.UTF_8);
     }

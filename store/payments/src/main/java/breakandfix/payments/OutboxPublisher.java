@@ -6,6 +6,7 @@ import io.micrometer.observation.transport.ReceiverContext;
 import java.util.concurrent.ExecutionException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.NestedExceptionUtils;
 import org.springframework.kafka.KafkaException;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -45,7 +46,7 @@ class OutboxPublisher {
         } catch (ExecutionException | KafkaException e) {
             observation.error(e);
             log.warn("Could not publish to {} for order {}, will retry: {}",
-                    entry.topic(), entry.messageKey(), e.getMessage());
+                    entry.topic(), entry.messageKey(), NestedExceptionUtils.getMostSpecificCause(e).getMessage());
             return false;
         }
         outbox.delete(entry.id());

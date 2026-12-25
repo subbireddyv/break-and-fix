@@ -16,13 +16,14 @@ class MonitoringOutageTest {
 
     @AfterEach
     void startMonitoring() throws Exception {
-        Compose.run("up", "--detach", "--wait", "--no-recreate", "loki", "tempo", "prometheus", "kafka-exporter");
+        Compose.run("up", "--detach", "--wait", "--no-recreate",
+                "loki", "tempo", "prometheus", "kafka-exporter", "grafana");
     }
 
     @Test
     void orderIsConfirmedWhileMonitoringIsStopped() throws Exception {
         TestProduct product = TestProduct.withStock(10);
-        Compose.run("stop", "loki", "tempo", "prometheus", "kafka-exporter");
+        Compose.run("stop", "loki", "tempo", "prometheus", "kafka-exporter", "grafana");
 
         UUID orderId = orders.place(UUID.randomUUID().toString(), product.sku(), 3, "test-card").orderId();
 
