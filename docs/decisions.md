@@ -80,3 +80,36 @@ the trace id next to each log line, where it can still be searched.
 It shows metrics, logs and traces on one page. The page of Prometheus is lighter
 but shows only metrics. Visitors can look but not edit, and nothing else depends
 on Grafana.
+
+## The failures are real
+
+They use a real lock, a real missing permission and a real stopped reader, so the
+evidence is what such a problem would produce. The cost is a `controls` container
+that can log in to all three schemas. That is why it opens no port.
+
+A missing index was tried first for the slow query. Even with millions of rows the
+query stayed too fast to notice, so a lock is used instead.
+
+## The agent must never reach the controls or the internal ports
+
+The agent may only read Prometheus, Loki and Tempo. If it could reach the
+`controls` container or port 9000 of a service, it could look up the failure or
+change the store without approval. The agent must therefore run in a Docker network
+that contains neither, and must not get access to Docker. Its approved fixes need a
+separate path that a person has to confirm.
+
+## Some Kafka messages and one metric are hidden
+
+The Kafka libraries log "Consumer stopped" and "sending LeaveGroup request" when a
+reader stops, and the metric `spring_kafka_container` counts it. Both state the
+cause of one failure directly, so there would be nothing left to work out.
+
+The libraries `org.apache.kafka` and `org.springframework.kafka` therefore log only
+warnings and errors, and the metric is switched off. This applies to all three
+services at all times, so the change itself is not a clue. The real evidence stays:
+messages pile up and one reader is missing.
+
+## A failure starts only after 60 seconds of normal orders
+
+The charts then show a clear before and after. It makes the failure tests slow, so
+they have their own command.

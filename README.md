@@ -1,8 +1,8 @@
 # Break and Fix
 
 A small online store that will be broken on purpose, so that a visitor and an AI
-agent can both look for the cause. The store and its monitoring exist so far. The
-failures, the agent and the game page are not built yet.
+agent can both look for the cause. The store, its monitoring and the first three
+failures exist so far. The agent and the game page are not built yet.
 
 ## What it does
 
@@ -18,7 +18,7 @@ The order ends as `CONFIRMED` or `REJECTED`.
 ## Requirements
 
 - Docker Desktop with at least 6 GB of memory. The containers are limited to about
-  4.8 GB in total.
+  4.9 GB in total.
 - Java 21, only to run the tests
 - Free ports: 3000, 3100, 3200, 5432, 8081, 8082, 8083, 9090 and 9092
 
@@ -73,15 +73,65 @@ Invoke-RestMethod "http://localhost:3200/api/v2/traces/$traceId" | ConvertTo-Jso
 
 Logs, metrics and traces are deleted after about 24 hours.
 
+## Break it
+
+Start a failure. This also starts a small flow of orders if it is not running, and
+waits until it has run normally for 60 seconds:
+
+```powershell
+docker compose exec controls faults start slow-query
+```
+
+The other failures are `payment-errors` and `consumer-stopped`. Watch the dashboard,
+then repair everything:
+
+```powershell
+docker compose exec controls faults reset
+```
+
+A failure also ends by itself after 5 minutes. The orders keep flowing after a
+reset, so that the recovery is visible. To control them and to see what is active:
+
+```powershell
+docker compose exec controls faults orders start
+docker compose exec controls faults orders stop
+docker compose exec controls faults status
+```
+
+The flow places one order per second and stops after an hour. After 15 minutes its
+finished orders are deleted and their stock is returned. Other orders are never
+deleted.
+
+[docs/failures.md](docs/failures.md) explains each failure and gives the answers.
+
+### What is hidden
+
+Two things would give away that a Kafka reader was stopped, so they are switched off
+in all three services:
+
+- Log messages of the Kafka libraries below warning level. Among them are
+  "Consumer stopped" and "sending LeaveGroup request".
+- The metric `spring_kafka_container`, which counts started and stopped readers.
+
+Warnings and errors of these libraries are still logged.
+
 ## Test it
 
 The tests run against the started store. Some of them stop containers or make a
-service fail for a few seconds, so do not use the store while they run. Change the path if your Java 21
+service fail for a few seconds, so stop the order flow and do not use the store
+while they run. Change the path if your Java 21
 is somewhere else. The setting lasts until you close the window.
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot'
 .\store\mvnw.cmd -f store\pom.xml test
+```
+
+This takes about a minute. The failures have their own tests, which start and reset
+each one five times and take about 25 minutes:
+
+```powershell
+.\store\mvnw.cmd -f store\pom.xml test -Pfailures
 ```
 
 ## Stop it
