@@ -98,6 +98,52 @@ change the store without approval. The agent must therefore run in a Docker netw
 that contains neither, and must not get access to Docker. Its approved fixes need a
 separate path that a person has to confirm.
 
+## The agent has no internet access
+
+Containers can reach the ports that Docker Desktop opens on the laptop, PostgreSQL and
+Kafka among them. An agent with internet access would have that way around its network.
+So it runs in an internal network, and a small nginx container passes its requests on to
+Gemini. That container also adds the API key, so the agent does not have the key. The cost
+is one more container.
+
+A test tries all these addresses from inside the agent container.
+
+One gap is left. Loki and Tempo accept new data on the same ports that answer queries.
+The tools of the agent only send read requests, but the network does not enforce it. A
+proxy that lets only reads through would close this gap.
+
+## The model never writes a query
+
+It chooses a metric by name, or a service and a text to search for. Free queries would let
+it look at more, but every query would have to be checked. The cost is that it cannot ask
+a question nobody thought of.
+
+## Answers come from fixed lists
+
+This makes answers easy to compare and keeps the fixes safe. It is also easier than
+finding a cause without a list, and the published results say so. The agent also names the
+service, because "slow database queries" alone would be right for the wrong service. Both lists have entries
+that do not fit any of the current failures.
+
+## Evidence has to be quoted
+
+A model can describe data that it never saw. A quote can be checked by a simple program.
+This proves that the text is real, not that the conclusion is right.
+
+## Approval happens in a different container
+
+The agent can only write down a suggestion. `fixes` holds the list of possible changes and
+the database passwords, and the agent has no network connection to it. A mistake in the
+agent, or a model that obeys a planted log line, therefore cannot run a fix.
+
+## A failure that ends by itself does not count as repaired
+
+Failures end after five minutes. The evaluation asks the controls whether the failure was
+still active when the store recovered. Only then did the fix do it.
+
+For this, the lock of the slow query no longer comes back after someone ends its session.
+Before, the right fix would have helped for only one second.
+
 ## Some Kafka messages and one metric are hidden
 
 The Kafka libraries log "Consumer stopped" and "sending LeaveGroup request" when a

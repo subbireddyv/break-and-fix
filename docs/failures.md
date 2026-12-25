@@ -34,6 +34,17 @@ visible in the logs, but an answer without it is also correct.
 | Kafka readers | Normal | Normal | `inventory` drops from 2 to 1 |
 | Traces | One long update of the stock | Failed payment steps, repeated every second | End after `order-placed send` |
 
+## Fixes
+
+| Failure | Fix that repairs it |
+|---|---|
+| `slow-query` | `end-blocking-sessions` |
+| `payment-errors` | `restore-payments-permissions` |
+| `consumer-stopped` | `start-inventory-reader` |
+
+`refresh-stock-statistics`, `renew-orders-connections` and `renew-payments-connections` do
+no harm and repair none of these three.
+
 ## Limits
 
 - Only one failure can be active. It starts only after the order flow has run

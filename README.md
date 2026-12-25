@@ -1,8 +1,8 @@
 # Break and Fix
 
 A small online store that will be broken on purpose, so that a visitor and an AI
-agent can both look for the cause. The store, its monitoring and the first three
-failures exist so far. The agent and the game page are not built yet.
+agent can both look for the cause. The store, its monitoring, the first three
+failures and the agent exist so far. The game page is not built yet.
 
 ## What it does
 
@@ -18,8 +18,10 @@ The order ends as `CONFIRMED` or `REJECTED`.
 ## Requirements
 
 - Docker Desktop with at least 6 GB of memory. The containers are limited to about
-  4.9 GB in total.
+  5.2 GB in total.
 - Java 21, only to run the tests
+- A free Gemini API key, only for the agent
+- Python 3, only to repeat the evaluation
 - Free ports: 3000, 3100, 3200, 5432, 8081, 8082, 8083, 9090 and 9092
 
 ## Run it
@@ -104,6 +106,46 @@ deleted.
 
 [docs/failures.md](docs/failures.md) explains each failure and gives the answers.
 
+## Let the agent investigate
+
+Put your key into `.env` as `LLM_API_KEY` and run `docker compose up --detach --wait`
+again. The free tier is enough. Google may use what is sent on the free tier to
+improve its products, so the agent sends only the pretend data of this store.
+
+Start a failure, wait about 45 seconds, and then run:
+
+```powershell
+docker compose exec agent investigate
+```
+
+The agent reads metrics, logs and traces. It answers with a cause and a service from
+fixed lists, the evidence, how confident it is, and one fix from a fixed list. It may also say that
+it is not sure. Nothing is changed yet. To decide about the fix, open a second window
+and run the command that the first one shows:
+
+```powershell
+docker compose exec fixes approve <run id>
+```
+
+It shows the fix and asks you to type `yes`. The first window then says whether the
+store recovered. You have two minutes to decide, and a failure ends by itself after
+five minutes.
+
+To see everything the model is told:
+
+```powershell
+docker compose exec agent investigate --instructions
+```
+
+[evals/summary.md](evals/summary.md) lists every saved run with the real model,
+including wrong ones. An answer counts as correct only when both the cause and the
+service are right. To add more runs, which takes about 6 minutes each:
+
+```powershell
+python evals\run.py slow-query payment-errors consumer-stopped --rounds 1
+python evals\summary.py
+```
+
 ### What is hidden
 
 Two things would give away that a Kafka reader was stopped, so they are switched off
@@ -127,11 +169,20 @@ $env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot'
 .\store\mvnw.cmd -f store\pom.xml test
 ```
 
-This takes about a minute. The failures have their own tests, which start and reset
-each one five times and take about 25 minutes:
+This takes about a minute. The failures and fixes have their own tests, which start and
+reset each failure several times and take about 30 minutes:
 
 ```powershell
 .\store\mvnw.cmd -f store\pom.xml test -Pfailures
+```
+
+The agent, the approval of fixes and the evaluation have tests that need neither the
+store nor the model. They use saved model answers and run without a network:
+
+```powershell
+docker build --quiet --target test --tag agent-test agent; docker run --rm --network none agent-test
+docker build --quiet --target test --tag fixes-test fixes; docker run --rm --network none fixes-test
+python -m unittest discover evals\tests
 ```
 
 ## Stop it
@@ -160,4 +211,9 @@ See [docs/architecture.md](docs/architecture.md) for the order flow and
 - If a service crashes, its last log lines may be missing from Loki. They are still
   in `docker compose logs`.
 - There is no login. Ports are open only to the local machine.
+- The evidence of the agent is checked for being real, not for proving the cause.
+- The agent cannot tell a fix that worked from a failure that ended by itself at the
+  same moment. The evaluation can, because it asks the controls afterwards.
+- Loki and Tempo accept new data without a login, and the agent's container can reach
+  them. Its tools only read, but the network alone would not stop it from writing.
 - Tests add their own products and orders to the database and leave them there.

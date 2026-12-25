@@ -84,6 +84,47 @@ store. Port 9000 serves health, metrics and, in `inventory`, a switch that stops
 starts a Kafka reader. Compose does not publish port 9000, so it can be reached
 only from other containers.
 
+## Agent
+
+| Container | What it does | Can reach |
+|---|---|---|
+| `agent` | Asks the model, runs its tools, checks the evidence and the recovery | Prometheus, Loki, Tempo, `model-gateway` |
+| `model-gateway` | Adds the API key and passes requests for one model to Gemini | The internet |
+| `fixes` | Runs a fix after a person approved it | PostgreSQL, the internal port of `inventory` |
+
+None of them publishes a port. `agent` is only in the Docker network `evidence`, which
+has no way out to the internet or to the laptop. `agent` and `fixes` share no network.
+They exchange files on two Docker volumes, and each can write to only one of them.
+
+### One investigation
+
+1. `investigate` starts a run. Its tools see the four minutes before that moment.
+2. The model gets the instructions, the same complaint every time, and four tools:
+   `read_metric`, `search_logs`, `find_traces` and `read_trace`. It chooses from fixed
+   values. The program builds each query itself.
+3. The model ends with `give_answer`: a cause, the service that has it, the confidence, the
+   evidence and a fix. Each piece of evidence names a tool result and
+   quotes it. A quote that is not in that result is removed and counted. If none is
+   left, the answer becomes "not sure".
+4. `fixes` accepts a decision only for a run that is waiting, for the fix that the run
+   suggested, within two minutes, and once.
+5. After an approved fix the agent reads the metrics for up to 90 seconds. The store has
+   recovered when orders finish, at most five messages wait, no message fails and
+   messages are handled in under a second, twice in a row.
+
+### Limits of a run
+
+| Limit | Value |
+|---|---|
+| Requests to the model, repeated ones included | 10 |
+| Tool calls | 12 |
+| Time until the answer | 120 seconds |
+| Text of one tool result | 8,000 characters |
+| Log lines, traces, steps of a trace | 40, 10, 60 |
+
+The last two requests and the last 30 seconds allow only an answer. A run also ends
+when the free limit is reached. Every end is saved with its reason.
+
 ## Controls
 
 The `controls` container breaks and repairs the store and runs the order flow. The
