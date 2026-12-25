@@ -136,7 +136,7 @@ class FailureTest {
 
     private static void assertAnotherFailureIsRefused() throws Exception {
         for (String failure : EXPECTED_CLUES.keySet()) {
-            Controls.Result result = Controls.tryFaults("start", failure);
+            Container.Result result = Controls.tryFaults("start", failure);
             assertThat(result.exitValue()).isNotZero();
             assertThat(result.output()).contains("already active");
         }
