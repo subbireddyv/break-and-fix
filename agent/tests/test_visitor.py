@@ -22,6 +22,14 @@ def step(name, start, milliseconds, query=None, error=None):
             "endTimeUnixNano": str(int(start * 1e9) + milliseconds * 1_000_000), "durationNanos": milliseconds * 1_000_000}
 
 
+def found(step):
+    """The same step in the form of a search result, where everything that was asked for is an attribute."""
+    status = step["status"]
+    extra = {"service.name": "orders", "status": "error" if status else "unset", "statusMessage": status.get("message", "")}
+    attributes = [{"key": key, "value": {"stringValue": value}} for key, value in extra.items()]
+    return {**step, "attributes": step["attributes"] + attributes}
+
+
 STEPS = [step("before", OUTSIDE, 1), step("save", START + 7, 40, query="update  stock"),
          step("charge", START + 9, 12, error="not allowed")]
 
@@ -37,7 +45,7 @@ def monitoring(request):
         values = [[START + n * 10, "NaN" if n == 3 else str(n / 7)] for n in range(25) if n != 5]
         return {"data": {"result": [{"metric": {"service": "orders"}, "values": values}]}}
     if path == "/api/search":
-        return {"traces": [{"traceID": TRACE.lstrip("0"), "spanSets": [{"spans": STEPS}]}]}
+        return {"traces": [{"traceID": TRACE.lstrip("0"), "spanSets": [{"spans": [found(one) for one in STEPS]}]}]}
     if "/traces/" in path:
         resource = {"attributes": [{"key": "service.name", "value": {"stringValue": "orders"}}]}
         return {"trace": {"resourceSpans": [{"resource": resource, "scopeSpans": [{"spans": STEPS}]}]}}

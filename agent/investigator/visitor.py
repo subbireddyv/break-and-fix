@@ -4,7 +4,6 @@ The model asks for one thing at a time and gets text. The visitor gets everythin
 """
 
 import time
-from concurrent.futures import ThreadPoolExecutor
 
 from investigator import recovery, tools
 from investigator.choices import CAUSES, CONFIDENCE, FIXES, NO_FIX, NO_PROBLEM, NO_SERVICE, NOT_SURE
@@ -13,7 +12,8 @@ from investigator.tools import METRICS, SERVICES, Window
 
 MAX_LOG_LINES = 5000
 MAX_TRACES = 1000
-READERS = 8
+# As many as Tempo allows in infra/tempo/tempo.yaml.
+MAX_TRACE_STEPS = 1000
 # Enough to show whether the store recovers.
 LIVE_METRICS = ("kafka_messages_waiting", "message_rate", "message_errors", "message_time")
 MAX_LIVE_SECONDS = 15 * 60
@@ -35,18 +35,14 @@ def choices():
 
 
 def evidence(http, window):
-    lines = _log_lines(http, window)
-    trace_ids = {line[4] for line in lines if line[4]} | _traces_found(http, window)
-    with ThreadPoolExecutor(READERS) as pool:
-        traces = pool.map(lambda trace_id: _trace(http, window, trace_id), sorted(trace_ids))
     return {
         "start": window.start,
         "end": window.end,
         "metrics": [_metric(http, window, name) for name in METRICS],
         # Each line: milliseconds, service, level, text, trace id.
-        "logs": lines,
+        "logs": _log_lines(http, window),
         # Each step: milliseconds, service, name, duration in milliseconds, query, error.
-        "traces": sorted((trace for trace in traces if trace["steps"]), key=lambda trace: trace["steps"][0][0]),
+        "traces": _traces(http, window),
     }
 
 
@@ -93,28 +89,34 @@ def _log_lines(http, window):
     return [[_milliseconds(nanoseconds), *rest] for nanoseconds, *rest in sorted(lines, key=lambda line: line[0])]
 
 
-def _traces_found(http, window):
-    params = {"q": "{ duration >= 0ms }", "start": int(window.start), "end": int(window.end) + 1, "limit": MAX_TRACES}
-    return {trace["traceID"].zfill(32) for trace in tools._get(http, f"{tools.TEMPO}/api/search", params).get("traces", [])}
+def _traces(http, window):
+    """One search for all steps. Reading the traces one by one made Tempo use more memory than it may."""
+    params = {
+        "q": "{ duration >= 0ms } | select(name, resource.service.name, status, statusMessage, span.\"jdbc.query[0]\")",
+        "start": int(window.start),
+        "end": int(window.end) + 1,
+        "limit": MAX_TRACES,
+        "spss": MAX_TRACE_STEPS,
+    }
+    traces = []
+    for trace in tools._get(http, f"{tools.TEMPO}/api/search", params).get("traces", []):
+        # Tempo also returns steps from outside the requested time.
+        steps = [_step(step) for group in trace.get("spanSets", []) for step in group["spans"]
+                 if window.contains(int(step["startTimeUnixNano"]) / 1e9)]
+        if steps:
+            # A step that contains others starts first or takes longer.
+            traces.append({"id": trace["traceID"].zfill(32), "steps": sorted(steps, key=lambda step: (step[0], -step[3]))})
+    return sorted(traces, key=lambda trace: trace["steps"][0][0])
 
 
-def _trace(http, window, trace_id):
-    trace = tools._get(http, f"{tools.TEMPO}/api/v2/traces/{trace_id}").get("trace") or {}
-    steps = []
-    for resource in trace.get("resourceSpans", []):
-        service = tools._attributes(resource["resource"]).get("service.name")
-        for scope in resource["scopeSpans"]:
-            steps += [_step(service, step) for step in scope["spans"]
-                      if window.contains(int(step["startTimeUnixNano"]) / 1e9)]
-    return {"id": trace_id, "steps": sorted(steps, key=lambda step: (step[0], -step[3]))}
-
-
-def _step(service, step):
-    query = tools._attributes(step).get("jdbc.query[0]", "")
-    failed = step.get("status", {}).get("code") == "STATUS_CODE_ERROR"
-    start, end = int(step["startTimeUnixNano"]), int(step["endTimeUnixNano"])
+def _step(step):
+    attributes = tools._attributes(step)
+    query, error = attributes.get("jdbc.query[0]", ""), attributes.get("statusMessage") or "no message"
     return [
-        _milliseconds(start), service, step["name"], round((end - start) / 1e6, 3),
+        _milliseconds(int(step["startTimeUnixNano"])),
+        attributes.get("service.name"),
+        step.get("name") or attributes.get("name", "step"),
+        round(int(step["durationNanos"]) / 1e6, 3),
         " ".join(query.split())[:tools.MAX_LINE_CHARACTERS] or None,
-        " ".join(step["status"].get("message", "no message").split())[:tools.MAX_LINE_CHARACTERS] if failed else None,
+        " ".join(error.split())[:tools.MAX_LINE_CHARACTERS] if attributes.get("status") == "error" else None,
     ]

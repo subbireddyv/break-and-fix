@@ -8,9 +8,12 @@ distributor:
         http:
           endpoint: 0.0.0.0:4318
 
-# By default a search leaves out the last 30 seconds.
+# By default a search leaves out the last 30 seconds, and returns at most 100 steps of a trace. The game reads all traces
+# of a round with one search, and an order that is retried every second has more steps than that.
 query_frontend:
   query_end_cutoff: 1s
+  search:
+    max_spans_per_span_set: 1000
 
 storage:
   trace:
