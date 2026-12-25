@@ -632,7 +632,7 @@
       "gridPos": {
         "x": 0,
         "y": 16,
-        "w": 6,
+        "w": 5,
         "h": 7
       },
       "datasource": {
@@ -724,9 +724,9 @@
       "title": "Kafka messages waiting to be read",
       "description": "Grouped by the service that should read them.",
       "gridPos": {
-        "x": 6,
+        "x": 5,
         "y": 16,
-        "w": 6,
+        "w": 5,
         "h": 7
       },
       "datasource": {
@@ -813,14 +813,108 @@
       }
     },
     {
+      "id": 17,
+      "type": "timeseries",
+      "title": "Kafka readers",
+      "description": "Connections that read messages, grouped by service.",
+      "gridPos": {
+        "x": 10,
+        "y": 16,
+        "w": 5,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (consumergroup) (kafka_consumergroup_members)",
+          "legendFormat": "{{consumergroup}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^orders.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^inventory.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^payments.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
       "id": 11,
       "type": "timeseries",
       "title": "Database connections in use",
       "description": "Each service may use up to 10 at a time.",
       "gridPos": {
-        "x": 12,
+        "x": 15,
         "y": 16,
-        "w": 6,
+        "w": 5,
         "h": 7
       },
       "datasource": {
@@ -921,9 +1015,9 @@
       "title": "Java memory in use",
       "description": "Heap and other memory managed by Java.",
       "gridPos": {
-        "x": 18,
+        "x": 20,
         "y": 16,
-        "w": 6,
+        "w": 4,
         "h": 7
       },
       "datasource": {

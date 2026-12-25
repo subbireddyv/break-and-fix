@@ -3,12 +3,16 @@
 import json
 import socket
 import sys
+import time
 
 from controls.daemon import SOCKET
 
 USAGE = """Usage:
+  faults start slow-query | payment-errors | consumer-stopped [--seconds N]
+  faults reset
   faults status
   faults orders start | stop | clean"""
+MAX_WAIT_SECONDS = 5 * 60
 
 
 def send(command):
@@ -24,6 +28,13 @@ def main():
         print(USAGE)
         return
     reply = send(command)
+    give_up_at = time.time() + MAX_WAIT_SECONDS
+    while "wait" in reply:
+        if time.time() > give_up_at:
+            sys.exit("Orders are not flowing normally, so no failure was started.")
+        print(f"Waiting for {reply['wait']:.0f} more seconds of normal orders...", flush=True)
+        time.sleep(min(10, max(1, reply["wait"])))
+        reply = send(command)
     if "error" in reply:
         sys.exit(reply["error"])
     print(reply.get("message") or json.dumps(reply))

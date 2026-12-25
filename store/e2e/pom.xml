@@ -12,6 +12,22 @@
   <artifactId>e2e</artifactId>
   <description>Tests that run against the store started by Docker Compose</description>
 
+  <properties>
+    <!-- The failure tests take long, so they run only with -Pfailures. -->
+    <groups/>
+    <excludedGroups>failures</excludedGroups>
+  </properties>
+
+  <profiles>
+    <profile>
+      <id>failures</id>
+      <properties>
+        <groups>failures</groups>
+        <excludedGroups/>
+      </properties>
+    </profile>
+  </profiles>
+
   <dependencies>
     <dependency>
       <groupId>org.springframework.boot</groupId>

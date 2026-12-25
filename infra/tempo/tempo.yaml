@@ -8,6 +8,10 @@ distributor:
         http:
           endpoint: 0.0.0.0:4318
 
+# By default a search leaves out the last 30 seconds.
+query_frontend:
+  query_end_cutoff: 1s
+
 storage:
   trace:
     backend: local
@@ -15,6 +19,12 @@ storage:
       path: /var/tempo/wal
     local:
       path: /var/tempo/blocks
+
+# A search finds a trace only after it has been quiet for the idle time, or open for the live time. An order that is
+# retried every second is never quiet.
+live_store:
+  max_trace_idle: 2s
+  max_trace_live: 5s
 
 # The scheduler decides which traces are old enough to delete and the worker deletes them.
 backend_scheduler:

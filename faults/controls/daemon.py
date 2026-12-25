@@ -12,11 +12,14 @@ import threading
 import time
 
 from controls import cleanup
+from controls.failures import FAILURES
 from controls.orders import OrderFlow
 from controls.state import State
 
 SOCKET = "/tmp/controls.sock"
 CLEANUP_INTERVAL_SECONDS = 30
+MAX_FAILURE_SECONDS = 5 * 60
+NORMAL_SECONDS_BEFORE_FAILURE = 60
 
 
 class Refused(Exception):
@@ -30,6 +33,11 @@ class Controls:
         # Held while a failure starts or resets and while orders are deleted, so the two never overlap.
         self._lock = threading.RLock()
 
+    def recover(self):
+        """Undoes a failure that was active when this program last ended."""
+        if self._state.get("failure") is not None:
+            self._reset()
+
     def run_in_background(self):
         threading.Thread(target=self._orders.run, daemon=True).start()
         threading.Thread(target=self._upkeep, daemon=True).start()
@@ -38,6 +46,13 @@ class Controls:
         match command:
             case ["status"]:
                 return self._status()
+            case ["start", name]:
+                return self._start(name, MAX_FAILURE_SECONDS)
+            case ["start", name, "--seconds", seconds]:
+                return self._start(name, min(int(seconds), MAX_FAILURE_SECONDS))
+            case ["reset"]:
+                self._reset()
+                return {"message": "Everything is back to normal. Waiting orders will now finish."}
             case ["orders", "start"]:
                 self._orders.start()
                 return {"message": "Orders are flowing. They stop by themselves after one hour."}
@@ -48,8 +63,49 @@ class Controls:
                 return {"message": f"Deleted {self._clean(0)} finished orders made by the order flow."}
         raise Refused(f"Unknown command: {' '.join(command)}")
 
+    def _start(self, name, seconds):
+        if name not in FAILURES:
+            raise Refused(f"Unknown failure: {name}. Choose one of: {', '.join(FAILURES)}")
+        with self._lock:
+            if self._state.get("failure") is not None:
+                raise Refused("A failure is already active. Reset it first.")
+            self._orders.start()
+            wait = NORMAL_SECONDS_BEFORE_FAILURE - self._orders.normal_seconds()
+            if wait > 0:
+                return {"wait": wait}
+            # Saved before anything breaks, so a crash at any point still leads to a reset.
+            self._state.set("failure", {"name": name, "ends_at": time.time() + seconds})
+            try:
+                FAILURES[name].start(seconds)
+            except Exception:
+                self._reset()
+                raise
+        return {"message": f"Started {name}. It resets by itself after {seconds} seconds."}
+
+    def _reset(self):
+        with self._lock:
+            problems = []
+            for name, failure in FAILURES.items():
+                try:
+                    failure.undo()
+                except Exception as error:
+                    problems.append(f"{name}: {error}")
+            if problems:
+                # The failure stays recorded as overdue, so the upkeep tries again every second.
+                self._state.set("failure", {"name": "unfinished reset", "ends_at": 0})
+                raise Refused(f"The reset is not finished and will be tried again. {'; '.join(problems)}")
+            self._state.set("failure", None)
+
+    def _reset_when_overdue(self):
+        failure = self._state.get("failure")
+        if failure is not None and time.time() >= failure["ends_at"]:
+            self._reset()
+
     def _status(self):
+        failure = self._state.get("failure")
         return {
+            "failure": failure and failure["name"],
+            "seconds_left": failure and max(0, int(failure["ends_at"] - time.time())),
             "orders": "running" if self._orders.running() else "stopped",
             "normal_seconds": int(self._orders.normal_seconds()),
         }
@@ -64,6 +120,7 @@ class Controls:
         next_cleanup = 0
         while True:
             time.sleep(1)
+            _log_errors(self._reset_when_overdue)
             _log_errors(self._orders.check)
             if time.time() >= next_cleanup and self._state.get("failure") is None:
                 next_cleanup = time.time() + CLEANUP_INTERVAL_SECONDS
@@ -95,12 +152,16 @@ def _request_handler(controls):
 def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     controls = Controls(State("/state/state.json"))
+    _log_errors(controls.recover)
     controls.run_in_background()
     if os.path.exists(SOCKET):
         os.remove(SOCKET)
     with socketserver.ThreadingUnixStreamServer(SOCKET, _request_handler(controls)) as server:
         server.daemon_threads = True
-        server.serve_forever()
+        try:
+            server.serve_forever()
+        finally:
+            _log_errors(controls.recover)
 
 
 if __name__ == "__main__":

@@ -52,9 +52,13 @@ record TestTrace(String traceId, String rootSpanId) {
         return "00-" + traceId + "-" + rootSpanId + "-01";
     }
 
+    List<String> steps() {
+        return spans().stream().map(span -> span.service() + ": " + span.name()).toList();
+    }
+
     void assertComplete(List<String> expectedSteps) {
+        assertThat(steps()).containsAll(expectedSteps);
         List<Span> spans = spans();
-        assertThat(spans).extracting(span -> span.service() + ": " + span.name()).containsAll(expectedSteps);
 
         List<String> knownIds = new ArrayList<>(spans.stream().map(Span::id).toList());
         // Tempo returns ids in base64.
