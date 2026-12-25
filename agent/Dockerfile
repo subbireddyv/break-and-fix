@@ -5,10 +5,10 @@ RUN pip install --no-cache-dir --disable-pip-version-check --root-user-action=ig
 COPY investigator investigator
 RUN printf '#!/bin/sh\nexec python -m investigator.cli "$@"\n' > /usr/local/bin/investigate \
     && chmod 755 /usr/local/bin/investigate \
-    && install -d -o nobody /runs
+    && install -d -o nobody /runs /run/agent
 USER nobody
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
-CMD ["uvicorn", "investigator.server:app", "--factory", "--uds", "/tmp/agent.sock", "--no-access-log"]
+CMD ["uvicorn", "investigator.server:app", "--factory", "--uds", "/run/agent/agent.sock", "--no-access-log"]
 
 FROM app AS test
 USER root

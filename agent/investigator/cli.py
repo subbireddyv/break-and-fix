@@ -9,7 +9,7 @@ import httpx
 from investigator import instructions
 from investigator.choices import CAUSES, FIXES, NO_FIX, NOT_SURE
 
-SOCKET = "/tmp/agent.sock"
+SOCKET = "/run/agent/agent.sock"
 USAGE = """Usage:
   investigate                 Start an investigation
   investigate --instructions  Show everything the model is told

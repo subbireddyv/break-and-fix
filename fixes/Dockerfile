@@ -5,10 +5,10 @@ RUN pip install --no-cache-dir --disable-pip-version-check --root-user-action=ig
 COPY fixes fixes
 RUN printf '#!/bin/sh\nexec python -m fixes.cli "$@"\n' > /usr/local/bin/approve \
     && chmod 755 /usr/local/bin/approve \
-    && install -d -o nobody /decisions
+    && install -d -o nobody /decisions /run/fixes
 USER nobody
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
-CMD ["uvicorn", "fixes.server:create_app", "--factory", "--uds", "/tmp/fixes.sock", "--no-access-log"]
+CMD ["uvicorn", "fixes.server:create_app", "--factory", "--uds", "/run/fixes/fixes.sock", "--no-access-log"]
 
 FROM app AS test
 USER root

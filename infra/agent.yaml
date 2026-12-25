@@ -9,9 +9,10 @@ services:
     volumes:
       - agent-runs:/runs
       - fix-decisions:/decisions:ro
+      - agent-socket:/run/agent
     init: true
     healthcheck:
-      test: ["CMD", "python", "-c", "import socket; socket.socket(socket.AF_UNIX).connect('/tmp/agent.sock')"]
+      test: ["CMD", "python", "-c", "import socket; socket.socket(socket.AF_UNIX).connect('/run/agent/agent.sock')"]
       interval: 5s
       timeout: 3s
       retries: 12
@@ -22,7 +23,7 @@ services:
         max-file: "3"
     mem_limit: 128m
 
-  # Changes the store, but only after a person approved it with a command in this container. It opens no port.
+  # Changes the store, but only after a person approved it, with a command in this container or in the game. It opens no port.
   fixes:
     build: ../fixes
     environment:
@@ -32,9 +33,11 @@ services:
     volumes:
       - agent-runs:/runs:ro
       - fix-decisions:/decisions
+      # Never mounted into the agent.
+      - fixes-socket:/run/fixes
     init: true
     healthcheck:
-      test: ["CMD", "python", "-c", "import socket; socket.socket(socket.AF_UNIX).connect('/tmp/fixes.sock')"]
+      test: ["CMD", "python", "-c", "import socket; socket.socket(socket.AF_UNIX).connect('/run/fixes/fixes.sock')"]
       interval: 5s
       timeout: 3s
       retries: 12
@@ -67,4 +70,6 @@ networks:
 
 volumes:
   agent-runs:
+  agent-socket:
+  fixes-socket:
   fix-decisions:

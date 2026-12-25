@@ -4,7 +4,7 @@ import sys
 
 import httpx
 
-SOCKET = "/tmp/fixes.sock"
+SOCKET = "/run/fixes/fixes.sock"
 USAGE = """Usage:
   approve RUN           Show the suggested fix of a run and decide about it
   approve RUN --script  Approve without a question. Only for the test runs, which record this."""
