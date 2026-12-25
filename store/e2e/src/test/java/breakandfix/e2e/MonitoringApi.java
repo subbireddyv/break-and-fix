@@ -24,6 +24,14 @@ final class MonitoringApi {
         return get("http://localhost:9090/api/v1/query?query=" + encode(promQl));
     }
 
+    static String queryLogs(String logQl) {
+        return get("http://localhost:3100/loki/api/v1/query_range?limit=1000&query=" + encode(logQl));
+    }
+
+    static String logLabels() {
+        return get("http://localhost:3100/loki/api/v1/labels");
+    }
+
     static String trace(String traceId) {
         return get("http://localhost:3200/api/v2/traces/" + traceId);
     }

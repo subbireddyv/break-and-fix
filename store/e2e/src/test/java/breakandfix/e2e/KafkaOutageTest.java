@@ -42,6 +42,7 @@ class KafkaOutageTest {
         assertThat(waitingMessages(placed.orderId())).isZero();
         assertThat(product.available()).isEqualTo(7);
         await().atMost(MonitoringApi.FRESHNESS).untilAsserted(() -> trace.assertComplete(TestTrace.CONFIRMED_ORDER));
+        StoreLogs.mentioning(placed.orderId()).assertAllHaveTraceId(trace.traceId());
     }
 
     private static long waitingMessages(UUID orderId) {

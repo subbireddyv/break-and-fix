@@ -24,6 +24,18 @@ services:
         max-file: "3"
     mem_limit: 384m
 
+  # This image has no shell or health command, so Docker can only show it as running.
+  loki:
+    image: grafana/loki:3.7.11
+    command: ["-config.file=/etc/loki/loki.yaml"]
+    ports:
+      - "127.0.0.1:3100:3100"
+    volumes:
+      - ./loki:/etc/loki:ro
+      - loki-data:/loki
+    logging: *logging
+    mem_limit: 384m
+
   tempo:
     image: grafana/tempo:3.1.2
     command: ["-target=all", "-config.file=/etc/tempo/tempo.yaml"]
@@ -61,4 +73,5 @@ services:
 
 volumes:
   prometheus-data:
+  loki-data:
   tempo-data:

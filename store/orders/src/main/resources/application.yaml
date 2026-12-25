@@ -60,6 +60,10 @@ management:
         schedule-delay: 1s
         otlp:
           endpoint: ${TRACES_URL}
+    logging:
+      export:
+        otlp:
+          endpoint: ${LOGS_URL}
   # Prometheus reads the metrics, so they are not sent anywhere.
   otlp:
     metrics:
