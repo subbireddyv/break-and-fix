@@ -6,15 +6,29 @@ Written by `python evals/games.py` from the files in `evals/games`. Do not edit 
 - "Right" means that both the cause and the service are right.
 - The winner is decided by the right cause and service, then the right fix, then speed.
 - Rounds that were stopped, abandoned or failed are listed too.
+- The two visitor rounds of 25 December 2026 were played by the author, who built this and knew the possible failures. They do not show how a new visitor would do.
 - Test rounds were played by a program or by the author while building the page. They say nothing about visitors.
 
 ## Visitors
 
-- Rounds started by visitors: 0
-- Rounds with an answer: 0
-- Right cause and service: 0 of 0
-- Right fix: 0 of 0
-- Won by the visitor: 0 of 0
+- Rounds started by visitors: 2
+- Rounds with an answer: 2
+- Right cause and service: 0 of 2
+- Right fix: 0 of 2
+- Won by the visitor: 0 of 2
+
+The agent in these rounds:
+
+- Rounds the agent played: 2
+- Right cause and service: 2 of 2
+- Right fix: 2 of 2
+- Wrong with high confidence: 0 of 2
+- Requests to the model: 8
+
+| Time (UTC) | Failure | Outcome | Visitor's cause | Right | Fix right | Seconds | Agent's cause | Right | Fix right | Seconds | Winner | Fixes tried | Repaired by | Model |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 20261225-233213 | consumer-stopped | played | slow-database-queries | no | no | 54.0 | consumer-stopped | yes | yes | 9.9 | agent | - | - | gemini-3.5-flash-lite |
+| 20261225-234854 | consumer-stopped | played | payments-slow | no | no | 53.2 | consumer-stopped | yes | yes | 6.4 | agent | renew-orders-connections | - | gemini-3.5-flash-lite |
 
 ## Test rounds
 

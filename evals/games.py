@@ -20,6 +20,7 @@ Written by `python evals/games.py` from the files in `evals/games`. Do not edit 
 - "Right" means that both the cause and the service are right.
 - The winner is decided by the right cause and service, then the right fix, then speed.
 - Rounds that were stopped, abandoned or failed are listed too.
+- The two visitor rounds of 25 December 2026 were played by the author, who built this and knew the possible failures. They do not show how a new visitor would do.
 - Test rounds were played by a program or by the author while building the page. They say nothing about visitors.
 """
 
