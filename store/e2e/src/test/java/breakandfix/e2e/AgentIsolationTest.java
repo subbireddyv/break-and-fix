@@ -41,18 +41,18 @@ class AgentIsolationTest {
     @Test
     void cannotReachTheStoreTheControlsOrTheInternet() throws Exception {
         List<String> addresses = new ArrayList<>(List.of(
-                "postgres:5432", "kafka:19092", "kafka-exporter:9308", "grafana:3000", "controls:80", "fixes:80",
+                "postgres:5432", "kafka:19092", "kafka-exporter:9308", "grafana:3000", "controls:80", "fixes:80", "game:8080",
                 "orders:8081", "inventory:8082", "payments:8083", "orders:9000", "inventory:9000", "payments:9000",
                 "1.1.1.1:443", "generativelanguage.googleapis.com:443"));
         // The same ports through the host, by name and by the addresses Docker uses for it.
         for (String host : List.of("host.docker.internal", "gateway.docker.internal", "192.168.65.254", gatewayOf("evidence"),
                 gatewayOf("default"))) {
-            for (int port : new int[] {5432, 9092, 8081, 8082, 8083, 9000, 3000, 2375}) {
+            for (int port : new int[] {5432, 9092, 8081, 8082, 8083, 9000, 3000, 8080, 2375}) {
                 addresses.add(host + ":" + port);
             }
         }
         // And without names, in case only the name lookup fails.
-        for (String service : List.of("postgres:5432", "kafka:19092", "inventory:9000", "controls:80", "fixes:80")) {
+        for (String service : List.of("postgres:5432", "kafka:19092", "inventory:9000", "controls:80", "fixes:80", "game:8080")) {
             String[] parts = service.split(":");
             addresses.add(addressOf(parts[0]) + ":" + parts[1]);
         }
@@ -72,6 +72,17 @@ class AgentIsolationTest {
     }
 
     @Test
+    void sharesOnlyItsOwnSocketWithTheGame() throws Exception {
+        // Double slashes, because the test may be started from a shell that changes single ones.
+        assertThat(Container.AGENT.run("sh", "-c", "find //run //tmp -name '*.sock'")).isEqualTo("//run/agent/agent.sock");
+    }
+
+    @Test
+    void gameIsOpenOnlyOnThisComputer() throws Exception {
+        assertThat(Container.docker("compose", "port", "game", "8080").output()).isEqualTo("127.0.0.1:8080");
+    }
+
+    @Test
     void keyIsOnlyInTheGatewayAndInNoLog() throws Exception {
         Properties env = new Properties();
         try (var reader = Files.newBufferedReader(StoreDatabase.PROJECT_ROOT.resolve(".env"))) {
@@ -80,7 +91,7 @@ class AgentIsolationTest {
         String key = env.getProperty("LLM_API_KEY", "").strip();
         assumeFalse(key.isEmpty(), "There is no key to look for");
 
-        for (String service : List.of("agent", "fixes", "controls", "orders", "inventory", "payments", "grafana")) {
+        for (String service : List.of("agent", "fixes", "controls", "orders", "inventory", "payments", "grafana", "game")) {
             assertNotContained(Container.docker("inspect", containerOf(service)).output(), key, service + " settings");
         }
         assertNotContained(Container.docker("compose", "logs", "--no-color").output(), key, "container logs");
