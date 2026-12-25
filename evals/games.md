@@ -1,0 +1,35 @@
+# Rounds of the game
+
+Written by `python evals/games.py` from the files in `evals/games`. Do not edit it by hand.
+
+- The visitor and the agent choose from fixed lists, and the failure is one of three.
+- "Right" means that both the cause and the service are right.
+- The winner is decided by the right cause and service, then the right fix, then speed.
+- Rounds that were stopped, abandoned or failed are listed too.
+- Test rounds were played by a program or by the author while building the page. They say nothing about visitors.
+
+## Visitors
+
+- Rounds started by visitors: 0
+- Rounds with an answer: 0
+- Right cause and service: 0 of 0
+- Right fix: 0 of 0
+- Won by the visitor: 0 of 0
+
+## Test rounds
+
+- Rounds: 3
+
+The agent in these rounds:
+
+- Rounds the agent played: 3
+- Right cause and service: 2 of 3
+- Right fix: 1 of 3
+- Wrong with high confidence: 1 of 3
+- Requests to the model: 12
+
+| Time (UTC) | Failure | Outcome | Visitor's cause | Right | Fix right | Seconds | Agent's cause | Right | Fix right | Seconds | Winner | Fixes tried | Repaired by | Model |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 20261225-221826 | slow-query | played | slow-database-queries | yes | yes | 3.0 | slow-database-queries | yes | no | 24.0 | visitor | end-blocking-sessions | end-blocking-sessions | gemini-3.5-flash-lite |
+| 20261225-222437 | consumer-stopped | played | consumer-stopped | yes | yes | 3.0 | connection-pool-exhausted | no | no | 3.8 | visitor | start-inventory-reader | start-inventory-reader | gemini-3.5-flash-lite |
+| 20261225-223006 | payment-errors | played | payments-errors | yes | yes | 3.1 | payments-errors | yes | yes | 10.4 | visitor | restore-payments-permissions | restore-payments-permissions | gemini-3.5-flash-lite |
