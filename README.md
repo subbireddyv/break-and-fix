@@ -220,8 +220,8 @@ npm --prefix ui test
 
 The browser tests play full rounds in Microsoft Edge on the real store. A stand-in with
 scripted answers replaces the model, so they use no requests. The page and the saved files
-of such rounds are marked, and they never count. The first part takes about 20 minutes
-and the second about 10:
+of such rounds are marked, and they never count. The first part takes about 15 minutes
+and the second about 10. Each round first waits for normal orders:
 
 ```powershell
 $standIn = '-f', 'compose.yaml', '-f', 'infra/stand-in.yaml'

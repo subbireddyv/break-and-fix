@@ -155,7 +155,7 @@ through Unix sockets on three volumes. `agent` mounts only its own.
 
 Each round is one compressed JSON file in `evals/games/visitor`, `test` or `stand-in`. It has
 the failure, both answers and times, the agent's run, the fixes, the charts of the recovery
-and the evidence. That is all the page needs to show the round again.
+and the evidence. That is all the page needs to show the round again. A file has about 80 KB.
 
 ## Controls
 
