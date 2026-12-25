@@ -1,0 +1,34 @@
+server:
+  port: 8081
+  shutdown: graceful
+
+spring:
+  application:
+    name: orders
+  datasource:
+    url: ${DB_URL}?currentSchema=orders
+    username: orders
+    password: ${DB_PASSWORD}
+  flyway:
+    default-schema: orders
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    consumer:
+      group-id: orders
+      auto-offset-reset: earliest
+    producer:
+      acks: all
+      # Give up quickly when Kafka is down. The outbox keeps the message and tries again.
+      properties:
+        max.block.ms: 5000
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 10000
+
+outbox:
+  poll-interval: 200ms
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

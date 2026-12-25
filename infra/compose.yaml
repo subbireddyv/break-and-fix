@@ -1,3 +1,11 @@
+x-service: &service
+  depends_on:
+    postgres:
+      condition: service_healthy
+    kafka:
+      condition: service_healthy
+  mem_limit: 512m
+
 services:
   postgres:
     image: postgres:18.7-alpine3.24
@@ -48,6 +56,24 @@ services:
       timeout: 3s
       retries: 12
     mem_limit: 1g
+
+  orders:
+    <<: *service
+    build:
+      context: ../store
+      args:
+        SERVICE: orders
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/store
+      DB_PASSWORD: ${ORDERS_DB_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+    ports:
+      - "127.0.0.1:8081:8081"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8081/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
 
 volumes:
   postgres-data:
