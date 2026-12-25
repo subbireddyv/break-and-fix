@@ -50,7 +50,7 @@ no harm and repair none of these three.
 
 - Only one failure can be active. It starts only after the order flow has run
   normally for 60 seconds.
-- A failure ends after 5 minutes at the latest. The end time is saved before
+- A failure ends after 5 minutes at the latest, or after 10 minutes in the game. The end time is saved before
   anything breaks. If the controls program crashes, Docker restarts it and it undoes
   the failure straight away.
 - If someone stops the `controls` container by force, `slow-query` ends at once and

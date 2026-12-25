@@ -1,8 +1,10 @@
 # Break and Fix
 
-A small online store that will be broken on purpose, so that a visitor and an AI
-agent can both look for the cause. The store, its monitoring, the first three
-failures and the agent exist so far. The game page is not built yet.
+A small online store that is broken on purpose. A visitor and an AI agent get the same
+complaint and the same evidence, and both look for the cause. Then the visitor sees the
+agent's answer, approves a fix and watches the store recover.
+
+It runs on one laptop. There are three failures so far.
 
 ## What it does
 
@@ -18,11 +20,12 @@ The order ends as `CONFIRMED` or `REJECTED`.
 ## Requirements
 
 - Docker Desktop with at least 6 GB of memory. The containers are limited to about
-  5.2 GB in total.
+  5.3 GB in total.
 - Java 21, only to run the tests
 - A free Gemini API key, only for the agent
 - Python 3, only to repeat the evaluation
-- Free ports: 3000, 3100, 3200, 5432, 8081, 8082, 8083, 9090 and 9092
+- Node.js 24 or newer and Microsoft Edge, only to test the page
+- Free ports: 3000, 3100, 3200, 5432, 8080, 8081, 8082, 8083, 9090 and 9092
 
 ## Run it
 
@@ -35,6 +38,27 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose up --build --detach --wait
 docker compose ps
 ```
+
+## Play
+
+Put a free Gemini key into `.env` as `LLM_API_KEY`, start the store as above and open
+<http://localhost:8080>. Without a key you can still play, but without an opponent.
+
+1. Start a round. The store first runs normally for four minutes, then it breaks.
+2. Look at the charts, logs and traces, and pick a cause, a service and a fix. You have
+   about five minutes.
+3. Compare your answer with the agent's, then approve up to three fixes.
+4. At the end you see what really happened and who won. The right cause and service count
+   first, then the right fix, then speed.
+
+The store is always repaired afterwards, also when you close the page. That can take up to
+three minutes. Each round is saved in `evals/games` without anything about you.
+`python evals\games.py` lists the saved rounds in `evals/games.md`.
+
+Open <http://localhost:8080/?test> to play a round that does not count as a visitor's result.
+Do not run the evaluation or the `faults` command while the page is open.
+
+## Use the store without the game
 
 Place an order and check its status:
 
@@ -176,14 +200,39 @@ reset each failure several times and take about 30 minutes:
 .\store\mvnw.cmd -f store\pom.xml test -Pfailures
 ```
 
-The agent, the approval of fixes and the evaluation have tests that need neither the
+The agent, the approval of fixes, the controls, the game and the evaluation have tests that need neither the
 store nor the model. They use saved model answers and run without a network:
 
 ```powershell
 docker build --quiet --target test --tag agent-test agent; docker run --rm --network none agent-test
 docker build --quiet --target test --tag fixes-test fixes; docker run --rm --network none fixes-test
+docker build --quiet --target test --tag faults-test faults; docker run --rm --network none faults-test
+docker build --quiet --target test --tag game-test game; docker run --rm --network none game-test
 python -m unittest discover evals\tests
 ```
+
+The page has its own tests. The first two commands need nothing running:
+
+```powershell
+npm --prefix ui ci
+npm --prefix ui test
+```
+
+The browser tests play full rounds in Microsoft Edge on the real store. A stand-in with
+scripted answers replaces the model, so they use no requests. The page and the saved files
+of such rounds are marked, and they never count. The first part takes about 20 minutes
+and the second about 10:
+
+```powershell
+$standIn = '-f', 'compose.yaml', '-f', 'infra/stand-in.yaml'
+docker compose @standIn up --build --force-recreate --detach --wait
+npm --prefix ui run test:browser -- rounds
+$env:SHORT_WAIT = 'yes'; docker compose @standIn up --force-recreate --detach --wait game
+npm --prefix ui run test:browser -- lost
+Remove-Item Env:SHORT_WAIT
+```
+
+Go back to the real model with `docker compose up --build --detach --wait`.
 
 ## Stop it
 
@@ -211,6 +260,11 @@ See [docs/architecture.md](docs/architecture.md) for the order flow and
 - If a service crashes, its last log lines may be missing from Loki. They are still
   in `docker compose logs`.
 - There is no login. Ports are open only to the local machine.
+- One round runs at a time. Whoever can use this computer can also read the answer with the
+  `faults` command or in `docs/failures.md`. The game hides it only from the page.
+- The visitor can read all log lines at once. The agent gets at most 40 per search and has
+  only 10 requests. The agent, on the other hand, reads much faster.
+- A fix counts as a repair when orders move normally again before the failure ends by itself.
 - The current version of the agent was tested with 9 real runs, on the same failures that it
   was improved on. That is too few, and not independent.
 - On a healthy store it was wrong in 2 of 3 runs, with medium confidence. It reported payment

@@ -175,3 +175,42 @@ messages pile up and one reader is missing.
 
 The charts then show a clear before and after. It makes the failure tests slow, so
 they have their own command.
+
+## The game reaches the other containers through shared sockets
+
+A network connection to `controls` would need an open port there. A Unix socket on a volume
+can be used only by a container that mounts the volume, so the Compose files show who can
+reach what. The cost is that this works only on one machine.
+
+## The visitor sees everything at once, the agent asks for parts
+
+Both use the same minutes. A person needs charts to compare, and a model needs short text.
+Giving the visitor the text of the agent's tools would be more equal but hard to read. The
+visitor can therefore read more log lines than the agent, and the page says so.
+
+## The visitor may approve a fix that the agent did not suggest
+
+At first `fixes` accepted only the agent's own suggestion. Then a wrong suggestion would leave
+the visitor with nothing to do. The visitor now has a separate way with its own checks, and the
+list of possible fixes is the same. The `approve` command still accepts only the suggestion.
+
+## The winner is shown after the repair
+
+The right fix decides many rounds. Showing it earlier would tell the visitor which button to
+press.
+
+## Failures of the game last up to ten minutes
+
+Five minutes were too short to read the evidence and try three fixes. The command and the
+evaluation keep five, so that new results can be compared with the old ones.
+
+## All work of the game happens in one thread
+
+Requests of the page only note what the visitor wants, and one loop does it. Two requests can
+therefore not start two fixes, and the tests can move the clock by hand. The cost is that an
+action starts up to half a second later.
+
+## The charts are drawn without a library
+
+They are small line charts with few points. The page needs only React, and
+each service can have its own dash pattern. The cost is about 150 lines of code to maintain.

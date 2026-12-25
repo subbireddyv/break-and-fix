@@ -93,7 +93,7 @@ only from other containers.
 | `model-gateway` | Adds the API key and passes requests for one model to Gemini | The internet |
 | `fixes` | Runs a fix after a person approved it | PostgreSQL, the internal port of `inventory` |
 
-None of them publishes a port. `agent` is only in the Docker network `evidence`, which
+None of these three publishes a port. `agent` is only in the Docker network `evidence`, which
 has no way out to the internet or to the laptop. `agent` and `fixes` share no network.
 They exchange files on two Docker volumes, and each can write to only one of them.
 
@@ -127,11 +127,43 @@ They exchange files on two Docker volumes, and each can write to only one of the
 The last two requests and the last 30 seconds allow only an answer. A run also ends
 when the free limit is reached. Every end is saved with its reason.
 
+## Game
+
+The `game` container serves the page and runs the rounds. It listens on port 8080 of this
+computer and is alone in its Docker network. It reaches `controls`, `agent` and `fixes`
+through Unix sockets on three volumes. `agent` mounts only its own.
+
+| Time after the failure starts | What happens |
+|---|---|
+| Before | At least 4 minutes of normal orders. They flow while somebody uses the page |
+| 0:45 | The agent starts. Its 4 minutes of evidence are the visitor's too |
+| 1:00 | The visitor sees the evidence, and their clock starts |
+| 6:00 | Suggested end for the answer. A later one still counts |
+| 10:00 | The failure ends by itself |
+
+- The `agent` container collects the evidence for the visitor. The metrics are read with the
+  agent's tool. Logs and traces come from the same minutes, but complete.
+- The page asks for the state every second. `game/game/round.py` lists what it may see in each
+  step. Before the answer that is the step, a countdown and the evidence.
+- `game` passes on a fix only in the repair step and only from the browser that started the
+  round. `fixes` checks the run, the time, the list and the number of the attempt again.
+- Without contact for 3 minutes the round is dropped. After every round `game` resets the
+  store until that has worked, and only then saves the round. A file on its own volume marks
+  an unfinished round, so that it is also reset after a crash.
+
+### Saved rounds
+
+Each round is one compressed JSON file in `evals/games/visitor`, `test` or `stand-in`. It has
+the failure, both answers and times, the agent's run, the fixes, the charts of the recovery
+and the evidence. That is all the page needs to show the round again.
+
 ## Controls
 
 The `controls` container breaks and repairs the store and runs the order flow. The
 `faults` command talks to a program in the same container through a Unix socket.
 The container opens no port and sends nothing to Prometheus, Loki or Tempo.
+A second socket is for the game. It takes only a few commands and lets a failure last ten
+minutes instead of five.
 
 It uses the database logins of the three services and the internal port of
 `inventory`. It keeps the active failure and its end time in a file on a Docker
