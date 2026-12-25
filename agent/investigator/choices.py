@@ -1,6 +1,8 @@
 """The fixed lists that an answer is chosen from. They are in alphabetical order, so the order says nothing."""
 
 NOT_SURE = "not-sure"
+NO_PROBLEM = "no-problem"
+NO_SERVICE = "none"
 NO_FIX = "none"
 
 CAUSES = {
@@ -8,6 +10,7 @@ CAUSES = {
     "consumer-stopped": "A service stopped reading messages from Kafka",
     "malformed-message": "One message has invalid content and blocks the messages behind it",
     "memory-pressure": "A service is short of memory",
+    NO_PROBLEM: "The store works normally",
     "payments-errors": "The payments service fails to handle its messages",
     "payments-slow": "The payments service handles its messages slowly",
     "slow-database-queries": "The database queries of a service are slow",

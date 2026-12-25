@@ -4,7 +4,7 @@ import json
 import time
 
 from investigator import evidence, tools
-from investigator.choices import CAUSES, CONFIDENCE, FIXES, NO_FIX, NOT_SURE
+from investigator.choices import CAUSES, CONFIDENCE, FIXES, NO_FIX, NO_PROBLEM, NO_SERVICE, NOT_SURE
 from investigator.model import ModelFailed, QuotaReached, TryLater
 
 MAX_REQUESTS = 10
@@ -73,7 +73,7 @@ def _use_tool(call, http, window, results, record):
     result_id = f"r{len(record['tool_calls']) + 1}"
     text, worked = tools.use(http, window, call.name, call.arguments)
     if worked:
-        results[result_id] = text
+        results[result_id] = evidence.Result(call.name, text)
     record["tool_calls"].append(
         {"result_id": result_id, "tool": call.name, "arguments": call.arguments, "worked": worked, "text": text}
     )
@@ -83,7 +83,7 @@ def _use_tool(call, http, window, results, record):
 def _mistake_in(answer):
     if answer.get("cause") not in (*CAUSES, NOT_SURE):
         return "cause is not on the list"
-    if answer.get("service") not in (*tools.SERVICES, NOT_SURE):
+    if answer.get("service") not in (*tools.SERVICES, NO_SERVICE, NOT_SURE):
         return "service is not on the list"
     if answer.get("fix") not in (*FIXES, NO_FIX):
         return "fix is not on the list"
@@ -112,5 +112,7 @@ def _finish(answer, results, record):
         }
     elif answer["cause"] == NOT_SURE:
         final["fix"] = NO_FIX
+    elif answer["cause"] == NO_PROBLEM:
+        final.update(service=NO_SERVICE, fix=NO_FIX)
     record["answer"] = final
     return NOT_SURE if final["cause"] == NOT_SURE else "answered"

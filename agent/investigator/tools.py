@@ -39,6 +39,8 @@ METRICS = {
         "Most database connections a service may open", "sum by (service) (hikaricp_connections_max)", 1),
     "database_connections_waited_for": (
         "Threads waiting for a database connection, per service", "sum by (service) (hikaricp_connections_pending)", 1),
+    "database_lock_waits": (
+        "Database sessions waiting for a lock, per service", "sum by (service) (database_sessions_waiting_for_lock)", 1),
     "database_query_time": (
         "95th percentile of the database query time in seconds, per service", _p95("jdbc_query_seconds_bucket"), 1),
     "http_request_errors": (

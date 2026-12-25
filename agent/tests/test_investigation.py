@@ -78,6 +78,13 @@ def test_not_sure_never_comes_with_a_fix(network, clock):
     assert record["answer"]["fix"] == "none"
 
 
+def test_no_problem_never_comes_with_a_fix(network, clock):
+    record = run(network, clock, saved_reply(SEARCH), saved_reply(("give_answer", answer(cause="no-problem"))))
+
+    assert record["outcome"] == "answered"
+    assert (record["answer"]["service"], record["answer"]["fix"]) == ("none", "none")
+
+
 def test_choices_outside_the_lists_are_refused(network, clock):
     record = run(
         network, clock,
