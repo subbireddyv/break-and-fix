@@ -6,4 +6,5 @@ include:
       - infra/monitoring.yaml
       - infra/controls.yaml
       - infra/agent.yaml
+      - infra/game.yaml
     env_file: .env
