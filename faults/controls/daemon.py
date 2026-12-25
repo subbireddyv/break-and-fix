@@ -1,6 +1,7 @@
 """The long-running program behind the faults command.
 
-It listens on a Unix socket inside its container and opens no network port.
+It listens on two Unix sockets and opens no network port. The command uses one of them inside this container. The
+game uses the other one, which is on a volume that only the game shares and takes fewer commands.
 """
 
 import json
@@ -17,8 +18,11 @@ from controls.orders import OrderFlow
 from controls.state import State
 
 SOCKET = "/tmp/controls.sock"
+GAME_SOCKET = "/run/controls/game.sock"
 CLEANUP_INTERVAL_SECONDS = 30
 MAX_FAILURE_SECONDS = 5 * 60
+# A visitor needs time to read, to answer and to try up to three fixes.
+GAME_FAILURE_SECONDS = 10 * 60
 NORMAL_SECONDS_BEFORE_FAILURE = 60
 
 
@@ -62,6 +66,14 @@ class Controls:
             case ["orders", "clean"]:
                 return {"message": f"Deleted {self._clean(0)} finished orders made by the order flow."}
         raise Refused(f"Unknown command: {' '.join(command)}")
+
+    def handle_game(self, command):
+        match command:
+            case ["start", name]:
+                return self._start(name, GAME_FAILURE_SECONDS)
+            case ["status"] | ["reset"] | ["orders", "start" | "stop"]:
+                return self.handle(command)
+        raise Refused("The game may not do this.")
 
     def _start(self, name, seconds):
         if name not in FAILURES:
@@ -135,11 +147,11 @@ def _log_errors(action):
         print(f"{type(error).__name__}: {error}")
 
 
-def _request_handler(controls):
+def _request_handler(handle_command):
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):
             try:
-                reply = controls.handle(json.loads(self.rfile.readline()))
+                reply = handle_command(json.loads(self.rfile.readline()))
             except Refused as refusal:
                 reply = {"error": str(refusal)}
             except Exception as error:
@@ -149,17 +161,23 @@ def _request_handler(controls):
     return Handler
 
 
+def _listen(path, handle_command):
+    if os.path.exists(path):
+        os.remove(path)
+    server = socketserver.ThreadingUnixStreamServer(path, _request_handler(handle_command))
+    server.daemon_threads = True
+    return server
+
+
 def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     controls = Controls(State("/state/state.json"))
     _log_errors(controls.recover)
     controls.run_in_background()
-    if os.path.exists(SOCKET):
-        os.remove(SOCKET)
-    with socketserver.ThreadingUnixStreamServer(SOCKET, _request_handler(controls)) as server:
-        server.daemon_threads = True
+    with _listen(SOCKET, controls.handle) as commands, _listen(GAME_SOCKET, controls.handle_game) as game:
+        threading.Thread(target=game.serve_forever, daemon=True).start()
         try:
-            server.serve_forever()
+            commands.serve_forever()
         finally:
             _log_errors(controls.recover)
 

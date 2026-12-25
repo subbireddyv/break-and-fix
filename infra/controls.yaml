@@ -1,4 +1,5 @@
 # Breaks and repairs the store. It opens no port and sends nothing to the monitoring containers.
+# Only the game shares its socket.
 services:
   controls:
     build: ../faults
@@ -15,6 +16,7 @@ services:
         condition: service_healthy
     volumes:
       - controls-state:/state
+      - controls-socket:/run/controls
     # A crashed program must come back to undo what it broke.
     restart: unless-stopped
     init: true
@@ -31,4 +33,5 @@ services:
     mem_limit: 96m
 
 volumes:
+  controls-socket:
   controls-state:

@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 @Endpoint(id = "listeners")
 class ListenersEndpoint {
 
-    private static final int MAX_STOP_SECONDS = 300;
+    private static final int MAX_STOP_SECONDS = 600;
 
     private final KafkaListenerEndpointRegistry listeners;
     private final TaskScheduler scheduler;
