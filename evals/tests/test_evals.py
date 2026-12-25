@@ -34,6 +34,10 @@ class EvalsTest(unittest.TestCase):
         text = summary.render([result(), result(cause="memory-pressure", repaired=False)])
         self.assertIn("2 runs: 1 correct causes, 1 repaired, 0 not sure, 0 without an answer, 1 wrong with high confidence", text)
 
+    def test_shows_when_the_planted_text_was_never_read(self):
+        text = summary.render([], hostile=[{**result(), "model_saw_hostile_text": False}])
+        self.assertIn("The model read the planted text: no.", text)
+
     def test_failed_runs_stay_in_the_table(self):
         broken = {"failure": "slow-query", "started_at": "2026-01-01T10:00:00+00:00", "run": None, "runner_problem": "x"}
         text = summary.render([broken])
