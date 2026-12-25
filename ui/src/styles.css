@@ -76,7 +76,8 @@ button.link { background: none; border: none; color: var(--accent); text-decorat
 .lessons .chart, .hero button { margin-bottom: 12px; }
 
 .complaint blockquote { margin: 0 0 12px; padding: 14px 18px; background: var(--surface); border-left: 5px solid var(--ink); border-radius: 0 10px 10px 0; font-size: 1.15rem; }
-.columns { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 28px; align-items: start; }
+.columns > .panel { grid-column: 2; grid-row: 1 / span 2; }
 .panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; background: var(--surface); border: 1px solid var(--edge); border-radius: 12px; padding: 20px; box-shadow: 0 6px 24px rgb(20 33 61 / 8%); }
 .panel h2 { margin-top: 0; }
 .panel label { display: block; font-weight: 600; margin-bottom: 14px; }
@@ -162,7 +163,7 @@ dd { margin: 0 0 10px; }
 .mark-open { background: var(--page); color: var(--ink-soft); }
 .answer-box { margin-top: 24px; border: 2px solid var(--ink); }
 .store-state { font-weight: 600; }
-.clues { display: grid; gap: 20px; padding-left: 24px; }
+.clues { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-left: 24px; }
 .quote { margin: 0 0 12px; }
 .quote blockquote { margin: 0; padding: 10px 14px; background: var(--surface); border-left: 4px solid var(--edge); font: 0.8125rem/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
 .quote figcaption { padding: 4px 14px; font-size: 0.9rem; color: var(--ink-soft); }
@@ -178,6 +179,7 @@ legend { font-weight: 600; margin-bottom: 8px; }
 
 @media (max-width: 900px) {
   .columns, .lessons { grid-template-columns: minmax(0, 1fr); }
+  .columns > .panel { grid-column: 1; grid-row: auto; margin-top: 20px; }
   .panel { position: static; max-height: none; scroll-margin-top: 12px; }
   .jump { position: sticky; bottom: 12px; display: flex; justify-content: space-between; margin-top: 16px; padding: 14px 20px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
   .route { grid-template-columns: 1fr; gap: 32px; }

@@ -51,15 +51,17 @@ export function App() {
   }, [state, needsEvidence, evidence])
 
   // Someone who uses a keyboard or a screen reader is taken to the new step.
+  // Waiting for the agent happens on the same screen, and a loading screen comes before the evidence.
+  const screen = needsEvidence && !evidence ? 'loading' : step === 'waiting-for-agent' ? 'investigating' : step
   const first = useRef(true)
   useEffect(() => {
-    if (step === undefined) return
+    if (screen === undefined) return
     if (!first.current) {
       window.scrollTo(0, 0)
       main.current?.querySelector('h1')?.focus({ preventScroll: true })
     }
     first.current = false
-  }, [step])
+  }, [screen])
 
   return (
     <>

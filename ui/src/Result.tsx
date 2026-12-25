@@ -3,7 +3,7 @@ import type { Act } from './App'
 import { Chart, Legend } from './Chart'
 import { filterLogs } from './data'
 import { EvidenceView, LogRow } from './Evidence'
-import { agentProblem, causeText, fixText, seconds, serviceText, winnerReason, winnerText } from './format'
+import { agentProblem, causeText, clock, fixText, seconds, serviceText, winnerReason, winnerText } from './format'
 import { Repair } from './Repair'
 
 interface Props {
@@ -32,15 +32,15 @@ export function ResultView({ result, choices, evidence, act, onAgain }: Props) {
         </div>
       )}
       <div className={finished ? undefined : 'columns'}>
+        <Comparison result={result} choices={choices} />
+        {!finished && <Repair result={result} choices={choices} act={act} />}
         <div>
-          <Comparison result={result} choices={choices} />
           {finished && <WhatHappened result={result} choices={choices} cause={cause} />}
           {result.live && <Live result={result} />}
           <Clues result={result} evidence={evidence} />
           <AgentDetails agent={result.agent} />
           <details><summary>Look at all the evidence again</summary><EvidenceView evidence={evidence} /></details>
         </div>
-        {!finished && <Repair result={result} choices={choices} act={act} />}
       </div>
     </>
   )
@@ -55,7 +55,7 @@ function Comparison({ result, choices }: { result: Result; choices: Choices }) {
   const { visitor, agent } = result
   const played = agent.answer !== null
   const speed = (own: Score, other: Score) =>
-    own.seconds !== null && other.seconds !== null && own.seconds < other.seconds ? <span className="mark-right">» faster</span> : null
+    own.seconds !== null && other.seconds !== null && own.seconds < other.seconds ? <span className="mark-open">» faster</span> : null
   return (
     <section aria-labelledby="comparison">
       <h2 id="comparison">You and the agent</h2>
@@ -129,7 +129,7 @@ function Clues({ result, evidence }: { result: Result; evidence: Evidence }) {
               {metric && <Chart metric={metric} mark={{ at: result.broke_at, label: 'failure starts' }} />}
               {clue.logs && (
                 <ol className="logs">
-                  <li className="log-edge">The evidence ends</li>
+                  <li className="log-edge">The evidence ends at {clock(evidence.end * 1000, true)}</li>
                   {filterLogs(evidence.logs, { service: clue.logs.service, level: clue.logs.level ?? '', text: '' }).slice(0, 5)
                     .map((line, index) => <LogRow key={index} line={line} />)}
                 </ol>
@@ -159,7 +159,7 @@ function AgentDetails({ agent }: { agent: AgentResult }) {
       ) : <p>{agentProblem(agent.outcome)}</p>}
       {agent.steps.length > 0 && (
         <details>
-          <summary>What it looked at, in {agent.steps.length} steps</summary>
+          <summary>What it looked at ({agent.steps.length})</summary>
           <ol className="agent-steps">
             {agent.steps.map(step => <li key={step.result_id}><code>{step.tool}({Object.entries(step.arguments).map(([name, value]) => `${name}: ${value}`).join(', ')})</code></li>)}
           </ol>

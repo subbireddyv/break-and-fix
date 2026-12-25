@@ -17,6 +17,7 @@ export function duration(milliseconds: number): string {
 
 export function seconds(value: number | null): string {
   if (value === null) return 'no time'
+  if (Math.round(value) === 1) return '1 second'
   return value < 60 ? `${Math.round(value)} seconds` : `${countdown(value)} minutes`
 }
 

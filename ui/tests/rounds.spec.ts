@@ -11,7 +11,7 @@ test.describe.configure({ mode: 'serial' })
 test('a stopped reader: reload, a second browser, the right answer and the right fix', async ({ browser }) => {
   setMode('normal')
   const [page, seen] = await open(browser)
-  await expect(page.getByText('Stand-in.')).toBeVisible()
+  await expect(page.getByText('Stand-in.', { exact: true })).toBeVisible()
   await picture(page, '1-start')
   await start(page)
   await picture(page, '2-getting-ready')
@@ -19,7 +19,7 @@ test('a stopped reader: reload, a second browser, the right answer and the right
   await picture(page, '3-metrics')
 
   await page.getByRole('tab', { name: 'Logs' }).click()
-  await page.getByLabel('Service', { exact: true }).selectOption('inventory')
+  await page.locator('.toolbar select').first().selectOption('inventory')
   await picture(page, '3-logs')
   await page.getByRole('button', { name: /^Show the trace of/ }).first().click()
   await expect(page.getByText('orders: http post /orders')).toBeVisible()
@@ -115,7 +115,8 @@ test('slow queries: the wrong fix of the agent first, then the right one', async
   await start(page)
   await waitForEvidence(page)
   await page.getByRole('checkbox', { name: 'Show as tables' }).check()
-  await expect(page.getByRole('table')).toHaveCount(17)
+  await expect(page.getByRole('table').first()).toBeVisible()
+  await expect(page.getByRole('figure')).toHaveCount(17)
   expectNoSecrets(seen)
 
   await giveAnswer(page, 'slow-database-queries', 'inventory', 'end-blocking-sessions')

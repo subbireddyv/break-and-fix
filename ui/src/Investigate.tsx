@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { api, type Answer, type Choices, type Evidence } from './api'
 import type { Act } from './App'
 import { EvidenceView } from './Evidence'
@@ -37,9 +37,12 @@ export function Investigate({ choices, evidence, act, answer, secondsLeft }: Pro
 }
 
 function Waiting({ choices, answer }: { choices: Choices; answer: Answer }) {
+  const heading = useRef<HTMLHeadingElement>(null)
+  // The button that was used is gone, so the focus needs a new place.
+  useEffect(() => heading.current?.focus(), [])
   return (
     <div role="status">
-      <h2>Your answer is saved</h2>
+      <h2 ref={heading} tabIndex={-1}>Your answer is saved</h2>
       <p>{causeText(choices, answer.cause)}</p>
       <p>Service: {serviceText(choices, answer.service)}</p>
       <p>Fix: {fixText(choices, answer.fix)}</p>
