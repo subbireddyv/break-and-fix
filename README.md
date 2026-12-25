@@ -211,7 +211,15 @@ See [docs/architecture.md](docs/architecture.md) for the order flow and
 - If a service crashes, its last log lines may be missing from Loki. They are still
   in `docker compose logs`.
 - There is no login. Ports are open only to the local machine.
-- The evidence of the agent is checked for being real, not for proving the cause.
+- The agent was tested with 9 real runs. That is too few to say how often it is right.
+- On a healthy store the agent once reported a stopped reader with high confidence. It
+  is told that customers complain, and it does not check first whether anything is wrong.
+- The evidence of the agent is checked for being real, not for proving the cause. The check
+  is strict, so a right answer with a shortened quote can become "not sure".
+- For the slow query the agent has not yet chosen the right fix. The lock behind it does not
+  appear in the logs, metrics or traces.
+- Tests with saved answers show that text in a log cannot start a fix. It is not shown that
+  the real model ignores such text, because it did not read the planted text in its one run.
 - The agent cannot tell a fix that worked from a failure that ended by itself at the
   same moment. The evaluation can, because it asks the controls afterwards.
 - Loki and Tempo accept new data without a login, and the agent's container can reach
