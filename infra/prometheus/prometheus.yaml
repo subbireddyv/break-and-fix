@@ -6,13 +6,13 @@ scrape_configs:
   - job_name: store
     metrics_path: /actuator/prometheus
     static_configs:
-      - targets: ["orders:8081"]
+      - targets: ["orders:9000"]
         labels:
           service: orders
-      - targets: ["inventory:8082"]
+      - targets: ["inventory:9000"]
         labels:
           service: inventory
-      - targets: ["payments:8083"]
+      - targets: ["payments:9000"]
         labels:
           service: payments
 

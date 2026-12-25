@@ -16,6 +16,8 @@ spring:
     consumer:
       group-id: payments
       auto-offset-reset: earliest
+      # Kafka removes a reader that needs more than five minutes for one batch. Small batches keep a slow one in.
+      max-poll-records: 10
       # A service that stops while Kafka is down cannot leave its group. Kafka then waits this long before
       # giving messages to the restarted service. The default is 45 seconds.
       properties:
@@ -44,7 +46,17 @@ outbox:
   poll-interval: 200ms
   count-interval: 5s
 
+# These messages and this counter say directly that a Kafka reader was stopped. They are hidden so that the cause has
+# to be worked out from the other evidence. Warnings and errors are still logged.
+logging:
+  level:
+    org.apache.kafka: WARN
+    org.springframework.kafka: WARN
+
 management:
+  # An internal port that Compose does not publish, so the public port serves only the store.
+  server:
+    port: 9000
   endpoints:
     web:
       exposure:
@@ -73,6 +85,8 @@ management:
     enable:
       tasks.scheduled: false
   metrics:
+    enable:
+      spring.kafka.container: false
     distribution:
       percentiles-histogram:
         http.server.requests: true

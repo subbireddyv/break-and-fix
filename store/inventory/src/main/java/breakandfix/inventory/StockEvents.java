@@ -22,7 +22,7 @@ class StockEvents {
         this.json = json;
     }
 
-    @KafkaListener(topics = "order-placed")
+    @KafkaListener(id = "order-placed", idIsGroup = false, topics = "order-placed")
     void onOrderPlaced(String payload) {
         OrderPlaced message = json.readValue(payload, OrderPlaced.class);
         service.reserve(message.orderId(), message.sku(), message.quantity(), message.paymentMethod());

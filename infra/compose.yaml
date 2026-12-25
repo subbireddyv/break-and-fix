@@ -81,7 +81,7 @@ services:
     ports:
       - "127.0.0.1:8081:8081"
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://localhost:8081/actuator/health"]
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/actuator/health"]
       interval: 5s
       timeout: 3s
       retries: 24
@@ -101,7 +101,7 @@ services:
     ports:
       - "127.0.0.1:8082:8082"
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://localhost:8082/actuator/health"]
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/actuator/health"]
       interval: 5s
       timeout: 3s
       retries: 24
@@ -121,7 +121,7 @@ services:
     ports:
       - "127.0.0.1:8083:8083"
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://localhost:8083/actuator/health"]
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/actuator/health"]
       interval: 5s
       timeout: 3s
       retries: 24
