@@ -130,6 +130,22 @@ that do not fit any of the current failures.
 A model can describe data that it never saw. A quote can be checked by a simple program.
 This proves that the text is real, not that the conclusion is right.
 
+A line of a metric may be quoted with values left out. At first it had to be unbroken, and
+right answers were lost because the model quoted only the values that mattered. The service
+and each time and value still have to be in the same line.
+
+## Each service counts its own waiting sessions
+
+PostgreSQL shows which sessions wait for a lock. A separate exporter would need one more
+container and another login. The services already count their outbox in the same way, so
+each one also counts its own sessions. The cost is one small query every five seconds, and
+a lock that is held for a moment can be missed.
+
+## The agent may answer that nothing is wrong
+
+It is always told the same complaint, also on a healthy store. Without this answer it
+had to blame something, and it did.
+
 ## Approval happens in a different container
 
 The agent can only write down a suggestion. `fixes` holds the list of possible changes and

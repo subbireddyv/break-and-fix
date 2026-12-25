@@ -120,7 +120,7 @@ docker compose exec agent investigate
 
 The agent reads metrics, logs and traces. It answers with a cause and a service from
 fixed lists, the evidence, how confident it is, and one fix from a fixed list. It may also say that
-it is not sure. Nothing is changed yet. To decide about the fix, open a second window
+nothing is wrong, or that it is not sure. Nothing is changed yet. To decide about the fix, open a second window
 and run the command that the first one shows:
 
 ```powershell

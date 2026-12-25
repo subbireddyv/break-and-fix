@@ -69,6 +69,7 @@ program that searches has to compare the time of each step itself.
 | Database query time | `jdbc_query_seconds` |
 | Database connections in use | `hikaricp_connections_active` |
 | Memory use | `jvm_memory_used_bytes` |
+| Database sessions waiting for a lock | `database_sessions_waiting_for_lock` |
 | Messages waiting in the outbox | `outbox_waiting` |
 | Kafka messages waiting to be read | `kafka_consumergroup_lag` |
 | Connections that read from Kafka | `kafka_consumergroup_members` |
@@ -104,7 +105,8 @@ They exchange files on two Docker volumes, and each can write to only one of the
    values. The program builds each query itself.
 3. The model ends with `give_answer`: a cause, the service that has it, the confidence, the
    evidence and a fix. Each piece of evidence names a tool result and
-   quotes it. A quote that is not in that result is removed and counted. If none is
+   quotes it. A quote that is not in that result is removed and counted. Only a line of a
+   metric may have values left out, as long as the service and every value are the same. If none is
    left, the answer becomes "not sure".
 4. `fixes` accepts a decision only for a run that is waiting, for the fix that the run
    suggested, within two minutes, and once.

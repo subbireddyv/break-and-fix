@@ -11,8 +11,8 @@ explains what was really done to the store, and is shown afterwards.
 | `payment-errors` | `payments` fails to handle every charge | The database login of `payments` was no longer allowed to insert payments. |
 | `consumer-stopped` | `inventory` stopped reading new orders from Kafka | The Kafka reader for new orders was stopped. The rest of the service kept running. |
 
-The lock is not part of the first answer because no log, metric or trace shows it.
-They show only that the update of the stock takes long. The missing permission is
+The lock is visible as a metric, but an answer that names only the slow queries is also
+correct. The missing permission is
 visible in the logs, but an answer without it is also correct.
 
 ## What a customer notices
@@ -29,6 +29,7 @@ visible in the logs, but an answer without it is also correct.
 |---|---|---|---|
 | Logs | No errors, `inventory` lines about 3 seconds apart | `payments` warns "permission denied for table payments" | No errors, `inventory` says nothing about new orders |
 | Query time | `inventory` rises to about 3 seconds | Normal | Normal |
+| Sessions waiting for a lock | At least one in `inventory` | None | None |
 | Errors | None | `payments` errors rise | None |
 | Kafka messages waiting | Grow for `inventory` | Grow for `payments` | Grow for `inventory` |
 | Kafka readers | Normal | Normal | `inventory` drops from 2 to 1 |
