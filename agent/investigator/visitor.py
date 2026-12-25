@@ -7,7 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from investigator import recovery, tools
-from investigator.choices import CAUSES, CONFIDENCE, FIXES, NO_FIX, NO_SERVICE, NOT_SURE
+from investigator.choices import CAUSES, CONFIDENCE, FIXES, NO_FIX, NO_PROBLEM, NO_SERVICE, NOT_SURE
 from investigator.instructions import COMPLAINT
 from investigator.tools import METRICS, SERVICES, Window
 
@@ -27,6 +27,8 @@ def choices():
         "services": [*SERVICES, NO_SERVICE, NOT_SURE],
         "fixes": FIXES,
         "not_sure": NOT_SURE,
+        "no_problem": NO_PROBLEM,
+        "no_service": NO_SERVICE,
         "no_fix": NO_FIX,
         "confidence": CONFIDENCE,
     }
@@ -104,7 +106,7 @@ def _trace(http, window, trace_id):
         for scope in resource["scopeSpans"]:
             steps += [_step(service, step) for step in scope["spans"]
                       if window.contains(int(step["startTimeUnixNano"]) / 1e9)]
-    return {"id": trace_id, "steps": sorted(steps, key=lambda step: step[0])}
+    return {"id": trace_id, "steps": sorted(steps, key=lambda step: (step[0], -step[3]))}
 
 
 def _step(service, step):
