@@ -2,6 +2,8 @@
 
 import threading
 
+import psycopg
+
 from controls import store
 
 LISTENER = "http://inventory:9000/actuator/listeners/order-placed"
@@ -37,6 +39,9 @@ class SlowQuery:
                             # SHARE mode lets others read the stock but not change it.
                             database.execute("LOCK TABLE inventory.stock IN SHARE MODE")
                             self._stop.wait(self.HOLD_SECONDS)
+            except psycopg.errors.AdminShutdown:
+                # Someone ended this session on purpose, which is the right fix, so the lock stays away.
+                return
             except Exception as error:
                 print(f"Lost the stock lock: {error}")
                 self._stop.wait(1)
