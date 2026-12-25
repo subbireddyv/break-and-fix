@@ -7,6 +7,9 @@ import { compose, open, start, storeStatus, waitForEvidence } from './play'
 
 test.describe.configure({ mode: 'serial' })
 
+// The game stops only orders that it has started itself.
+test.beforeAll(() => { compose('exec', '-T', 'controls', 'faults', 'orders', 'stop') })
+
 test('the store is repaired after the game crashes', async ({ browser }) => {
   const [page] = await open(browser)
   await start(page)
