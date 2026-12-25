@@ -77,6 +77,15 @@ def test_orders_flow_only_while_somebody_uses_the_page(world):
     assert world.calls == ["orders on", "orders off"]
 
 
+def test_orders_also_stop_after_a_crash_of_the_game(world):
+    world.let_pass(5, "anna")
+    world.new_game()
+    world.let_pass(170)
+    assert world.orders == "running"
+    world.let_pass(20)
+    assert world.orders == "stopped"
+
+
 def test_orders_that_somebody_else_started_are_not_stopped(world):
     world.start_orders()
     world.let_pass(5, "anna")

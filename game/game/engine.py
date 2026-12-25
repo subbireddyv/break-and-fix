@@ -44,7 +44,10 @@ class Game:
         self._status = {}
         self._next_check = self._next_status = 0
         self._last_page_contact = self._last_player_contact = None
-        self._orders_started_at = None
+        self._orders_started_at = storage.orders_started_at()
+        if self._orders_started_at:
+            # The page may still be open after a crash, so it gets the usual time to come back.
+            self._last_page_contact = clock()
         self._notice = None
         self._unfinished = storage.unfinished()
         if self._unfinished:
@@ -158,12 +161,17 @@ class Game:
             started = self._orders_started_at
             # The flow stops by itself after an hour, so it is started again while somebody uses the page.
             if self._status["orders"] == "stopped" or (started and now - started > SECONDS_BETWEEN_ORDER_STARTS):
-                self._controls.start_orders()
-                self._orders_started_at = now
+                self._start_orders(now)
         elif not used and self._orders_started_at:
             self._controls.stop_orders()
+            self._storage.save_orders_started_at(None)
             self._orders_started_at = None
             self._status = {}
+
+    def _start_orders(self, now):
+        self._storage.save_orders_started_at(now)
+        self._controls.start_orders()
+        self._orders_started_at = now
 
     def _drop_lost_round(self):
         round = self._round
@@ -213,8 +221,7 @@ class Game:
         status = self._controls.status()
         round.normal_seconds = status["normal_seconds"]
         if status["orders"] == "stopped":
-            self._controls.start_orders()
-            self._orders_started_at = now
+            self._start_orders(now)
         if status["failure"] is not None or status["normal_seconds"] < NORMAL_SECONDS:
             return
         round.choices = self._choices
