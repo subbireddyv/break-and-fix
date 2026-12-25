@@ -186,7 +186,8 @@ def requests_used():
     decoder, total, position = json.JSONDecoder(), REQUESTS_OUTSIDE_RUNS, 0
     while position < len(runs):
         run, position = decoder.raw_decode(runs, position)
-        total += run.get("requests", 0)
+        # The stand-in is a script and uses nothing of the free limit.
+        total += 0 if run.get("model") == "stand-in" else run.get("requests", 0)
         while position < len(runs) and runs[position].isspace():
             position += 1
     return total
