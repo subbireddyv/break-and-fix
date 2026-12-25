@@ -37,6 +37,10 @@ class Outbox {
                 .list();
     }
 
+    long count() {
+        return jdbc.sql("SELECT count(*) FROM outbox").query(Long.class).single();
+    }
+
     void delete(long id) {
         jdbc.sql("DELETE FROM outbox WHERE id = ?").param(id).update();
     }

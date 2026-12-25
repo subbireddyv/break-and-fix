@@ -1,5 +1,7 @@
 name: break-and-fix
 
 include:
-  - path: infra/compose.yaml
+  - path:
+      - infra/compose.yaml
+      - infra/monitoring.yaml
     env_file: .env

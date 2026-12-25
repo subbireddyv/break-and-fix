@@ -27,12 +27,34 @@ spring:
         max.block.ms: 5000
         request.timeout.ms: 5000
         delivery.timeout.ms: 10000
+    template:
+      observation-enabled: true
+    listener:
+      observation-enabled: true
+  task:
+    scheduling:
+      pool:
+        # One for the outbox publisher and one for the outbox metric, which must keep updating while Kafka is down.
+        size: 2
+
+jdbc:
+  includes: query
 
 outbox:
   poll-interval: 200ms
+  count-interval: 5s
 
 management:
   endpoints:
     web:
       exposure:
-        include: health
+        include: health, prometheus
+  observations:
+    enable:
+      tasks.scheduled: false
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        spring.kafka.listener: true
+        db.client.operation.duration: true

@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 4s
+
+scrape_configs:
+  - job_name: store
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["orders:8081"]
+        labels:
+          service: orders
+      - targets: ["inventory:8082"]
+        labels:
+          service: inventory
+      - targets: ["payments:8083"]
+        labels:
+          service: payments
+
+  - job_name: kafka
+    static_configs:
+      - targets: ["kafka-exporter:9308"]

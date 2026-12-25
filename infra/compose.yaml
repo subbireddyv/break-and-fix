@@ -1,4 +1,11 @@
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
 x-service: &service
+  logging: *logging
   depends_on:
     postgres:
       condition: service_healthy
@@ -9,6 +16,7 @@ x-service: &service
 services:
   postgres:
     image: postgres:18.7-alpine3.24
+    logging: *logging
     environment:
       POSTGRES_DB: store
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env}
@@ -30,6 +38,7 @@ services:
 
   kafka:
     image: apache/kafka:4.4.0
+    logging: *logging
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
