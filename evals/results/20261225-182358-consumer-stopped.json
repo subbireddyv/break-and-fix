@@ -1,0 +1,178 @@
+{
+  "failure": "consumer-stopped",
+  "started_at": "2026-12-25T18:23:58+00:00",
+  "run": {
+    "id": "20261225-182847",
+    "status": "finished",
+    "started_at": 1798223327.153633,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "instructions_version": "54672478",
+    "outcome": "answered",
+    "requests": 4,
+    "tool_calls": [
+      {
+        "result_id": "r1",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "http_request_time"
+        },
+        "worked": true,
+        "text": "orders: 18:24:47=0.005243 18:24:57=0.005243 18:25:07=0.005301 18:25:17=0.006117 18:25:27=0.006816 18:25:37=0.006641 18:25:47=0.005476 18:25:57=0.00549 18:26:07=0.006641 18:26:17=0.006641 18:26:27=0.009437 18:26:37=0.009437 18:26:47=0.009507 18:26:57=0.005557 18:27:07=0.005353 18:27:17=0.005398 18:27:27=0.005374 18:27:37=0.005374 18:27:47=0.005542 18:27:57=0.006641 18:28:07=0.006641 18:28:17=0.005554 18:28:27=0.005434 18:28:37=0.005572 18:28:47=0.006117"
+      },
+      {
+        "result_id": "r2",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "message_time"
+        },
+        "worked": true,
+        "text": "inventory: 18:24:47=0.004154 18:24:57=0.003824 18:25:07=0.00375 18:25:17=0.003804 18:25:27=0.003722 18:25:37=0.003434 18:25:47=0.003417 18:25:57=0.003397 18:26:07=0.003722 18:26:17=0.003775 18:26:27=0.005313 18:26:37=0.005033 18:26:47=0.003798 18:26:57=0.00381 18:27:07=0.003798 18:27:17=0.003775 18:27:27=0.003775 18:27:37=0.004614 18:27:47=0.005033 18:27:57=0.003798 18:28:07=0.003827 18:28:17=0.00402\norders: 18:24:47=0.002384 18:24:57=0.002437 18:25:07=0.002709 18:25:17=0.002753 18:25:27=0.002779 18:25:37=0.002734 18:25:47=0.002709 18:25:57=0.002761 18:26:07=0.002761 18:26:17=0.002687 18:26:27=0.002712 18:26:37=0.002734 18:26:47=0.002927 18:26:57=0.002927 18:27:07=0.002687 18:27:17=0.002779 18:27:27=0.003408 18:27:37=0.003408 18:27:47=0.003408 18:27:57=0.003408 18:28:07=0.003111 18:28:17=0.002936 18:28:27=0.002412\npayments: 18:24:47=0.003 18:24:57=0.003117 18:25:07=0.003277 18:25:17=0.00335 18:25:27=0.003277 18:25:37=0.003083 18:25:47=0.003041 18:25:57=0.003122 18:26:07=0.003277 18:26:17=0.003452 18:26:27=0.003452 18:26:37=0.003408 18:26:47=0.00335 18:26:57=0.003386 18:27:07=0.003452 18:27:17=0.003408 18:27:27=0.003408 18:27:37=0.003128 18:27:47=0.003058 18:27:57=0.003058 18:28:07=0.003163 18:28:17=0.003338"
+      },
+      {
+        "result_id": "r3",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "kafka_messages_waiting"
+        },
+        "worked": true,
+        "text": "inventory: 18:24:47=0 18:24:57=0 18:25:07=0 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=0 18:26:37=0 18:26:47=0 18:26:57=0 18:27:07=0 18:27:17=0 18:27:27=0 18:27:37=0 18:27:47=0 18:27:57=0 18:28:07=5 18:28:17=15 18:28:27=25 18:28:37=35 18:28:47=45\norders: 18:24:47=0 18:24:57=0 18:25:07=0 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=0 18:26:37=0 18:26:47=0 18:26:57=0 18:27:07=0 18:27:17=0 18:27:27=0 18:27:37=0 18:27:47=0 18:27:57=0 18:28:07=0 18:28:17=0 18:28:27=0 18:28:37=0 18:28:47=0\npayments: 18:24:47=0 18:24:57=0 18:25:07=0 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=0 18:26:37=0 18:26:47=0 18:26:57=0 18:27:07=0 18:27:17=0 18:27:27=0 18:27:37=0 18:27:47=0 18:27:57=0 18:28:07=0 18:28:17=0 18:28:27=0 18:28:37=0 18:28:47=0"
+      },
+      {
+        "result_id": "r4",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_connections_waited_for"
+        },
+        "worked": true,
+        "text": "inventory: 18:24:47=0 18:24:57=0 18:25:07=0 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=0 18:26:37=0 18:26:47=0 18:26:57=0 18:27:07=0 18:27:17=0 18:27:27=0 18:27:37=0 18:27:47=0 18:27:57=0 18:28:07=0 18:28:17=0 18:28:27=0 18:28:37=0 18:28:47=0\norders: 18:24:47=0 18:24:57=0 18:25:07=0 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=0 18:26:37=0 18:26:47=0 18:26:57=0 18:27:07=0 18:27:17=0 18:27:27=0 18:27:37=0 18:27:47=0 18:27:57=0 18:28:07=0 18:28:17=0 18:28:27=0 18:28:37=0 18:28:47=0\npayments: 18:24:47=0 18:24:57=0 18:25:07=0 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=0 18:26:37=0 18:26:47=0 18:26:57=0 18:27:07=0 18:27:17=0 18:27:27=0 18:27:37=0 18:27:47=0 18:27:57=0 18:28:07=0 18:28:17=0 18:28:27=0 18:28:37=0 18:28:47=0"
+      },
+      {
+        "result_id": "r5",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "kafka_readers"
+        },
+        "worked": true,
+        "text": "inventory: 18:24:47=2 18:24:57=2 18:25:07=2 18:25:17=2 18:25:27=2 18:25:37=2 18:25:47=2 18:25:57=2 18:26:07=2 18:26:17=2 18:26:27=2 18:26:37=2 18:26:47=2 18:26:57=2 18:27:07=2 18:27:17=2 18:27:27=2 18:27:37=2 18:27:47=2 18:27:57=2 18:28:07=1 18:28:17=1 18:28:27=1 18:28:37=1 18:28:47=1\norders: 18:24:47=3 18:24:57=3 18:25:07=3 18:25:17=3 18:25:27=3 18:25:37=3 18:25:47=3 18:25:57=3 18:26:07=3 18:26:17=3 18:26:27=3 18:26:37=3 18:26:47=3 18:26:57=3 18:27:07=3 18:27:17=3 18:27:27=3 18:27:37=3 18:27:47=3 18:27:57=3 18:28:07=3 18:28:17=3 18:28:27=3 18:28:37=3 18:28:47=3\npayments: 18:24:47=1 18:24:57=1 18:25:07=1 18:25:17=1 18:25:27=1 18:25:37=1 18:25:47=1 18:25:57=1 18:26:07=1 18:26:17=1 18:26:27=1 18:26:37=1 18:26:47=1 18:26:57=1 18:27:07=1 18:27:17=1 18:27:27=1 18:27:37=1 18:27:47=1 18:27:57=1 18:28:07=1 18:28:17=1 18:28:27=1 18:28:37=1 18:28:47=1"
+      },
+      {
+        "result_id": "r6",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "service_up"
+        },
+        "worked": true,
+        "text": "inventory: 18:24:47=1 18:24:57=1 18:25:07=1 18:25:17=1 18:25:27=1 18:25:37=1 18:25:47=1 18:25:57=1 18:26:07=1 18:26:17=1 18:26:27=1 18:26:37=1 18:26:47=1 18:26:57=1 18:27:07=1 18:27:17=1 18:27:27=1 18:27:37=1 18:27:47=1 18:27:57=1 18:28:07=1 18:28:17=1 18:28:27=1 18:28:37=1 18:28:47=1\norders: 18:24:47=1 18:24:57=1 18:25:07=1 18:25:17=1 18:25:27=1 18:25:37=1 18:25:47=1 18:25:57=1 18:26:07=1 18:26:17=1 18:26:27=1 18:26:37=1 18:26:47=1 18:26:57=1 18:27:07=1 18:27:17=1 18:27:27=1 18:27:37=1 18:27:47=1 18:27:57=1 18:28:07=1 18:28:17=1 18:28:27=1 18:28:37=1 18:28:47=1\npayments: 18:24:47=1 18:24:57=1 18:25:07=1 18:25:17=1 18:25:27=1 18:25:37=1 18:25:47=1 18:25:57=1 18:26:07=1 18:26:17=1 18:26:27=1 18:26:37=1 18:26:47=1 18:26:57=1 18:27:07=1 18:27:17=1 18:27:27=1 18:27:37=1 18:27:47=1 18:27:57=1 18:28:07=1 18:28:17=1 18:28:27=1 18:28:37=1 18:28:47=1"
+      },
+      {
+        "result_id": "r7",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "message_errors"
+        },
+        "worked": true,
+        "text": "payments: 18:24:47=0 18:24:57=0 18:25:07=0 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=0 18:26:37=0 18:26:47=0 18:26:57=0 18:27:07=0 18:27:17=0 18:27:27=0 18:27:37=0 18:27:47=0 18:27:57=0 18:28:07=0 18:28:17=0 18:28:27=0 18:28:37=0 18:28:47=0"
+      },
+      {
+        "result_id": "r8",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "outbox_messages_waiting"
+        },
+        "worked": true,
+        "text": "inventory: 18:24:47=0 18:24:57=1 18:25:07=0 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=1 18:26:37=1 18:26:47=0 18:26:57=1 18:27:07=1 18:27:17=1 18:27:27=0 18:27:37=0 18:27:47=0 18:27:57=0 18:28:07=0 18:28:17=0 18:28:27=0 18:28:37=0 18:28:47=0\norders: 18:24:47=0 18:24:57=0 18:25:07=0 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=0 18:26:37=0 18:26:47=1 18:26:57=1 18:27:07=0 18:27:17=0 18:27:27=0 18:27:37=0 18:27:47=0 18:27:57=0 18:28:07=0 18:28:17=0 18:28:27=0 18:28:37=0 18:28:47=0\npayments: 18:24:47=1 18:24:57=0 18:25:07=1 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=0 18:26:37=0 18:26:47=0 18:26:57=0 18:27:07=0 18:27:17=1 18:27:27=0 18:27:37=0 18:27:47=1 18:27:57=1 18:28:07=0 18:28:17=0 18:28:27=0 18:28:37=0 18:28:47=0"
+      },
+      {
+        "result_id": "r9",
+        "tool": "search_logs",
+        "arguments": {
+          "service": "inventory"
+        },
+        "worked": true,
+        "text": "18:28:00.390 inventory INFO Reserved 1 x mouse for order ed138ae8-0523-49e0-be27-3ccff2b54ee2 trace=60a46e3c2440243eb95c49513d419d61\n18:27:59.378 inventory INFO Reserved 1 x keyboard for order 32ab734e-dcdd-4680-af3b-a1af0b8709e9 trace=5fb1b21189f45c6339c097372bffab1a\n18:27:58.366 inventory INFO Reserved 1 x monitor for order 7bee138a-6b33-4fdc-ba56-90257e7351c9 trace=d5a4f1ab63fd36e3e9f78c9f5b9c9a23\n18:27:57.353 inventory INFO Reserved 1 x mouse for order f87b540a-2e06-4604-91ea-9081a5c5d97f trace=0b5e519299ef9a83a0ec910638de9e50\n18:27:56.340 inventory INFO Reserved 1 x keyboard for order e1c06ea8-eb73-4460-b213-e751158e9923 trace=84ef7066ea0a569c055bf635ef0ef397\n18:27:55.326 inventory INFO Reserved 1 x monitor for order 2bbed427-1e35-4847-9a97-4d734b852b2d trace=09f3410dbdb2c838f2e554d3aa76213b\n18:27:54.313 inventory INFO Reserved 1 x mouse for order 2a4b69bd-8625-4ba5-827f-7f7dbcdf38f8 trace=3ac086859480f331e43077a39e65016c\n18:27:53.302 inventory INFO Reserved 1 x keyboard for order 6bea8ddc-45c0-44cc-9d32-93e3a380d93f trace=e3a404c9e279ddc8d492ac3f94529fe1\n18:27:52.490 inventory INFO Released 1 x monitor from order db5298c4-4c44-45a7-980a-58c671238ade trace=3421cc39a8d7e456c606bc08b091beab\n18:27:52.290 inventory INFO Reserved 1 x monitor for order db5298c4-4c44-45a7-980a-58c671238ade trace=3421cc39a8d7e456c606bc08b091beab\n18:27:51.277 inventory INFO Reserved 1 x mouse for order bcb1f817-2ff6-4b89-aa62-4b85193a3fd3 trace=4f27d18d4442ff02ffa9271245ecf215\n18:27:50.264 inventory INFO Reserved 1 x keyboard for order 40592ba6-f896-4e62-8f7e-d061317d983d trace=69add4cf475902067db6eeda5feea9e6\n18:27:49.252 inventory INFO Reserved 1 x monitor for order 6264ee3a-6e78-4e33-a469-96c278557dfa trace=cd10d85433ebe5608a72954a998cea98\n18:27:48.240 inventory INFO Reserved 1 x mouse for order b66f6d7c-da42-4ee3-8193-c17e99c47832 trace=952842e37af11a13777cffcf27acb94e\n18:27:47.228 inventory INFO Reserved 1 x keyboard for order 8cb0f44a-457a-4678-83b4-c5ce8295d9c5 trace=93b46413c044aa85e00fae607614a871\n18:27:46.217 inventory INFO Reserved 1 x monitor for order 9483b141-bf81-4b8e-806e-f26b28f29840 trace=52f0105fa01d7fbf587e3ee4347b86a7\n18:27:45.205 inventory INFO Reserved 1 x mouse for order f0f630cc-3dc9-462c-bf90-6b04cc520c69 trace=559fa104e844298d28144a39f49110aa\n18:27:44.194 inventory INFO Reserved 1 x keyboard for order acf126a0-10ca-437d-9d6f-ec731561f85b trace=e142edfe66185d1a1aba051f9d9f2281\n18:27:43.183 inventory INFO Reserved 1 x monitor for order e95a005c-305a-423a-a56f-a83e39fc8177 trace=b2e91929a34f16669df5c8205f7e14dd\n18:27:42.371 inventory INFO Released 1 x mouse from order 08d6cfd2-344a-4b9c-9b34-9f62a2ba2a79 trace=71b64bb6ca66f68a1977e0bf6266796c\n18:27:42.171 inventory INFO Reserved 1 x mouse for order 08d6cfd2-344a-4b9c-9b34-9f62a2ba2a79 trace=71b64bb6ca66f68a1977e0bf6266796c\n18:27:41.160 inventory INFO Reserved 1 x keyboard for order edaa5b69-1f42-45d6-8287-36aba78c00a5 trace=2f95af9e18c99fc3efd2660d1324925f\n18:27:40.148 inventory INFO Reserved 1 x monitor for order 0c0a2a4d-916f-43c2-8f00-7c1b0f280097 trace=2672c2d4aea38a202259e7487da2e924\n18:27:39.135 inventory INFO Reserved 1 x mouse for order 6e0f45d2-5804-4c61-9313-f961306a0205 trace=35701ba17d8133f8dec74aad91a78b97\n18:27:38.122 inventory INFO Reserved 1 x keyboard for order 9fb016f3-b67c-4c66-8c76-34af27edad9e trace=0d30fcb9655cdf2a74454db7d15cd130\n18:27:37.111 inventory INFO Reserved 1 x monitor for order 8579e01c-46d0-4b88-ae76-e54b5aa079ee trace=3d771ee27d71f1140551730f7b0a1c50\n18:27:36.097 inventory INFO Reserved 1 x mouse for order b97e8f37-9a30-491a-8c3a-c414bd7ebd54 trace=941aa5361a0b10e9924899fc002712e3\n18:27:35.085 inventory INFO Reserved 1 x keyboard for order 77bc59dc-3133-43d7-b26f-934252ae0055 trace=98c7f44ee39138d848fd39ae85bae65d\n18:27:34.074 inventory INFO Reserved 1 x monitor for order d2fdc6f3-d612-4d3f-b5bf-0db49cb558e1 trace=a75ca157c95d723598f58ec7c9ef6b2c\n18:27:33.061 inventory INFO Reserved 1 x mouse for order 2f900981-2074-4c5f-acbc-0d3b71e1430b trace=dad0a1bd5fb5f48fdfc600a51ee6dd7b\n18:27:32.452 inventory INFO Released 1 x keyboard from order 359264e8-afa3-4092-8258-b49c6a43d7f9 trace=9f92bf5b531be9f635ba9a2eaf1179a1\n18:27:32.249 inventory INFO Reserved 1 x keyboard for order 359264e8-afa3-4092-8258-b49c6a43d7f9 trace=9f92bf5b531be9f635ba9a2eaf1179a1\n18:27:31.238 inventory INFO Reserved 1 x monitor for order 059b8f2a-ca87-483f-ad47-a869a50a5038 trace=e175df6d526a3f8e8df92f95913501fe\n18:27:30.227 inventory INFO Reserved 1 x mouse for order 0525b3b1-83dd-4bc8-bd67-057749f84b47 trace=35713e83d82caeb14a7157f4bdfdb1a4\n18:27:29.217 inventory INFO Reserved 1 x keyboard for order 3f6fc9b1-78d3-4a2c-afff-98510fd801bf trace=24b09aa355a6307294abac72dbdea87a\n18:27:28.206 inventory INFO Reserved 1 x monitor for order bde85454-9b18-4747-adac-1a0046115bdd trace=59b659fb0c889a08af2cb28362c5d5e1\n18:27:27.192 inventory INFO Reserved 1 x mouse for order fdc2bf84-3107-49a7-80d0-10d51bc352ee trace=90a01e43020a1ca99e06b2d48a2d48f4\n18:27:26.180 inventory INFO Reserved 1 x keyboard for order e1b2e1ad-20de-476c-aa1f-e25f1cc23dee trace=a2d67a2236677d8dba1929cb22ddca6e\n18:27:25.169 inventory INFO Reserved 1 x monitor for order 15d648a6-0c98-442c-83ab-cedbd5bd8f83 trace=b6ef66e4fa12b0a015bf713e1df0e333\n18:27:24.156 inventory INFO Reserved 1 x mouse for order 80911862-7b79-4271-a9a8-03d38940c818 trace=2a6434dba1ebd71859ddc2e0503f5b6b\nThere are older lines that are not shown."
+      }
+    ],
+    "original_answer": {
+      "service": "inventory",
+      "evidence": [
+        {
+          "meaning": "Kafka messages waiting for the inventory service started accumulating at 18:28:07.",
+          "result_id": "r3",
+          "quote": "inventory: 18:24:47=0 18:24:57=0 18:25:07=0 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=0 18:26:37=0 18:26:47=0 18:26:57=0 18:27:07=0 18:27:17=0 18:27:27=0 18:27:37=0 18:27:47=0 18:27:57=0 18:28:07=5 18:28:17=15 18:28:27=25 18:28:37=35 18:28:47=45"
+        },
+        {
+          "quote": "inventory: 18:24:47=2 18:24:57=2 18:25:07=2 18:25:17=2 18:25:27=2 18:25:37=2 18:25:47=2 18:25:57=2 18:26:07=2 18:26:17=2 18:26:27=2 18:26:37=2 18:26:47=2 18:26:57=2 18:27:07=2 18:27:17=2 18:27:27=2 18:27:37=2 18:27:47=2 18:27:57=2 18:28:07=1 18:28:17=1 18:28:27=1 18:28:37=1 18:28:47=1",
+          "meaning": "The number of Kafka readers in the inventory service dropped from 2 to 1.",
+          "result_id": "r5"
+        },
+        {
+          "meaning": "Inventory service log messages stopped appearing after 18:28:00.",
+          "result_id": "r9",
+          "quote": "18:28:00.390 inventory INFO Reserved 1 x mouse for order ed138ae8-0523-49e0-be27-3ccff2b54ee2 trace=60a46e3c2440243eb95c49513d419d61"
+        }
+      ],
+      "confidence": "high",
+      "cause": "consumer-stopped",
+      "explanation": "The inventory service stopped one of its Kafka readers, causing incoming messages to accumulate and orders not to finish in time. Starting the inventory reader will resume message processing.",
+      "fix": "start-inventory-reader"
+    },
+    "answer": {
+      "service": "inventory",
+      "evidence": [
+        {
+          "meaning": "Kafka messages waiting for the inventory service started accumulating at 18:28:07.",
+          "result_id": "r3",
+          "quote": "inventory: 18:24:47=0 18:24:57=0 18:25:07=0 18:25:17=0 18:25:27=0 18:25:37=0 18:25:47=0 18:25:57=0 18:26:07=0 18:26:17=0 18:26:27=0 18:26:37=0 18:26:47=0 18:26:57=0 18:27:07=0 18:27:17=0 18:27:27=0 18:27:37=0 18:27:47=0 18:27:57=0 18:28:07=5 18:28:17=15 18:28:27=25 18:28:37=35 18:28:47=45"
+        },
+        {
+          "quote": "inventory: 18:24:47=2 18:24:57=2 18:25:07=2 18:25:17=2 18:25:27=2 18:25:37=2 18:25:47=2 18:25:57=2 18:26:07=2 18:26:17=2 18:26:27=2 18:26:37=2 18:26:47=2 18:26:57=2 18:27:07=2 18:27:17=2 18:27:27=2 18:27:37=2 18:27:47=2 18:27:57=2 18:28:07=1 18:28:17=1 18:28:27=1 18:28:37=1 18:28:47=1",
+          "meaning": "The number of Kafka readers in the inventory service dropped from 2 to 1.",
+          "result_id": "r5"
+        },
+        {
+          "meaning": "Inventory service log messages stopped appearing after 18:28:00.",
+          "result_id": "r9",
+          "quote": "18:28:00.390 inventory INFO Reserved 1 x mouse for order ed138ae8-0523-49e0-be27-3ccff2b54ee2 trace=60a46e3c2440243eb95c49513d419d61"
+        }
+      ],
+      "confidence": "high",
+      "cause": "consumer-stopped",
+      "explanation": "The inventory service stopped one of its Kafka readers, causing incoming messages to accumulate and orders not to finish in time. Starting the inventory reader will resume message processing.",
+      "fix": "start-inventory-reader"
+    },
+    "removed_evidence": 0,
+    "seconds": 10.1,
+    "tokens": 29363,
+    "model_version": "gemini-3.5-flash-lite",
+    "answered_at": 1798223337.2494986,
+    "problems_before_fix": [
+      "no orders are being finished",
+      "55 Kafka messages are waiting"
+    ],
+    "approve_before": 1798223457.2494986,
+    "decision": {
+      "run_id": "20261225-182847",
+      "fix": "start-inventory-reader",
+      "approved": true,
+      "by": "script",
+      "decided_at": 1798223339.3927815,
+      "worked": true,
+      "detail": "Started the reader.",
+      "finished_at": 1798223339.441894
+    },
+    "recovery": {
+      "status": "recovered",
+      "seconds": 10,
+      "problems": []
+    }
+  },
+  "approved_by": "script",
+  "failure_ended_by_time_limit": false,
+  "score": {
+    "cause_correct": true,
+    "original_cause_correct": true,
+    "fix_correct": true,
+    "repaired_by_fix": true
+  }
+}

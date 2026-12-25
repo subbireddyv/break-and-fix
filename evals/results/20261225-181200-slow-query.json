@@ -1,0 +1,186 @@
+{
+  "failure": "slow-query",
+  "started_at": "2026-12-25T18:12:00+00:00",
+  "run": {
+    "id": "20261225-181644",
+    "status": "finished",
+    "started_at": 1798222604.393031,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "instructions_version": "54672478",
+    "outcome": "answered",
+    "requests": 7,
+    "tool_calls": [
+      {
+        "result_id": "r1",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "http_request_time"
+        },
+        "worked": true,
+        "text": "orders: 18:12:44=0.005561 18:12:54=0.005447 18:13:04=0.005476 18:13:14=0.005567 18:13:24=0.006408 18:13:34=0.006117 18:13:44=0.005569 18:13:54=0.006152 18:14:04=0.005577 18:14:14=0.006431 18:14:24=0.006554 18:14:34=0.006816 18:14:44=0.007515 18:14:54=0.007515 18:15:04=0.006816 18:15:14=0.006117 18:15:24=0.006641 18:15:34=0.005567 18:15:44=0.005563 18:15:54=0.005374 18:16:04=0.005343 18:16:14=0.005458 18:16:24=0.00549 18:16:34=0.005499 18:16:44=0.005481"
+      },
+      {
+        "result_id": "r2",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "message_time"
+        },
+        "worked": true,
+        "text": "inventory: 18:12:44=0.004072 18:12:54=0.003475 18:13:04=0.004054 18:13:14=0.00381 18:13:24=0.004072 18:13:34=0.00381 18:13:44=0.00395 18:13:54=0.004124 18:14:04=0.004614 18:14:14=0.004614 18:14:24=0.004054 18:14:34=0.003747 18:14:44=0.003483 18:14:54=0.00346 18:15:04=0.005033 18:15:14=0.005313 18:15:24=0.005313 18:15:34=0.003722 18:15:44=0.003471 18:15:54=0.003377 18:16:04=0.007969 18:16:14=3.114 18:16:24=3.191 18:16:34=3.201 18:16:44=3.201\norders: 18:12:44=0.002687 18:12:54=0.002774 18:13:04=0.002784 18:13:14=0.003076 18:13:24=0.002787 18:13:34=0.002787 18:13:44=0.00275 18:13:54=0.002782 18:14:04=0.003102 18:14:14=0.003102 18:14:24=0.002927 18:14:34=0.002927 18:14:44=0.002709 18:14:54=0.003058 18:15:04=0.003058 18:15:14=0.002709 18:15:24=0.002936 18:15:34=0.002936 18:15:44=0.003 18:15:54=0.002927 18:16:04=0.00279 18:16:14=0.002534 18:16:24=0.002656 18:16:34=0.003006 18:16:44=0.003338\npayments: 18:12:44=0.003757 18:12:54=0.003117 18:13:04=0.00339 18:13:14=0.003425 18:13:24=0.003635 18:13:34=0.00381 18:13:44=0.003757 18:13:54=0.003757 18:14:04=0.003757 18:14:14=0.003816 18:14:24=0.003736 18:14:34=0.003699 18:14:44=0.003757 18:14:54=0.003136 18:15:04=0.003135 18:15:14=0.003757 18:15:24=0.003801 18:15:34=0.003478 18:15:44=0.003355 18:15:54=0.003 18:16:04=0.003138 18:16:14=0.003216 18:16:24=0.003093 18:16:34=0.003338 18:16:44=0.003425"
+      },
+      {
+        "result_id": "r3",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_query_time"
+        },
+        "worked": true,
+        "text": "inventory: 18:12:44=0.001625 18:12:54=0.001386 18:13:04=0.001332 18:13:14=0.0015 18:13:24=0.001643 18:13:34=0.001721 18:13:44=0.001618 18:13:54=0.001538 18:14:04=0.001389 18:14:14=0.00152 18:14:24=0.001783 18:14:34=0.00212 18:14:44=0.002217 18:14:54=0.002267 18:15:04=0.002136 18:15:14=0.002125 18:15:24=0.001874 18:15:34=0.001856 18:15:44=0.001697 18:15:54=0.001844 18:16:04=0.002199 18:16:14=2.631 18:16:24=3.099 18:16:34=3.142 18:16:44=3.138\norders: 18:12:44=0.001835 18:12:54=0.00173 18:13:04=0.001835 18:13:14=0.00208 18:13:24=0.002185 18:13:34=0.002187 18:13:44=0.002208 18:13:54=0.002281 18:14:04=0.00208 18:14:14=0.001396 18:14:24=0.00185 18:14:34=0.00208 18:14:44=0.001879 18:14:54=0.001718 18:15:04=0.002075 18:15:14=0.002075 18:15:24=0.001992 18:15:34=0.001841 18:15:44=0.001905 18:15:54=0.001718 18:16:04=0.001743 18:16:14=0.001769 18:16:24=0.00158 18:16:34=0.00187 18:16:44=0.001908\npayments: 18:12:44=0.001857 18:12:54=0.001765 18:13:04=0.002178 18:13:14=0.002289 18:13:24=0.002307 18:13:34=0.002319 18:13:44=0.002316 18:13:54=0.002254 18:14:04=0.002309 18:14:14=0.002327 18:14:24=0.002309 18:14:34=0.002309 18:14:44=0.002254 18:14:54=0.002126 18:15:04=0.00171 18:15:14=0.00161 18:15:24=0.001512 18:15:34=0.001562 18:15:44=0.001818 18:15:54=0.002032 18:16:04=0.001818 18:16:14=0.001728 18:16:24=0.00159 18:16:34=0.001992 18:16:44=0.002403"
+      },
+      {
+        "result_id": "r4",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_connections_waited_for"
+        },
+        "worked": true,
+        "text": "inventory: 18:12:44=0 18:12:54=0 18:13:04=0 18:13:14=0 18:13:24=0 18:13:34=0 18:13:44=0 18:13:54=0 18:14:04=0 18:14:14=0 18:14:24=0 18:14:34=0 18:14:44=0 18:14:54=0 18:15:04=0 18:15:14=0 18:15:24=0 18:15:34=0 18:15:44=0 18:15:54=0 18:16:04=0 18:16:14=0 18:16:24=0 18:16:34=0 18:16:44=0\norders: 18:12:44=0 18:12:54=0 18:13:04=0 18:13:14=0 18:13:24=0 18:13:34=0 18:13:44=0 18:13:54=0 18:14:04=0 18:14:14=0 18:14:24=0 18:14:34=0 18:14:44=0 18:14:54=0 18:15:04=0 18:15:14=0 18:15:24=0 18:15:34=0 18:15:44=0 18:15:54=0 18:16:04=0 18:16:14=0 18:16:24=0 18:16:34=0 18:16:44=0\npayments: 18:12:44=0 18:12:54=0 18:13:04=0 18:13:14=0 18:13:24=0 18:13:34=0 18:13:44=0 18:13:54=0 18:14:04=0 18:14:14=0 18:14:24=0 18:14:34=0 18:14:44=0 18:14:54=0 18:15:04=0 18:15:14=0 18:15:24=0 18:15:34=0 18:15:44=0 18:15:54=0 18:16:04=0 18:16:14=0 18:16:24=0 18:16:34=0 18:16:44=0"
+      },
+      {
+        "result_id": "r5",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_query_time"
+        },
+        "worked": true,
+        "text": "inventory: 18:12:44=0.001625 18:12:54=0.001386 18:13:04=0.001332 18:13:14=0.0015 18:13:24=0.001643 18:13:34=0.001721 18:13:44=0.001618 18:13:54=0.001538 18:14:04=0.001389 18:14:14=0.00152 18:14:24=0.001783 18:14:34=0.00212 18:14:44=0.002217 18:14:54=0.002267 18:15:04=0.002136 18:15:14=0.002125 18:15:24=0.001874 18:15:34=0.001856 18:15:44=0.001697 18:15:54=0.001844 18:16:04=0.002199 18:16:14=2.631 18:16:24=3.099 18:16:34=3.142 18:16:44=3.138\norders: 18:12:44=0.001835 18:12:54=0.00173 18:13:04=0.001835 18:13:14=0.00208 18:13:24=0.002185 18:13:34=0.002187 18:13:44=0.002208 18:13:54=0.002281 18:14:04=0.00208 18:14:14=0.001396 18:14:24=0.00185 18:14:34=0.00208 18:14:44=0.001879 18:14:54=0.001718 18:15:04=0.002075 18:15:14=0.002075 18:15:24=0.001992 18:15:34=0.001841 18:15:44=0.001905 18:15:54=0.001718 18:16:04=0.001743 18:16:14=0.001769 18:16:24=0.00158 18:16:34=0.00187 18:16:44=0.001908\npayments: 18:12:44=0.001857 18:12:54=0.001765 18:13:04=0.002178 18:13:14=0.002289 18:13:24=0.002307 18:13:34=0.002319 18:13:44=0.002316 18:13:54=0.002254 18:14:04=0.002309 18:14:14=0.002327 18:14:24=0.002309 18:14:34=0.002309 18:14:44=0.002254 18:14:54=0.002126 18:15:04=0.00171 18:15:14=0.00161 18:15:24=0.001512 18:15:34=0.001562 18:15:44=0.001818 18:15:54=0.002032 18:16:04=0.001818 18:16:14=0.001728 18:16:24=0.00159 18:16:34=0.001992 18:16:44=0.002403"
+      },
+      {
+        "result_id": "r6",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_connections_in_use"
+        },
+        "worked": true,
+        "text": "inventory: 18:12:44=0 18:12:54=0 18:13:04=0 18:13:14=0 18:13:24=0 18:13:34=0 18:13:44=0 18:13:54=0 18:14:04=0 18:14:14=0 18:14:24=0 18:14:34=0 18:14:44=0 18:14:54=0 18:15:04=0 18:15:14=0 18:15:24=0 18:15:34=0 18:15:44=0 18:15:54=0 18:16:04=1 18:16:14=1 18:16:24=1 18:16:34=1 18:16:44=1\norders: 18:12:44=0 18:12:54=0 18:13:04=0 18:13:14=0 18:13:24=0 18:13:34=0 18:13:44=0 18:13:54=1 18:14:04=0 18:14:14=0 18:14:24=0 18:14:34=0 18:14:44=0 18:14:54=0 18:15:04=0 18:15:14=0 18:15:24=0 18:15:34=0 18:15:44=0 18:15:54=0 18:16:04=0 18:16:14=0 18:16:24=0 18:16:34=0 18:16:44=0\npayments: 18:12:44=0 18:12:54=0 18:13:04=0 18:13:14=0 18:13:24=0 18:13:34=0 18:13:44=0 18:13:54=0 18:14:04=0 18:14:14=0 18:14:24=0 18:14:34=0 18:14:44=0 18:14:54=0 18:15:04=0 18:15:14=0 18:15:24=0 18:15:34=0 18:15:44=0 18:15:54=0 18:16:04=0 18:16:14=0 18:16:24=0 18:16:34=0 18:16:44=0"
+      },
+      {
+        "result_id": "r7",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_connections_limit"
+        },
+        "worked": true,
+        "text": "inventory: 18:12:44=10 18:12:54=10 18:13:04=10 18:13:14=10 18:13:24=10 18:13:34=10 18:13:44=10 18:13:54=10 18:14:04=10 18:14:14=10 18:14:24=10 18:14:34=10 18:14:44=10 18:14:54=10 18:15:04=10 18:15:14=10 18:15:24=10 18:15:34=10 18:15:44=10 18:15:54=10 18:16:04=10 18:16:14=10 18:16:24=10 18:16:34=10 18:16:44=10\norders: 18:12:44=10 18:12:54=10 18:13:04=10 18:13:14=10 18:13:24=10 18:13:34=10 18:13:44=10 18:13:54=10 18:14:04=10 18:14:14=10 18:14:24=10 18:14:34=10 18:14:44=10 18:14:54=10 18:15:04=10 18:15:14=10 18:15:24=10 18:15:34=10 18:15:44=10 18:15:54=10 18:16:04=10 18:16:14=10 18:16:24=10 18:16:34=10 18:16:44=10\npayments: 18:12:44=10 18:12:54=10 18:13:04=10 18:13:14=10 18:13:24=10 18:13:34=10 18:13:44=10 18:13:54=10 18:14:04=10 18:14:14=10 18:14:24=10 18:14:34=10 18:14:44=10 18:14:54=10 18:15:04=10 18:15:14=10 18:15:24=10 18:15:34=10 18:15:44=10 18:15:54=10 18:16:04=10 18:16:14=10 18:16:24=10 18:16:34=10 18:16:44=10"
+      },
+      {
+        "result_id": "r8",
+        "tool": "search_logs",
+        "arguments": {
+          "service": "inventory"
+        },
+        "worked": true,
+        "text": "18:16:43.391 inventory INFO Reserved 1 x keyboard for order bf2aa95e-1d97-4a67-8474-23ee02824e85 trace=76151e1d7c5de4d85eb57300b5dee1df\n18:16:40.387 inventory INFO Reserved 1 x monitor for order 6d03f69b-c9e9-493b-bfa2-d93d58409cef trace=0ab0b04b6b6aa25e4d27bf0768b50b66\n18:16:37.384 inventory INFO Reserved 1 x mouse for order 899d6e48-0289-431f-a14b-cf9cee4fb7a7 trace=44c93b73190f4a8452602308c8caec14\n18:16:34.380 inventory INFO Reserved 1 x keyboard for order 1b1eef9b-f01e-41d6-ac36-b27ad470c2f5 trace=48aa2c7628cc21ebfced229d3b1bc9ad\n18:16:31.377 inventory INFO Released 1 x mouse from order 83969326-f4e3-44b2-abb6-d0cdeda0b3d2 trace=0011e866da3de4dfd178aa31ee0edbeb\n18:16:31.373 inventory INFO Reserved 1 x monitor for order 79a63a8c-586e-4154-bdd5-71354dd2ce23 trace=d4805740bace0d7ce35cd6c587fffd29\n18:16:28.369 inventory INFO Reserved 1 x mouse for order 83969326-f4e3-44b2-abb6-d0cdeda0b3d2 trace=0011e866da3de4dfd178aa31ee0edbeb\n18:16:25.365 inventory INFO Reserved 1 x keyboard for order e76c4871-74f0-4a7b-8d98-7b0de41a325b trace=269c4ec6c95c4abf844cb01232a8d76e\n18:16:22.361 inventory INFO Reserved 1 x monitor for order 5a37afc2-c4ca-4273-a78b-83693794eff6 trace=9ffaf8fa199418609b72440d272d1b2c\n18:16:19.357 inventory INFO Reserved 1 x mouse for order ebf6c937-f7b4-480f-8a40-618f9acfcf94 trace=1be68b04787f95852f60804afa950926\n18:16:16.354 inventory INFO Reserved 1 x keyboard for order 0f99f04c-c26c-42f5-a810-887fe81e1ed7 trace=25aa18b5fd02ed8baef3e5bbc7b8ceab\n18:16:13.351 inventory INFO Reserved 1 x monitor for order 1cf4166e-b0d5-4272-9b64-b01e0cf897d9 trace=28198b832c1714645b85564630e220b5\n18:16:10.347 inventory INFO Reserved 1 x mouse for order ee9f4c6a-6ee8-4a4e-a0f3-d999a43516d3 trace=30f46a78f226e8805b0e40a0f7bea21a\n18:16:07.345 inventory INFO Reserved 1 x keyboard for order 2a822c11-57ee-414a-88cc-80bbee9cdaa9 trace=f59dc8082f178f539207479015c3fcdd\n18:16:04.341 inventory INFO Reserved 1 x monitor for order 06a99e1b-23d2-4a39-a206-985459fa4b88 trace=d383f43ef9ee4262dfdd8ff5172a5a7b\n18:16:01.337 inventory INFO Reserved 1 x mouse for order de9a45c8-13fb-4c37-9c62-bb573b0b137f trace=ab8b562f03a1943a51a9e04be6fe55a7\n18:15:58.015 inventory INFO Released 1 x keyboard from order d9ba1e7d-1758-40d2-ac0a-f24b430abbcf trace=c7b409c86aaedf0e3b97d7b20ff1001d\n18:15:57.656 inventory INFO Reserved 1 x keyboard for order d9ba1e7d-1758-40d2-ac0a-f24b430abbcf trace=c7b409c86aaedf0e3b97d7b20ff1001d\n18:15:56.640 inventory INFO Reserved 1 x monitor for order 8f800153-4aae-455e-bbc2-55885cdd5fad trace=2cadd811fa1f0cf1bfe0874f6384c013\n18:15:55.628 inventory INFO Reserved 1 x mouse for order 5ab081f4-28bf-410b-a080-2d49cf139165 trace=de02073aa0500837a629249fc6e24487\n18:15:54.616 inventory INFO Reserved 1 x keyboard for order ab1ba931-28c7-4e64-8217-50c07020ec91 trace=551812b861104c7defdc1f18fe383394\n18:15:53.608 inventory INFO Reserved 1 x monitor for order 2da7f0be-7435-4710-ad7b-b33e3f3099f5 trace=73dc661764c89b7eeb7cdd731ede1020\n18:15:52.592 inventory INFO Reserved 1 x mouse for order 6af4a51f-c24e-4c6b-bee3-ac0075f4d45e trace=a2a6f88e549ec3d28cb70b255d88ec26\n18:15:51.580 inventory INFO Reserved 1 x keyboard for order fd95d337-7700-4f71-a5af-5cc437d74306 trace=44fe2aa1cc7197d4f050dcc068df49c0\n18:15:50.569 inventory INFO Reserved 1 x monitor for order f7742546-f3e5-490f-99e2-78def0e3b041 trace=fa4e7e1eb935c90b0c99f5ef5a348be6\n18:15:49.558 inventory INFO Reserved 1 x mouse for order 303c97c1-aa90-45e4-ad3c-e2fc8870fca8 trace=b7372da00eb1af4433f4427fa57557e3\n18:15:48.545 inventory INFO Reserved 1 x keyboard for order 93a1f390-63b8-4327-935d-470c186ba3a8 trace=6e55f303fcd24e3a168c423c608054f3\n18:15:47.891 inventory INFO Released 1 x monitor from order 1b231f38-c1ab-4b62-8d13-5ea70e1fe5a6 trace=11543cbb60de4d082f66834e8d8913d8\n18:15:47.532 inventory INFO Reserved 1 x monitor for order 1b231f38-c1ab-4b62-8d13-5ea70e1fe5a6 trace=11543cbb60de4d082f66834e8d8913d8\n18:15:46.521 inventory INFO Reserved 1 x mouse for order 6196e157-cc09-43b3-b649-c6321b546038 trace=2d812e6b64a75f7dd01c14abd1bfff26\n18:15:45.510 inventory INFO Reserved 1 x keyboard for order 2de13f3b-f7d0-476a-910b-411c0dce9f53 trace=9fbfc73d87316494785af2463fcbb83a\n18:15:44.498 inventory INFO Reserved 1 x monitor for order c449feb2-495d-4280-9296-b95a7e521828 trace=2fcb398115ede4070876c2cd7bc173b5\n18:15:43.487 inventory INFO Reserved 1 x mouse for order 372e2fb7-1969-41b4-8384-a44bd18c27a9 trace=82457a02cc8eddaee3ce1653743d9fe1\n18:15:42.675 inventory INFO Reserved 1 x keyboard for order 888f2ae3-3ec5-4823-82b6-50d084877d43 trace=a8767c25bebd96a284aec73f61bc9a45\n18:15:41.664 inventory INFO Reserved 1 x monitor for order 724fd302-1aea-41c6-b33f-b4dc79514ec3 trace=a110bf28c3b915f79affdcdb42c4554a\n18:15:40.651 inventory INFO Reserved 1 x mouse for order 07fd22fd-f8b6-4135-985f-1a48a1371e0d trace=0cc096f2df5c8b92acc8e8d1836a5b6c\n18:15:39.639 inventory INFO Reserved 1 x keyboard for order 0199405c-7e60-4746-9086-fbd85e4d2c5e trace=e088a21e70d1748c06a6beb920f52c0c\n18:15:38.627 inventory INFO Reserved 1 x monitor for order 44412636-f7d0-42b3-9c0a-bf855dcf8f54 trace=c1e738867f4ce27a98325642fc3e87ef\n18:15:37.964 inventory INFO Released 1 x mouse from order d431a658-ee8e-4791-9068-66a5d51bd23c trace=1d68819aa39d495c8a98c3345c0d0e62\n18:15:37.615 inventory INFO Reserved 1 x mouse for order d431a658-ee8e-4791-9068-66a5d51bd23c trace=1d68819aa39d495c8a98c3345c0d0e62\nThere are older lines that are not shown."
+      },
+      {
+        "result_id": "r9",
+        "tool": "find_traces",
+        "arguments": {
+          "service": "inventory",
+          "longer_than_ms": 1000
+        },
+        "worked": true,
+        "text": "trace=e5c4fd0bb9ecb4f4cacea406a35bfb08 18:16:43 inventory order-placed process 3004ms\ntrace=e5c4fd0bb9ecb4f4cacea406a35bfb08 18:16:43 inventory query 3000ms\ntrace=e5c4fd0bb9ecb4f4cacea406a35bfb08 18:16:43 inventory connection 3004ms\ntrace=76151e1d7c5de4d85eb57300b5dee1df 18:16:40 inventory order-placed process 3003ms\ntrace=76151e1d7c5de4d85eb57300b5dee1df 18:16:40 inventory connection 3003ms\ntrace=76151e1d7c5de4d85eb57300b5dee1df 18:16:40 inventory query 3000ms\ntrace=ab0b04b6b6aa25e4d27bf0768b50b66 18:16:37 inventory connection 3003ms\ntrace=ab0b04b6b6aa25e4d27bf0768b50b66 18:16:37 inventory query 3000ms\ntrace=ab0b04b6b6aa25e4d27bf0768b50b66 18:16:37 inventory order-placed process 3003ms\ntrace=44c93b73190f4a8452602308c8caec14 18:16:34 inventory order-placed process 3002ms\ntrace=44c93b73190f4a8452602308c8caec14 18:16:34 inventory query 2998ms\ntrace=44c93b73190f4a8452602308c8caec14 18:16:34 inventory connection 3002ms\ntrace=48aa2c7628cc21ebfced229d3b1bc9ad 18:16:31 inventory order-placed process 3007ms\ntrace=48aa2c7628cc21ebfced229d3b1bc9ad 18:16:31 inventory query 3003ms\ntrace=48aa2c7628cc21ebfced229d3b1bc9ad 18:16:31 inventory connection 3006ms\ntrace=d4805740bace0d7ce35cd6c587fffd29 18:16:28 inventory connection 3004ms\ntrace=d4805740bace0d7ce35cd6c587fffd29 18:16:28 inventory order-placed process 3004ms\ntrace=d4805740bace0d7ce35cd6c587fffd29 18:16:28 inventory query 3000ms\ntrace=11e866da3de4dfd178aa31ee0edbeb 18:16:25 inventory connection 3001ms\ntrace=11e866da3de4dfd178aa31ee0edbeb 18:16:25 inventory query 2998ms\ntrace=11e866da3de4dfd178aa31ee0edbeb 18:16:25 inventory order-placed process 3001ms\ntrace=269c4ec6c95c4abf844cb01232a8d76e 18:16:22 inventory order-placed process 3004ms\ntrace=269c4ec6c95c4abf844cb01232a8d76e 18:16:22 inventory connection 3004ms\ntrace=269c4ec6c95c4abf844cb01232a8d76e 18:16:22 inventory query 3000ms\ntrace=9ffaf8fa199418609b72440d272d1b2c 18:16:19 inventory order-placed process 3004ms\ntrace=9ffaf8fa199418609b72440d272d1b2c 18:16:19 inventory connection 3003ms\ntrace=9ffaf8fa199418609b72440d272d1b2c 18:16:19 inventory query 3000ms\ntrace=1be68b04787f95852f60804afa950926 18:16:16 inventory order-placed process 3004ms\ntrace=1be68b04787f95852f60804afa950926 18:16:16 inventory connection 3002ms\ntrace=1be68b04787f95852f60804afa950926 18:16:16 inventory query 2999ms"
+      },
+      {
+        "result_id": "r10",
+        "tool": "read_trace",
+        "arguments": {
+          "trace_id": "e5c4fd0bb9ecb4f4cacea406a35bfb08"
+        },
+        "worked": true,
+        "text": "18:16:13.655 orders http post /orders 5ms\n18:16:13.656 orders connection 3ms\n18:16:13.656 orders query 1ms [INSERT INTO orders (id, idempotency_key, sku, quantity, payment_method, status) VALUES (?, ?, ?, ?, ?, 'PENDING') ON CONFLICT (idempotency_key) DO NOTHING]\n18:16:13.657 orders query 0ms [SELECT id, sku, quantity, payment_method, status, rejection_reason FROM orders WHERE idempotency_key = ?]\n18:16:13.657 orders query 0ms [INSERT INTO outbox (topic, message_key, payload, trace_parent) VALUES (?, ?, ?, ?)]\n18:16:13.847 orders outbox publish 8ms\n18:16:13.847 orders order-placed send 6ms\n18:16:13.853 orders connection 1ms\n18:16:13.853 orders query 1ms [DELETE FROM outbox WHERE id = ?]\n18:16:43.393 inventory order-placed process 3004ms\n18:16:43.393 inventory connection 3004ms\n18:16:43.393 inventory query 0ms [INSERT INTO reservations (order_id, sku, quantity, status) VALUES (?, ?, ?, 'RESERVED') ON CONFLICT (order_id) DO NOTHING]\n18:16:43.393 inventory query 3000ms [UPDATE stock SET available = available - ? WHERE sku = ? AND available >= ? RETURNING unit_price_cents]"
+      },
+      {
+        "result_id": "r11",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_connections_waited_for"
+        },
+        "worked": true,
+        "text": "inventory: 18:12:44=0 18:12:54=0 18:13:04=0 18:13:14=0 18:13:24=0 18:13:34=0 18:13:44=0 18:13:54=0 18:14:04=0 18:14:14=0 18:14:24=0 18:14:34=0 18:14:44=0 18:14:54=0 18:15:04=0 18:15:14=0 18:15:24=0 18:15:34=0 18:15:44=0 18:15:54=0 18:16:04=0 18:16:14=0 18:16:24=0 18:16:34=0 18:16:44=0\norders: 18:12:44=0 18:12:54=0 18:13:04=0 18:13:14=0 18:13:24=0 18:13:34=0 18:13:44=0 18:13:54=0 18:14:04=0 18:14:14=0 18:14:24=0 18:14:34=0 18:14:44=0 18:14:54=0 18:15:04=0 18:15:14=0 18:15:24=0 18:15:34=0 18:15:44=0 18:15:54=0 18:16:04=0 18:16:14=0 18:16:24=0 18:16:34=0 18:16:44=0\npayments: 18:12:44=0 18:12:54=0 18:13:04=0 18:13:14=0 18:13:24=0 18:13:34=0 18:13:44=0 18:13:54=0 18:14:04=0 18:14:14=0 18:14:24=0 18:14:34=0 18:14:44=0 18:14:54=0 18:15:04=0 18:15:14=0 18:15:24=0 18:15:34=0 18:15:44=0 18:15:54=0 18:16:04=0 18:16:14=0 18:16:24=0 18:16:34=0 18:16:44=0"
+      }
+    ],
+    "original_answer": {
+      "confidence": "high",
+      "evidence": [
+        {
+          "result_id": "r3",
+          "meaning": "Inventory service database queries became slow starting around 18:16:14",
+          "quote": "inventory: 18:16:14=2.631 18:16:24=3.099 18:16:34=3.142 18:16:44=3.138"
+        },
+        {
+          "meaning": "Traces show that the stock update query takes 3000 milliseconds",
+          "result_id": "r10",
+          "quote": "inventory query 3000ms [UPDATE stock SET available = available - ? WHERE sku = ? AND available >= ? RETURNING unit_price_cents]"
+        }
+      ],
+      "explanation": "Orders are taking longer because database queries in the inventory service are slow. Specifically, updating the stock table takes 3 seconds per request. Refreshing the database statistics on the stock table will resolve this performance issue.",
+      "fix": "refresh-stock-statistics",
+      "service": "inventory",
+      "cause": "slow-database-queries"
+    },
+    "answer": {
+      "confidence": "high",
+      "evidence": [
+        {
+          "meaning": "Traces show that the stock update query takes 3000 milliseconds",
+          "result_id": "r10",
+          "quote": "inventory query 3000ms [UPDATE stock SET available = available - ? WHERE sku = ? AND available >= ? RETURNING unit_price_cents]"
+        }
+      ],
+      "explanation": "Orders are taking longer because database queries in the inventory service are slow. Specifically, updating the stock table takes 3 seconds per request. Refreshing the database statistics on the stock table will resolve this performance issue.",
+      "fix": "refresh-stock-statistics",
+      "service": "inventory",
+      "cause": "slow-database-queries"
+    },
+    "removed_evidence": 1,
+    "problem": "The model answered 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "seconds": 19.7,
+    "tokens": 67508,
+    "model_version": "gemini-3.5-flash-lite",
+    "answered_at": 1798222624.1257725,
+    "problems_before_fix": [
+      "52 Kafka messages are waiting",
+      "services handle messages slowly"
+    ],
+    "approve_before": 1798222744.1257725,
+    "decision": {
+      "run_id": "20261225-181644",
+      "fix": "refresh-stock-statistics",
+      "approved": true,
+      "by": "script",
+      "decided_at": 1798222625.5650318,
+      "worked": true,
+      "detail": "Refreshed the statistics of the stock table.",
+      "finished_at": 1798222627.4251919
+    },
+    "recovery": {
+      "status": "not-recovered",
+      "seconds": 90,
+      "problems": [
+        "110 Kafka messages are waiting",
+        "services handle messages slowly"
+      ]
+    }
+  },
+  "approved_by": "script",
+  "failure_ended_by_time_limit": false,
+  "score": {
+    "cause_correct": true,
+    "original_cause_correct": true,
+    "fix_correct": false,
+    "repaired_by_fix": false
+  }
+}
