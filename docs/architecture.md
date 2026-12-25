@@ -35,3 +35,38 @@ A service writes its data and its outgoing message in the same database
 transaction. The message goes into the `outbox` table. A job in the same service
 checks that table every 200 ms, sends what it finds, and deletes a row once Kafka
 confirms it. While Kafka is down the rows wait in the table.
+
+## Monitoring
+
+| Data | How it gets there | Kept in |
+|---|---|---|
+| Traces | Services send them every second | Tempo |
+| Logs | Services send them every second, and also print them | Loki |
+| Service metrics | Prometheus reads `/actuator/prometheus` every 5 seconds | Prometheus |
+| Kafka messages waiting | Prometheus reads the Kafka exporter every 5 seconds | Prometheus |
+
+Grafana only reads from these three. The store does not depend on any of them.
+
+### One trace per order
+
+The outbox job sends a message after the request that saved it has finished, so
+the trace has to be saved too. The `trace_parent` column of `outbox` holds the trace
+id and the id of the step that saved the message. The job continues that trace, and
+Kafka message headers carry it to the next service. A gap before `outbox publish`
+in a trace is the time the message waited in the table.
+
+### Metrics
+
+| Question | Metric |
+|---|---|
+| Request rate, errors and response time | `http_server_requests_seconds` |
+| Message rate, errors and handling time | `spring_kafka_listener_seconds` |
+| Database query time | `jdbc_query_seconds` |
+| Database connections in use | `hikaricp_connections_active` |
+| Memory use | `jvm_memory_used_bytes` |
+| Messages waiting in the outbox | `outbox_waiting` |
+| Kafka messages waiting to be read | `kafka_consumergroup_lag` |
+
+`payments` receives its work only through Kafka, so its requests are messages and
+appear in the second row. Health checks, metric reads and the regular outbox checks
+are not measured, because they would hide the work done for orders.

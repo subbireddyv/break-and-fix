@@ -48,3 +48,35 @@ cost is that the store has to be running before the tests start.
 
 Spring Boot 4.2 is the newest supported release line. Library versions come from
 Spring Boot, and the Kafka broker matches the version of its Kafka client.
+
+## Services send traces and logs directly to Tempo and Loki
+
+An OpenTelemetry Collector in between could buffer and filter the data, but it is
+one more container to run and explain. Without it, a service that crashes can lose
+the log lines of its last second in Loki.
+
+The Logback library that sends the logs is published only as an alpha version. The
+alternative was a container that reads Docker's log files, which needs access to
+Docker itself.
+
+## The trace is stored in the outbox
+
+The background job would otherwise start a new trace for each message, and one
+order would be split into several traces.
+
+## Kafka lag is measured outside the services
+
+A service that has stopped cannot report how many messages are waiting for it. The
+Kafka exporter asks the broker, so the number stays available.
+
+## Trace ids are not labels
+
+Loki and Prometheus keep a separate stream or series for every label value. A label
+that is different for each order would use more memory with every order. Loki stores
+the trace id next to each log line, where it can still be searched.
+
+## Grafana for the dashboard
+
+It shows metrics, logs and traces on one page. The page of Prometheus is lighter
+but shows only metrics. Visitors can look but not edit, and nothing else depends
+on Grafana.
