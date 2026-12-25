@@ -4,3 +4,11 @@ target/
 *.iml
 .vscode/
 __pycache__/
+
+# Built page and its libraries
+ui/node_modules/
+ui/dist/
+ui/test-results/
+# Rounds with scripted answers instead of a model
+evals/games/stand-in/
+ui/screenshots/

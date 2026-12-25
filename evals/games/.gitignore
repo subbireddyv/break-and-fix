@@ -1,0 +1,2 @@
+# Finished rounds of the game are saved here, one file per round.
+*.new
