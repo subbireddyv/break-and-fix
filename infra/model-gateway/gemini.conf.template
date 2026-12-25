@@ -1,0 +1,29 @@
+# Forwards one kind of request to one address and adds the API key, so that the agent never has the key.
+server {
+    listen 8080;
+    access_log off;
+    # Looked up for each request, so that the gateway also starts without internet access.
+    resolver 127.0.0.11 valid=60s;
+
+    location = /v1beta/models/${LLM_MODEL}:generateContent {
+        limit_except POST { deny all; }
+        client_max_body_size 2m;
+        client_body_buffer_size 2m;
+
+        set $gemini generativelanguage.googleapis.com;
+        proxy_pass https://$gemini/v1beta/models/${LLM_MODEL}:generateContent;
+        proxy_http_version 1.1;
+        proxy_ssl_server_name on;
+        proxy_ssl_verify on;
+        proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+        proxy_pass_request_headers off;
+        proxy_set_header Host $gemini;
+        proxy_set_header Content-Type application/json;
+        proxy_set_header Content-Length $content_length;
+        proxy_set_header x-goog-api-key "${LLM_API_KEY}";
+        proxy_read_timeout 60s;
+    }
+
+    location = /health { return 204; }
+    location / { return 404; }
+}

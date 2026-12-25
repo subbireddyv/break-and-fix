@@ -5,4 +5,5 @@ include:
       - infra/compose.yaml
       - infra/monitoring.yaml
       - infra/controls.yaml
+      - infra/agent.yaml
     env_file: .env

@@ -1,0 +1,70 @@
+# The agent may read the monitoring data and ask the model. It cannot reach the store, its databases or the controls.
+services:
+  agent:
+    build: ../agent
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash-lite}
+    networks: [evidence]
+    volumes:
+      - agent-runs:/runs
+      - fix-decisions:/decisions:ro
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.socket(socket.AF_UNIX).connect('/tmp/agent.sock')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    mem_limit: 128m
+
+  # Changes the store, but only after a person approved it with a command in this container. It opens no port.
+  fixes:
+    build: ../fixes
+    environment:
+      ORDERS_DB_PASSWORD: ${ORDERS_DB_PASSWORD}
+      INVENTORY_DB_PASSWORD: ${INVENTORY_DB_PASSWORD}
+      PAYMENTS_DB_PASSWORD: ${PAYMENTS_DB_PASSWORD}
+    volumes:
+      - agent-runs:/runs:ro
+      - fix-decisions:/decisions
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.socket(socket.AF_UNIX).connect('/tmp/fixes.sock')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    logging: *logging
+    mem_limit: 128m
+
+  # The only container that has the API key.
+  model-gateway:
+    image: nginx:1.30.9-alpine3.24
+    environment:
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash-lite}
+      NGINX_ENVSUBST_FILTER: ^LLM_
+    networks: [evidence, internet]
+    volumes:
+      - ./model-gateway:/etc/nginx/templates:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    logging: *logging
+    mem_limit: 64m
+
+networks:
+  # Containers that are only in this network cannot reach the internet or the host.
+  evidence:
+    internal: true
+  internet:
+
+volumes:
+  agent-runs:
+  fix-decisions:
