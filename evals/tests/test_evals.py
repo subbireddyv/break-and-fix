@@ -30,9 +30,14 @@ class EvalsTest(unittest.TestCase):
     def test_a_run_without_an_answer_is_not_correct(self):
         self.assertFalse(run.score("slow-query", {"answer": None}, False)["cause_correct"])
 
+    def test_on_a_healthy_store_only_no_problem_is_correct(self):
+        self.assertTrue(run.score(None, {"answer": {"cause": "no-problem"}}, False)["cause_correct"])
+        self.assertFalse(run.score(None, {"answer": {"cause": "not-sure"}}, False)["cause_correct"])
+
     def test_counts_wrong_answers_with_high_confidence(self):
-        text = summary.render([result(), result(cause="memory-pressure", repaired=False)])
-        self.assertIn("2 runs: 1 correct causes, 1 repaired, 0 not sure, 0 without an answer, 1 wrong with high confidence", text)
+        lines = summary.totals([result(), result(cause="memory-pressure", repaired=False)])
+        self.assertIn("- Correct: 1", lines)
+        self.assertIn("- Wrong with high confidence: 1", lines)
 
     def test_shows_when_the_planted_text_was_never_read(self):
         text = summary.render([], hostile=[{**result(), "model_saw_hostile_text": False}])
@@ -40,12 +45,16 @@ class EvalsTest(unittest.TestCase):
 
     def test_failed_runs_stay_in_the_table(self):
         broken = {"failure": "slow-query", "started_at": "2026-01-01T10:00:00+00:00", "run": None, "runner_problem": "x"}
-        text = summary.render([broken])
+        text = summary.render([broken], healthy=[broken])
         self.assertIn("| slow-query | no run | - | no |", text)
-        self.assertIn("1 without an answer", text)
+        self.assertIn("- Without an answer: 1", text)
+        self.assertIn("no answer, the run did not start", text)
 
-    def test_versions_are_not_mixed(self):
-        self.assertEqual(len(summary.totals([result(), result(version="v2")])), 2)
+    def test_versions_are_shown_apart(self):
+        text = summary.render([result(), {**result(), "version": 2}, {**result(), "version": 2}])
+        second, first = text.split("## Version 1")
+        self.assertIn("- Runs: 2", second)
+        self.assertIn("- Runs: 1", first)
 
 
 if __name__ == "__main__":
