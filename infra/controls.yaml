@@ -1,0 +1,34 @@
+# Breaks and repairs the store. It opens no port and sends nothing to the monitoring containers.
+services:
+  controls:
+    build: ../faults
+    environment:
+      ORDERS_DB_PASSWORD: ${ORDERS_DB_PASSWORD}
+      INVENTORY_DB_PASSWORD: ${INVENTORY_DB_PASSWORD}
+      PAYMENTS_DB_PASSWORD: ${PAYMENTS_DB_PASSWORD}
+    depends_on:
+      orders:
+        condition: service_healthy
+      inventory:
+        condition: service_healthy
+      payments:
+        condition: service_healthy
+    volumes:
+      - controls-state:/state
+    # A crashed program must come back to undo what it broke.
+    restart: unless-stopped
+    init: true
+    healthcheck:
+      test: ["CMD", "faults", "status"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    mem_limit: 96m
+
+volumes:
+  controls-state:
