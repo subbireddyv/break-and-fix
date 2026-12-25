@@ -1,0 +1,27 @@
+# Replaces the model with a small script, so that full rounds can be tried without a key and without using the free limit:
+#   docker compose -f compose.yaml -f infra/stand-in.yaml up --build --detach --wait
+# Rounds played like this are marked and never count as results.
+services:
+  # Takes the failures in a fixed order, so that a test sees each of them. SHORT_WAIT=yes also shortens the four normal
+  # minutes before a round, for tests that do not look at the evidence.
+  game:
+    environment:
+      PYTHONPATH: /app:/stand-in
+      SHORT_WAIT: ${SHORT_WAIT:-no}
+    command: ["uvicorn", "game_in_order:app", "--factory", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+    volumes:
+      - ./infra/stand-in:/stand-in:ro
+
+  agent:
+    environment:
+      LLM_MODEL: stand-in
+
+  model-gateway:
+    image: python:3.15.3-slim-trixie
+    init: true
+    command: ["python", "/stand-in/server.py"]
+    volumes: !override
+      - ./infra/stand-in:/stand-in:ro
+    environment: !override {}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:8080/health')"]
