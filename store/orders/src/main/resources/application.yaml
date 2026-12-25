@@ -16,6 +16,10 @@ spring:
     consumer:
       group-id: orders
       auto-offset-reset: earliest
+      # A service that stops while Kafka is down cannot leave its group. Kafka then waits this long before
+      # giving messages to the restarted service. The default is 45 seconds.
+      properties:
+        session.timeout.ms: 10000
     producer:
       acks: all
       # Give up quickly when Kafka is down. The outbox keeps the message and tries again.

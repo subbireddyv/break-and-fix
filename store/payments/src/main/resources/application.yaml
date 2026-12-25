@@ -1,0 +1,38 @@
+server:
+  port: 8083
+  shutdown: graceful
+
+spring:
+  application:
+    name: payments
+  datasource:
+    url: ${DB_URL}?currentSchema=payments
+    username: payments
+    password: ${DB_PASSWORD}
+  flyway:
+    default-schema: payments
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    consumer:
+      group-id: payments
+      auto-offset-reset: earliest
+      # A service that stops while Kafka is down cannot leave its group. Kafka then waits this long before
+      # giving messages to the restarted service. The default is 45 seconds.
+      properties:
+        session.timeout.ms: 10000
+    producer:
+      acks: all
+      # Give up quickly when Kafka is down. The outbox keeps the message and tries again.
+      properties:
+        max.block.ms: 5000
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 10000
+
+outbox:
+  poll-interval: 200ms
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

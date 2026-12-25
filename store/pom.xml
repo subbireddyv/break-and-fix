@@ -18,6 +18,7 @@
   <modules>
     <module>orders</module>
     <module>inventory</module>
+    <module>payments</module>
     <module>e2e</module>
   </modules>
 

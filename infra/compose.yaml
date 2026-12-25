@@ -93,6 +93,24 @@ services:
       timeout: 3s
       retries: 24
 
+  payments:
+    <<: *service
+    build:
+      context: ../store
+      args:
+        SERVICE: payments
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/store
+      DB_PASSWORD: ${PAYMENTS_DB_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+    ports:
+      - "127.0.0.1:8083:8083"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8083/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
 volumes:
   postgres-data:
   kafka-data:

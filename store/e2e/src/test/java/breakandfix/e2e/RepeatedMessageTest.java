@@ -39,10 +39,30 @@ class RepeatedMessageTest {
         assertThat(product.available()).isEqualTo(10);
     }
 
+    @Test
+    void paymentIsChargedOnce() {
+        StoreKafka.send("stock-reserved", order, stockReserved(order));
+        StoreKafka.send("stock-reserved", order, stockReserved(order));
+        StoreKafka.send("stock-reserved", nextOrder, stockReserved(nextOrder));
+
+        assertThat(StoreKafka.orderIdsUpTo("payment-approved", nextOrder)).containsOnlyOnce(order);
+        assertThat(StoreDatabase.as("payments")
+                .sql("SELECT amount_cents FROM payments.payments WHERE order_id = ?")
+                .param(order)
+                .query(Long.class)
+                .list()).containsExactly(3000L);
+    }
+
     private String orderPlaced(UUID orderId, int quantity) {
         return """
                 {"orderId": "%s", "sku": "%s", "quantity": %d, "paymentMethod": "test-card"}
                 """.formatted(orderId, product.sku(), quantity);
+    }
+
+    private static String stockReserved(UUID orderId) {
+        return """
+                {"orderId": "%s", "amountCents": 3000, "paymentMethod": "test-card"}
+                """.formatted(orderId);
     }
 
     private static String paymentDeclined(UUID orderId) {

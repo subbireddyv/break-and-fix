@@ -36,7 +36,7 @@ final class StoreKafka {
         List<UUID> orderIds = new ArrayList<>();
         Instant deadline = Instant.now().plusSeconds(20);
         try (var consumer = new KafkaConsumer<>(BROKER, new StringDeserializer(), new StringDeserializer())) {
-            // Services create each topic with a single partition, so messages keep the order they were sent in.
+            // Kafka creates each topic with a single partition, so messages keep the order they were sent in.
             List<TopicPartition> partitions = List.of(new TopicPartition(topic, 0));
             consumer.assign(partitions);
             consumer.seekToBeginning(partitions);
