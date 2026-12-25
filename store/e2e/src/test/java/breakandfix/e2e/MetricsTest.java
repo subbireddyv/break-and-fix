@@ -19,6 +19,7 @@ class MetricsTest {
             "hikaricp_connections_active{service='%s'}",
             "jvm_memory_used_bytes{service='%s'}",
             "outbox_waiting{service='%s'}",
+            "database_sessions_waiting_for_lock{service='%s'}",
             "kafka_consumergroup_lag{consumergroup='%s'}");
 
     private final OrdersApi orders = new OrdersApi();

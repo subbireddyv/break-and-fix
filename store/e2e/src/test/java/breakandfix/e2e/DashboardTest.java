@@ -10,7 +10,8 @@ class DashboardTest {
 
     @Test
     void dashboardOpensWithoutLogin() {
-        assertThat(MonitoringApi.grafana("/api/dashboards/uid/store")).contains("Recent orders");
+        assertThat(MonitoringApi.grafana("/api/dashboards/uid/store"))
+                .contains("Recent orders", "database_sessions_waiting_for_lock");
     }
 
     @ParameterizedTest

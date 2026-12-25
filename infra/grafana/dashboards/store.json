@@ -632,7 +632,7 @@
       "gridPos": {
         "x": 0,
         "y": 16,
-        "w": 5,
+        "w": 4,
         "h": 7
       },
       "datasource": {
@@ -724,9 +724,9 @@
       "title": "Kafka messages waiting to be read",
       "description": "Grouped by the service that should read them.",
       "gridPos": {
-        "x": 5,
+        "x": 4,
         "y": 16,
-        "w": 5,
+        "w": 4,
         "h": 7
       },
       "datasource": {
@@ -818,9 +818,9 @@
       "title": "Kafka readers",
       "description": "Connections that read messages, grouped by service.",
       "gridPos": {
-        "x": 10,
+        "x": 8,
         "y": 16,
-        "w": 5,
+        "w": 4,
         "h": 7
       },
       "datasource": {
@@ -912,9 +912,9 @@
       "title": "Database connections in use",
       "description": "Each service may use up to 10 at a time.",
       "gridPos": {
-        "x": 15,
+        "x": 12,
         "y": 16,
-        "w": 5,
+        "w": 4,
         "h": 7
       },
       "datasource": {
@@ -939,6 +939,100 @@
           },
           "expr": "sum by (service) (hikaricp_connections_pending) > 0",
           "legendFormat": "{{service}} waiting"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^orders.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^inventory.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "^payments.*"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "Database sessions waiting for a lock",
+      "description": "Sessions that cannot go on until another session releases a lock.",
+      "gridPos": {
+        "x": 16,
+        "y": 16,
+        "w": 4,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum by (service) (database_sessions_waiting_for_lock)",
+          "legendFormat": "{{service}}"
         }
       ],
       "fieldConfig": {

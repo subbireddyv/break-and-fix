@@ -9,15 +9,17 @@ record Clues(
         boolean inventoryQueriesAreSlow,
         boolean paymentsAreFailing,
         boolean inventoryLostAReader,
+        boolean inventoryWaitsForALock,
+        boolean anotherServiceWaitsForALock,
         boolean messagesWaitForInventory,
         boolean messagesWaitForPayments,
         boolean paymentPermissionIsLogged,
         boolean slowQueryIsTraced,
         boolean failedPaymentIsTraced) {
 
-    static final Clues SLOW_QUERY = new Clues(true, false, false, true, false, false, true, false);
-    static final Clues PAYMENT_ERRORS = new Clues(false, true, false, false, true, true, false, true);
-    static final Clues CONSUMER_STOPPED = new Clues(false, false, true, true, false, false, false, false);
+    static final Clues SLOW_QUERY = new Clues(true, false, false, true, false, true, false, false, true, false);
+    static final Clues PAYMENT_ERRORS = new Clues(false, true, false, false, false, false, true, true, false, true);
+    static final Clues CONSUMER_STOPPED = new Clues(false, false, true, false, false, true, false, false, false, false);
 
     static Clues since(Instant start) {
         return new Clues(
@@ -26,6 +28,8 @@ record Clues(
                 MonitoringApi.metric("sum(rate(spring_kafka_listener_seconds_count"
                         + "{service='payments', error!='none'}[20s]))") > 0,
                 MonitoringApi.metric("kafka_consumergroup_members{consumergroup='inventory'}") == 1,
+                MonitoringApi.metric("database_sessions_waiting_for_lock{service='inventory'}") > 0,
+                MonitoringApi.metric("sum(database_sessions_waiting_for_lock{service!='inventory'})") > 0,
                 waitingFor("inventory") >= 5,
                 waitingFor("payments") >= 5,
                 !logs("{service_name=\"payments\"} |= \"permission denied for table payments\"", start).isEmpty(),
