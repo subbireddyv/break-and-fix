@@ -22,9 +22,11 @@ class KafkaOutageTest {
     @Test
     void orderPlacedWhileKafkaIsDownIsCompletedLater() throws Exception {
         TestProduct product = TestProduct.withStock(10);
+        TestTrace trace = TestTrace.create();
         Compose.run("stop", "kafka");
 
-        OrdersApi.Response placed = orders.place(UUID.randomUUID().toString(), product.sku(), 3, "test-card");
+        OrdersApi.Response placed = orders.place(
+                UUID.randomUUID().toString(), product.sku(), 3, "test-card", trace);
         assertThat(placed.status()).isEqualTo(202);
         await().atMost(MonitoringApi.FRESHNESS).untilAsserted(() ->
                 assertThat(MonitoringApi.queryMetrics("outbox_waiting{service='orders'} > 0")).contains("outbox_waiting"));
@@ -39,6 +41,7 @@ class KafkaOutageTest {
                 assertThat(orders.get(placed.orderId()).orderStatus()).isEqualTo("CONFIRMED"));
         assertThat(waitingMessages(placed.orderId())).isZero();
         assertThat(product.available()).isEqualTo(7);
+        await().atMost(MonitoringApi.FRESHNESS).untilAsserted(() -> trace.assertComplete(TestTrace.CONFIRMED_ORDER));
     }
 
     private static long waitingMessages(UUID orderId) {

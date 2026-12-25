@@ -15,6 +15,7 @@ class MetricsTest {
     private static final List<String> METRICS_OF_EVERY_SERVICE = List.of(
             "spring_kafka_listener_seconds_count{service='%s', error='none'}",
             "spring_kafka_listener_seconds_bucket{service='%s'}",
+            "jdbc_query_seconds_bucket{service='%s'}",
             "hikaricp_connections_active{service='%s'}",
             "jvm_memory_used_bytes{service='%s'}",
             "outbox_waiting{service='%s'}",

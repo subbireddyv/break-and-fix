@@ -31,12 +31,17 @@ final class OrdersApi {
     private final HttpClient http = HttpClient.newHttpClient();
 
     Response place(String idempotencyKey, String sku, int quantity, String paymentMethod) {
+        return place(idempotencyKey, sku, quantity, paymentMethod, TestTrace.create());
+    }
+
+    Response place(String idempotencyKey, String sku, int quantity, String paymentMethod, TestTrace trace) {
         String body = """
                 {"sku": "%s", "quantity": %d, "paymentMethod": "%s"}
                 """.formatted(sku, quantity, paymentMethod);
         return send(HttpRequest.newBuilder(ORDERS)
                 .header("Content-Type", "application/json")
                 .header("Idempotency-Key", idempotencyKey)
+                .header("traceparent", trace.header())
                 .POST(HttpRequest.BodyPublishers.ofString(body)));
     }
 

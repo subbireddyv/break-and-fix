@@ -76,6 +76,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/store
       DB_PASSWORD: ${ORDERS_DB_PASSWORD}
       KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      TRACES_URL: http://tempo:4318/v1/traces
     ports:
       - "127.0.0.1:8081:8081"
     healthcheck:
@@ -94,6 +95,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/store
       DB_PASSWORD: ${INVENTORY_DB_PASSWORD}
       KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      TRACES_URL: http://tempo:4318/v1/traces
     ports:
       - "127.0.0.1:8082:8082"
     healthcheck:
@@ -112,6 +114,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/store
       DB_PASSWORD: ${PAYMENTS_DB_PASSWORD}
       KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+      TRACES_URL: http://tempo:4318/v1/traces
     ports:
       - "127.0.0.1:8083:8083"
     healthcheck:

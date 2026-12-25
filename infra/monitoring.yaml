@@ -24,6 +24,22 @@ services:
         max-file: "3"
     mem_limit: 384m
 
+  tempo:
+    image: grafana/tempo:3.1.2
+    command: ["-target=all", "-config.file=/etc/tempo/tempo.yaml"]
+    ports:
+      - "127.0.0.1:3200:3200"
+    volumes:
+      - ./tempo:/etc/tempo:ro
+      - tempo-data:/var/tempo
+    healthcheck:
+      test: ["CMD", "/tempo", "-health"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    logging: *logging
+    mem_limit: 512m
+
   kafka-exporter:
     image: danielqsj/kafka-exporter:v1.12.0
     command:
@@ -45,3 +61,4 @@ services:
 
 volumes:
   prometheus-data:
+  tempo-data:

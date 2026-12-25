@@ -38,7 +38,7 @@ spring:
         size: 2
 
 jdbc:
-  includes: query
+  includes: connection, query
 
 outbox:
   poll-interval: 200ms
@@ -49,6 +49,22 @@ management:
     web:
       exposure:
         include: health, prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+    exemplars:
+      include: none
+  opentelemetry:
+    tracing:
+      export:
+        schedule-delay: 1s
+        otlp:
+          endpoint: ${TRACES_URL}
+  # Prometheus reads the metrics, so they are not sent anywhere.
+  otlp:
+    metrics:
+      export:
+        enabled: false
   observations:
     enable:
       tasks.scheduled: false
@@ -57,4 +73,4 @@ management:
       percentiles-histogram:
         http.server.requests: true
         spring.kafka.listener: true
-        db.client.operation.duration: true
+        jdbc.query: true

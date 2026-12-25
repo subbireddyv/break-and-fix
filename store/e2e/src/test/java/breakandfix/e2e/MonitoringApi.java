@@ -9,7 +9,7 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
-/** Reads metrics through the same HTTP API that other programs use. */
+/** Reads monitoring data through the same HTTP APIs that other programs use. */
 final class MonitoringApi {
 
     /** The longest that monitoring data may take to become readable. */
@@ -22,6 +22,10 @@ final class MonitoringApi {
 
     static String queryMetrics(String promQl) {
         return get("http://localhost:9090/api/v1/query?query=" + encode(promQl));
+    }
+
+    static String trace(String traceId) {
+        return get("http://localhost:3200/api/v2/traces/" + traceId);
     }
 
     private static String encode(String value) {
