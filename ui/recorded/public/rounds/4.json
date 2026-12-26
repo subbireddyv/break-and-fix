@@ -1,0 +1,1 @@
+{"format":1,"number":4,"round":"20261226-033028","planned_failure":"consumer-stopped","recorded_at":"2026-12-26T03:30:28Z","model":"gemini-3.5-flash-lite","problem":"The recording program was stopped before it had saved the replay. The round itself was finished, and its result counts.","choices":null,"frames":[]}
