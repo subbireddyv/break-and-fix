@@ -6,7 +6,7 @@ spring:
   application:
     name: orders
   datasource:
-    url: ${DB_URL}?currentSchema=orders
+    url: ${DB_URL}?currentSchema=orders&ApplicationName=orders
     username: orders
     password: ${DB_PASSWORD}
   flyway:
@@ -63,7 +63,11 @@ management:
   endpoints:
     web:
       exposure:
-        include: health, prometheus
+        include: health, prometheus, settings, unreadable, memory, shutdown
+  # Ends the process. Docker then starts the container again, as its restart policy says.
+  endpoint:
+    shutdown:
+      access: unrestricted
   tracing:
     sampling:
       probability: 1.0

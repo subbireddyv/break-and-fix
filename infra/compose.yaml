@@ -11,6 +11,8 @@ x-service: &service
       condition: service_healthy
     kafka:
       condition: service_healthy
+  # A fix can end the process of a service. Docker then starts the container again.
+  restart: unless-stopped
   mem_limit: 512m
 
 services:

@@ -7,4 +7,6 @@ FROM eclipse-temurin:21.0.13.1_2-jre-noble
 ARG SERVICE
 COPY --from=build /build/${SERVICE}/target/${SERVICE}.jar /app.jar
 USER nobody
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=50", "-jar", "/app.jar"]
+# The services need about 50 MB of heap. The limit leaves room for the memory that Java uses outside the heap, so that
+# a full heap cannot push the container over its own limit.
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=30", "-jar", "/app.jar"]

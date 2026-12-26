@@ -6,7 +6,7 @@ spring:
   application:
     name: inventory
   datasource:
-    url: ${DB_URL}?currentSchema=inventory
+    url: ${DB_URL}?currentSchema=inventory&ApplicationName=inventory
     username: inventory
     password: ${DB_PASSWORD}
   flyway:
@@ -63,7 +63,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health, prometheus, listeners
+        include: health, prometheus, listeners, settings, unreadable, reports
   tracing:
     sampling:
       probability: 1.0

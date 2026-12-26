@@ -21,15 +21,23 @@ class OutboxPublisher {
     private final Outbox outbox;
     private final KafkaTemplate<String, String> kafka;
     private final ObservationRegistry observations;
+    private final RuntimeSettings settings;
+    private long lastCheck = System.nanoTime();
 
-    OutboxPublisher(Outbox outbox, KafkaTemplate<String, String> kafka, ObservationRegistry observations) {
+    OutboxPublisher(Outbox outbox, KafkaTemplate<String, String> kafka, ObservationRegistry observations,
+            RuntimeSettings settings) {
         this.outbox = outbox;
         this.kafka = kafka;
         this.observations = observations;
+        this.settings = settings;
     }
 
     @Scheduled(fixedDelayString = "${outbox.poll-interval}")
     void publishPending() throws InterruptedException {
+        if (!settings.isOutboxCheckDue(System.nanoTime() - lastCheck)) {
+            return;
+        }
+        lastCheck = System.nanoTime();
         for (Outbox.Entry entry : outbox.oldest(BATCH_SIZE)) {
             Observation observation = continueTrace(entry);
             if (!observation.observeChecked(() -> publish(entry, observation))) {

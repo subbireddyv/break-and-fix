@@ -5,6 +5,7 @@ import java.time.Instant;
 import java.util.concurrent.ScheduledFuture;
 import org.springframework.boot.actuate.endpoint.annotation.DeleteOperation;
 import org.springframework.boot.actuate.endpoint.annotation.Endpoint;
+import org.springframework.boot.actuate.endpoint.annotation.ReadOperation;
 import org.springframework.boot.actuate.endpoint.annotation.Selector;
 import org.springframework.boot.actuate.endpoint.annotation.WriteOperation;
 import org.springframework.kafka.config.KafkaListenerEndpointRegistry;
@@ -26,6 +27,11 @@ class ListenersEndpoint {
     ListenersEndpoint(KafkaListenerEndpointRegistry listeners, TaskScheduler scheduler) {
         this.listeners = listeners;
         this.scheduler = scheduler;
+    }
+
+    @ReadOperation
+    boolean isRunning(@Selector String listenerId) {
+        return find(listenerId).isRunning();
     }
 
     // The restart is scheduled here so that it happens even if the caller never comes back.
