@@ -1,16 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { api, type AgentStep, type Choices, type Kind, type MainState, type Sku, type StartState, type Wait } from './api'
+import { useState, type ReactNode } from 'react'
+import { api, type Choices, type Kind, type MainState, type Sku, type StartState, type Wait } from './api'
 import type { Act } from './App'
 import { Board } from './Board'
-import { Ending } from './Ending'
-import { CheckList, Reasons } from './Findings'
+import { EndingDetails, WhatWasBroken, decision } from './Ending'
+import { Reasons } from './Findings'
 import { countdown } from './format'
 import { plainFix } from './plain'
 import { Products } from './Products'
-import { Scene } from './Scene'
 import { headline, isChecking, suggests } from './story'
-import { useMedia } from './useMedia'
-import { useShownSteps } from './useShownSteps'
+import { Checks, StoryFrame, useInvestigation } from './StoryFrame'
 import { WaitChoice } from './WaitChoice'
 
 const SECONDS_FROM_BREAK_TO_AGENT = 45
@@ -24,52 +22,26 @@ interface Props {
 }
 
 export function MainStory({ state, choices, act, kind, nav }: Props) {
-  const still = useMedia('(prefers-reduced-motion: reduce)')
-  const steps = 'steps' in state ? state.steps : []
-  const shown = useShownSteps(steps.length, state.step === 'main-broken' || state.step === 'main-investigating', still)
-  const investigating = state.step === 'main-investigating' || (state.step === 'main-deciding' && shown < steps.length)
-  const { tone, title, lead } = headline(state, choices, shown >= steps.length)
-  const heading = useRef<HTMLHeadingElement>(null)
-  // The words change with every second. Only a new kind of headline is worth an announcement.
-  const screen = investigating ? 'main-investigating' : state.step === 'main-deciding'
-    ? `${state.step}-${state.fixes.length}-${state.declined}-${isChecking(state)}-${state.repaired_by}` : state.step
-  const first = useRef(true)
-  useEffect(() => {
-    if (!first.current) {
-      window.scrollTo(0, 0)
-      heading.current?.focus({ preventScroll: true })
-    }
-    first.current = false
-  }, [screen])
-  // A button that was used is gone, so the focus needs a new place.
-  const order = state.order?.id
-  useEffect(() => { if (document.activeElement === document.body && order) heading.current?.focus({ preventScroll: true }) }, [order])
-
+  const { steps, allShown, investigating, screen } = useInvestigation(state)
   const showBoard = state.store && (state.step === 'start' ? state.order : investigating || state.step === 'main-broken')
+  const side = (
+    <>
+      {state.step === 'start' && <Shop state={state} act={act} kind={kind} />}
+      {state.step === 'main-waiting' && <WhatComes wait={state.wait} />}
+      {state.step === 'main-broken' && <BuyAgain state={state} act={act} />}
+      {investigating && <Checks steps={steps} />}
+      {!investigating && state.step === 'main-deciding' && <Decide {...{ state, choices, act }} />}
+      {state.step === 'main-finished' && (
+        <WhatWasBroken state={state} choices={choices}><button type="button" className="primary big" onClick={() => act(api.leave)}>Back to the shop</button></WhatWasBroken>
+      )}
+    </>
+  )
   return (
-    <div className={`story ${tone}`}>
-      <div className="sky">
-        {nav}
-        <div className="head">
-          <h1 ref={heading} tabIndex={-1}>{title}</h1>
-          <p>{lead}</p>
-        </div>
-      </div>
-      <div className="stage"><Scene store={state.store} order={state.order} now={state.now} /></div>
-      <div className="below">
-        <div className="side">
-          {state.step === 'start' && <Shop state={state} act={act} kind={kind} />}
-          {state.step === 'main-waiting' && <WhatComes wait={state.wait} />}
-          {state.step === 'main-broken' && <BuyAgain state={state} act={act} />}
-          {investigating && <Checks steps={steps.slice(0, shown)} />}
-          {!investigating && state.step === 'main-deciding' && <Decide {...{ state, choices, act }} />}
-          {state.step === 'main-finished' && <Ending.Side state={state} choices={choices} onAgain={() => act(api.leave)} />}
-        </div>
-        {!investigating && state.step === 'main-deciding' && state.fixes.length === 0 && !state.fix_is_running && <Reasons state={state} />}
-        {state.step === 'main-finished' && <Ending.Details state={state} choices={choices} />}
-        {showBoard && <Board store={state.store!} order={state.order} />}
-      </div>
-    </div>
+    <StoryFrame words={headline(state, choices, allShown)} {...{ screen, nav, side }} store={state.store} order={state.order} now={state.now}>
+      {!investigating && state.step === 'main-deciding' && state.fixes.length === 0 && !state.fix_is_running && <Reasons state={state} />}
+      {state.step === 'main-finished' && <EndingDetails state={state} choices={choices} decided={decision(state, choices, 'You')} />}
+      {showBoard && <Board store={state.store!} order={state.order} />}
+    </StoryFrame>
   )
 }
 
@@ -125,16 +97,6 @@ function BuyAgain({ state, act }: { state: Extract<MainState, { step: 'main-brok
       <Products onBuy={buy} disabled={buying} />
       <button type="button" className="link" onClick={() => act(api.follow)}>Buy nothing and follow another order</button>
     </>
-  )
-}
-
-function Checks({ steps }: { steps: AgentStep[] }) {
-  return (
-    <section>
-      <h2>What the AI checks</h2>
-      {steps.length === 0 && <p role="status">It is choosing its first check.</p>}
-      <CheckList steps={steps} />
-    </section>
   )
 }
 

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Choices, Decision, Ending as EndingState } from './api'
 import { CheckList, Reasons } from './Findings'
 import { agentProblem } from './format'
@@ -9,12 +10,13 @@ interface Props {
   choices: Choices
 }
 
-function Side({ state, choices, onAgain }: Props & { onAgain: () => void }) {
+/** The children are the way on from here. */
+export function WhatWasBroken({ state, choices, children }: Props & { children: ReactNode }) {
   return (
     <section>
       <h2>What was really broken</h2>
       <p className="fix">{plainCause(choices, state.truth.cause, state.truth.service)}</p>
-      <button type="button" className="primary big" onClick={onAgain}>Back to the shop</button>
+      {children}
     </section>
   )
 }
@@ -33,16 +35,18 @@ function Verdict({ title, right, said, really }: { title: string; right: boolean
   )
 }
 
-function decision(state: Decision, choices: Choices): string {
+/** Says who approved what. The script is the one that played the recorded rounds. */
+export function decision(state: Decision, choices: Choices, who: 'You' | 'A script'): string {
+  const then = who === 'You' ? 'Then you' : 'Then it'
   const suggested = state.agent.answer?.fix
   const tried = state.fixes.map((fix, index) => {
     const worked = fix.fix === state.repaired_by ? 'It helped.' : 'It did not help.'
-    return `${index ? 'Then you' : 'You'} approved${fix.fix === suggested ? ' its fix' : ''}: "${plainFix(choices, fix.fix)}" ${worked}`
+    return `${index ? then : who} approved${fix.fix === suggested ? ' its fix' : ''}: "${plainFix(choices, fix.fix)}" ${worked}`
   })
-  return [state.declined && 'You said no to its fix.', ...tried].filter(Boolean).join(' ') || 'You approved no fix.'
+  return [state.declined && 'You said no to its fix.', ...tried].filter(Boolean).join(' ') || `${who} approved no fix.`
 }
 
-function Details({ state, choices }: Props) {
+export function EndingDetails({ state, choices, decided }: Props & { decided: string }) {
   const { agent, truth } = state
   const { answer } = agent
   const answered = answer !== null && answer.cause !== choices.not_sure
@@ -67,7 +71,7 @@ function Details({ state, choices }: Props) {
       )}
       <p className="decided">
         {answered && !(agent.cause_right && agent.fix_right) && <b>{!agent.cause_right ? 'It was wrong' : 'Its fix was wrong'}, and it had said that its confidence was {answer.confidence}. </b>}
-        {decision(state, choices)}
+        {decided}
         {state.ended_by_time_limit && ' The failure ended at its time limit.'}
       </p>
       <HistoryChart history={state.history} marks={marks} />
@@ -82,5 +86,3 @@ function Details({ state, choices }: Props) {
     </>
   )
 }
-
-export const Ending = { Side, Details }

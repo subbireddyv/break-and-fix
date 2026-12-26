@@ -33,17 +33,17 @@ describe('the followed order', () => {
 })
 
 describe('the ending', () => {
-  const finished = (changes: Partial<Ending>, agent: Partial<Ending['agent']> = {}) => headline({
-    ...base, step: 'main-finished', order: order({ status: 'CONFIRMED', seen: { finished: 90 } }), steps: [], declined: false, fixes: [], fix_is_running: false,
+  const finished = (changes: Partial<Ending>, agent: Partial<Ending['agent']> = {}, recorded = false) => headline({
+    ...base, step: 'main-finished', order: order({ own: !recorded, status: 'CONFIRMED', seen: { finished: 90 } }), steps: [], declined: false, fixes: [], fix_is_running: false,
     can_try_a_fix: false, max_fixes: 3, repaired_by: null, seconds_left: 0, broke_at: 0, finished_at: 100, answered_at: 0, ended_by_time_limit: false, history: [],
     truth: { cause: 'x', service: 'orders', fix: 'good', what_happened: '' }, ...changes,
     agent: { answer: { cause: 'x', service: 'orders', fix: 'good', confidence: 'high', explanation: '', evidence: [] }, outcome: 'answered', seconds: 9, requests: 2, model: 'm', removed_evidence: 0, cause_right: true, fix_right: true, ...agent },
-  } as MainState, choices, true)
+  } as MainState, choices, true, recorded)
   const tried = (...fixes: string[]) => fixes.map(fix => ({ fix })) as Ending['fixes']
   const wrong = { answer: { cause: 'y', service: 'orders', fix: 'bad', confidence: 'high', explanation: '', evidence: [] }, cause_right: false, fix_right: false }
   const notSure = { answer: { ...wrong.answer, cause: 'not-sure', fix: 'none' }, cause_right: false, fix_right: false }
 
-  it.each([
+  const cases = [
     ['Fixed. The AI was right.', { repaired_by: 'good', fixes: tried('good') }, {}],
     ['Fixed. The AI was wrong.', { repaired_by: 'good', fixes: tried('bad', 'good') }, wrong],
     ['Fixed, but not by the AI.', { repaired_by: 'good', fixes: tried('bad', 'good') }, { ...wrong, cause_right: true }],
@@ -58,11 +58,19 @@ describe('the ending', () => {
     ['The AI had reached its free limit.', {}, { answer: null, outcome: 'quota-reached' }],
     ['The AI gave no answer.', {}, { answer: null, outcome: 'time-limit' }],
     ['Time ran out.', { ended_by_time_limit: true }, {}],
-  ] as [string, Partial<Ending>, Partial<Ending['agent']>][])('%s', (title, changes, agent) => {
+  ] as [string, Partial<Ending>, Partial<Ending['agent']>][]
+
+  it.each(cases)('%s', (title, changes, agent) => {
     const shown = finished(changes, agent)
     expect(shown.title).toBe(title)
     expect(shown.tone).toBe(changes.repaired_by ? 'green' : 'yellow')
     expect(shown.lead).toContain('Your mouse is confirmed')
+  })
+
+  it('never says that the visitor did what a script did in a recording', () => {
+    const texts = cases.filter(([, changes]) => !changes.declined).map(([, changes, agent]) => finished(changes, agent, true)).map(({ title, lead }) => `${title} ${lead}`)
+    expect(texts.filter(text => /\byou(r)?\b/i.test(text))).toEqual([])
+    expect(texts.join(' ')).toContain('A script then ran the right fix.')
   })
 
   it('says that the reset finished an order only when that is true', () => {
