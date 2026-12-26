@@ -214,3 +214,32 @@ action starts up to half a second later.
 
 They are small line charts with few points. The page needs only React, and
 each service can have its own dash pattern. The cost is about 150 lines of code to maintain.
+
+## The main page lets the visitor watch, and the game is a link
+
+Finding the cause needs charts and logs that most people cannot read. Following one's own order
+needs no knowledge. Both kinds of rounds share the same engine, limits and reset, but have their own
+view and their own results.
+
+## The quick wait makes the agent see less
+
+The round before must never be in the evidence. The wait can therefore only be short when the agent
+looks back less: 75 normal seconds and 75 seconds of evidence, which starts 45 seconds after the failure.
+At least 45 seconds always lie between the round before and the evidence, and a metric looks back 30.
+The cost is that the agent has less normal time to compare with.
+
+## The map reads the store's tables
+
+Prometheus knows how many messages wait, but not where one order is, and it is up to 5 seconds late.
+`controls` already has the logins of the three services, so it reads the status of the orders there.
+The agent does not get this view.
+
+## The words for causes and fixes come from the server
+
+The page explains each cause in everyday words. Written into the page, they would list what can fail in
+its source. The server sends all of them in every round, so they give no hint.
+
+## The font is a file in the project
+
+The page uses Overpass, under the SIL Open Font License, stored in `ui/src/fonts`. A visitor's browser
+asks no other website for it.

@@ -99,7 +99,8 @@ They exchange files on two Docker volumes, and each can write to only one of the
 
 ### One investigation
 
-1. `investigate` starts a run. Its tools see the four minutes before that moment.
+1. `investigate` starts a run. Its tools see the four minutes before that moment, or 75 seconds
+   in a round with the quick wait.
 2. The model gets the instructions, the same complaint every time, and four tools:
    `read_metric`, `search_logs`, `find_traces` and `read_trace`. It chooses from fixed
    values. The program builds each query itself.
@@ -127,7 +128,10 @@ They exchange files on two Docker volumes, and each can write to only one of the
 The last two requests and the last 30 seconds allow only an answer. A run also ends
 when the free limit is reached. Every end is saved with its reason.
 
-## Game
+## Page
+
+There are two kinds of rounds. In a main round the visitor breaks the store and decides about
+the fix of the agent. In a game round the visitor looks for the cause too.
 
 The `game` container serves the page and runs the rounds. It listens on port 8080 of this
 computer and is alone in its Docker network. It reaches `controls`, `agent` and `fixes`
@@ -135,16 +139,22 @@ through Unix sockets on three volumes. `agent` mounts only its own.
 
 | Time after the failure starts | What happens |
 |---|---|
-| Before | At least 4 minutes of normal orders. They flow while somebody uses the page |
-| 0:45 | The agent starts. Its 4 minutes of evidence are the visitor's too |
-| 1:00 | The visitor sees the evidence, and their clock starts |
-| 6:00 | Suggested end for the answer. A later one still counts |
+| Before | At least 75 seconds (quick) or 4 minutes (full) of normal orders. They flow while somebody uses the page |
+| 0:45 | The agent starts. It sees the last 75 seconds or 4 minutes |
+| 1:00 | Game: the visitor sees the same minutes, and their clock starts |
+| 6:00 | Game: suggested end for the answer. A later one still counts |
 | 10:00 | The failure ends by itself |
 
 - The `agent` container collects the evidence for the visitor. The metrics are read with the
   agent's tool. Logs and traces come from the same minutes, but complete.
 - The page asks for the state every second. `game/game/round.py` lists what it may see in each
-  step. Before the answer that is the step, a countdown and the evidence.
+  step of a game. Before the answer that is the step, a countdown and the evidence.
+- `game/game/main_round.py` does the same for a main round. Before the agent answers, the page gets
+  where orders are, and for each check of the agent its name and numbers. Log text is only
+  counted, because it can name the cause. The truth is sent only at the end.
+- `controls` places the visitor's orders, at most 10 in 10 minutes, and reads from the tables of the
+  three services where the orders of the last 20 minutes are. These orders are cleaned up like those of
+  the flow. During a game round nothing of this is sent to anyone.
 - `game` passes on a fix only in the repair step and only from the browser that started the
   round. `fixes` checks the run, the time, the list and the number of the attempt again.
 - Without contact for 3 minutes the round is dropped. After every round `game` resets the
@@ -153,7 +163,8 @@ through Unix sockets on three volumes. `agent` mounts only its own.
 
 ### Saved rounds
 
-Each round is one compressed JSON file in `evals/games/visitor`, `test` or `stand-in`. It has
+Each round is one compressed JSON file in `evals/games`: `main` and `main-test` for main rounds,
+`visitor` and `test` for the game, `stand-in` for scripted answers. It has
 the failure, both answers and times, the agent's run, the fixes, the charts of the recovery
 and the evidence. That is all the page needs to show the round again. A file has about 80 KB.
 

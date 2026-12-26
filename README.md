@@ -1,8 +1,9 @@
 # Break and Fix
 
-A small online store that is broken on purpose. A visitor and an AI agent get the same
-complaint and the same evidence, and both look for the cause. Then the visitor sees the
-agent's answer, approves a fix and watches the store recover.
+A small online store that is broken on purpose. A visitor buys something, breaks the store
+and sees the next order get stuck. An AI agent looks for the cause and suggests a fix. The
+visitor approves or declines it, and the page shows whether the agent was right.
+There is also a game: find the cause yourself before you see the agent's answer.
 
 It runs on one laptop. There are three failures so far.
 
@@ -39,12 +40,25 @@ docker compose up --build --detach --wait
 docker compose ps
 ```
 
-## Play
+## Use the page
 
 Put a free Gemini key into `.env` as `LLM_API_KEY`, start the store as above and open
-<http://localhost:8080>. Without a key you can still play, but without an opponent.
+<http://localhost:8080>. Without a key the page works, but the agent gives no answer.
 
-1. Start a round. The store first runs normally for four minutes, then it breaks.
+1. Buy a product and follow the order through the three services.
+2. Break the store. One of the failures is picked at random. Buy again and see what happens.
+3. Watch what the agent checks. It can only read.
+4. Approve or decline its fix. If the fix does not help, you can try others.
+5. At the end you see what was really broken and whether the agent was right.
+
+Before the store breaks, it must run normally for 75 seconds with the quick wait or 4 minutes with
+the full wait. Time that it already ran counts. The agent starts 45 seconds after the failure.
+
+### The game
+
+The link "Think you can beat the AI?" opens it.
+
+1. Start a round. The store first runs normally, then it breaks.
 2. Look at the charts, logs and traces, and pick a cause, a service and a fix. You have
    about five minutes.
 3. Compare your answer with the agent's, then approve up to three fixes.
@@ -52,7 +66,8 @@ Put a free Gemini key into `.env` as `LLM_API_KEY`, start the store as above and
    first, then the right fix, then speed.
 
 The store is always repaired afterwards, also when you close the page. That can take up to
-three minutes. Each round is saved in `evals/games` without anything about you.
+three minutes. Each round is saved in `evals/games` without anything about you. Rounds of the
+main page and of the game are counted apart.
 `python evals\games.py` lists the saved rounds in `evals/games.md`.
 
 Open <http://localhost:8080/?test> to play a round that does not count as a visitor's result.
@@ -220,12 +235,13 @@ npm --prefix ui test
 
 The browser tests play full rounds in Microsoft Edge on the real store. A stand-in with
 scripted answers replaces the model, so they use no requests. The page and the saved files
-of such rounds are marked, and they never count. The first part takes about 15 minutes
-and the second about 10. Each round first waits for normal orders:
+of such rounds are marked, and they never count. The three parts take about 15, 10 and 10
+minutes. Each round first waits for normal orders:
 
 ```powershell
 $standIn = '-f', 'compose.yaml', '-f', 'infra/stand-in.yaml'
 docker compose @standIn up --build --force-recreate --detach --wait
+npm --prefix ui run test:browser -- main
 npm --prefix ui run test:browser -- rounds
 $env:SHORT_WAIT = 'yes'; docker compose @standIn up --force-recreate --detach --wait game
 npm --prefix ui run test:browser -- lost
@@ -262,6 +278,11 @@ See [docs/architecture.md](docs/architecture.md) for the order flow and
 - There is no login. Ports are open only to the local machine.
 - One round runs at a time. Whoever can use this computer can also read the answer with the
   `faults` command or in `docs/failures.md`. The game hides it only from the page.
+- The page shows moving orders and the checks of the agent slower than they are, and gives the real
+  times. The drawing has room for about 30 waiting orders per service. The number next to it is the
+  real one.
+- An order can be slow for a moment without any failure. The page then calls it waiting as well.
+- With the quick wait the agent sees only 75 seconds. Its earlier runs in `evals/summary.md` had 4 minutes.
 - The visitor can read all log lines at once. The agent gets at most 40 per search and has
   only 10 requests. The agent, on the other hand, reads much faster.
 - A fix counts as a repair when orders move normally again before the failure ends by itself.
