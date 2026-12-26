@@ -25,7 +25,7 @@ ANSWERS = {
     "consumer-stopped": ("consumer-stopped", "inventory", "start-inventory-reader"),
 }
 # Raised whenever something changes that can change a result. Files without a version belong to version 1.
-VERSION = 2
+VERSION = 3
 MAX_TOTAL_REQUESTS = 229
 # An empty request that tested the gateway in version 1.
 REQUESTS_OUTSIDE_RUNS = 1

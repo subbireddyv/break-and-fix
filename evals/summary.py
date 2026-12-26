@@ -26,6 +26,7 @@ There was no answer for a healthy store and no metric for locks.""",
 values left out. These changes were made after seeing the results of version 1, and the failures are the same. So
 this is not an independent test, and a better result does not show that the agent is better at new problems.
 The false orders are now in error lines written straight to Loki. In version 1 they were in the name of a product.""",
+    3: """Adds five fixes and two metrics for the locked test in `evals/final.md`, which has its own results.""",
 }
 
 
