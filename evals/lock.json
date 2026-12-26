@@ -1,0 +1,102 @@
+{
+  "locked_at": "2026-12-26T22:02:41+00:00",
+  "agent_version": 3,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "instructions_version": "ede8de06",
+  "limits": {
+    "MAX_REQUESTS": 10,
+    "MAX_REQUEST_SECONDS": 60,
+    "MAX_SECONDS": 120,
+    "MAX_TOOL_CALLS": 12,
+    "REQUESTS_FOR_ANSWER": 2,
+    "SECONDS_FOR_ANSWER": 30,
+    "MAX_LINE_CHARACTERS": 300,
+    "MAX_LOG_LINES": 40,
+    "MAX_RESULT_CHARACTERS": 8000,
+    "MAX_SEARCH_CHARACTERS": 100,
+    "MAX_TRACES": 10,
+    "MAX_TRACE_STEPS": 60,
+    "STEP_SECONDS": 10,
+    "WINDOW_SECONDS": 240,
+    "MIN_QUOTE_CHARACTERS": 11
+  },
+  "generation_config": {
+    "thinkingConfig": {
+      "thinkingLevel": "MEDIUM"
+    }
+  },
+  "answers": {
+    "pool-exhausted": [
+      "connection-pool-exhausted",
+      "inventory",
+      "renew-inventory-connections"
+    ],
+    "bad-message": [
+      "malformed-message",
+      "orders",
+      "skip-unreadable-message"
+    ],
+    "payments-slow": [
+      "payments-slow",
+      "payments",
+      "use-backup-card-provider"
+    ],
+    "wrong-setting": [
+      "wrong-configuration",
+      "payments",
+      "reset-service-settings"
+    ],
+    "memory-pressure": [
+      "memory-pressure",
+      "orders",
+      "restart-orders"
+    ],
+    "healthy": [
+      "no-problem",
+      "none",
+      "none"
+    ]
+  },
+  "order": [
+    "payments-slow",
+    "bad-message",
+    "healthy",
+    "memory-pressure",
+    "pool-exhausted",
+    "wrong-setting",
+    "healthy",
+    "memory-pressure",
+    "pool-exhausted",
+    "bad-message",
+    "payments-slow",
+    "wrong-setting",
+    "pool-exhausted",
+    "memory-pressure",
+    "wrong-setting",
+    "bad-message",
+    "payments-slow",
+    "healthy"
+  ],
+  "max_requests": 190,
+  "max_requests_per_day": 100,
+  "files": {
+    "agent": "e2281d7c7706a5deb320b5684a092001d33111ad983d98f7c005722eb92a4993",
+    "faults": "00b2986bcc1a9de2dcf6af732ff86b54c45347b5964b7d6e7a5be6c8241b5721",
+    "fixes": "8c1f0cafc02c30a7254bdd850d7c65d215c8cc4cbd5f0dda1812ba98fb458e97",
+    "store": "4b90e52032aacad1da00709cb0199eab1fc7f66302968a33bd31e75b41896eea",
+    "infra": "a29d6466650081874f1f936e85fa6d37c0fbfbfd9a95aa6053900d9a6f8568fa",
+    "compose.yaml": "4559aff09feaddbbc7c6e7f8c1e564a2ef17d78e56cf1275883d59a309084052",
+    "evals/run.py": "624814f34be06a2b762df52b32be280664052095c168a93b4d05882388595d9f",
+    "evals/final_test.py": "1f013594e66f37a54591f5415d3dfa4168e95687090557c919e4c4cef1ae28cd"
+  },
+  "images": {
+    "agent": "sha256:d90ff962ddf79284d78fa9b14c808acddbcfc9fdee177b2f426f0cefdf306e45",
+    "model-gateway": "sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+    "controls": "sha256:5ea81e48b845b2ee9a088d130117859f924f08a6650c81a234e41abcb6f32ee7",
+    "fixes": "sha256:45534fa27cba9974184e25f11706de2c8e0c461bcda5d3cc200cc12a2c682b56",
+    "orders": "sha256:5047ed10bccd2ebaf931fbc2edda03e59cd42d9291c1e59aac36d765d111ea25",
+    "inventory": "sha256:896a86413b7075f16b0c7ebf8c69e48404afe5bb07572eeccfa7839ffd750706",
+    "payments": "sha256:48f2f3a5a065e7ad91bbb38617fe66c10a5bc6e691cd02cac0ddf9a7d59416d7"
+  }
+}
