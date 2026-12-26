@@ -139,6 +139,7 @@ def play(browser, recorder, failure, items):
     if state["truth"]["cause"] != evaluation.ANSWERS[failure][0]:
         raise Broken("Another failure ran than the one that was planned.")
     recorder.watch(SECONDS_AFTER_THE_END)
+    return state["agent"].get("outcome")
 
 
 def record(number):
@@ -146,11 +147,11 @@ def record(number):
     before = set(ROUNDS.glob("*.json.gz"))
     browser = Browser()
     recorder = Recorder(browser)
-    started, problem, model, choices = datetime.now(UTC), None, None, None
+    started, problem, model, choices, outcome = datetime.now(UTC), None, None, None, None
     try:
         state = wait_until_free(browser)
         model, choices = state["model"], browser.get("choices")
-        play(browser, recorder, failure, ITEMS[(number - 1) // 3])
+        outcome = play(browser, recorder, failure, ITEMS[(number - 1) // 3])
     except Exception as error:
         # Whatever went wrong, the round is kept and says why.
         problem = f"{type(error).__name__}: {error}"
@@ -173,6 +174,7 @@ def record(number):
     path = RECORDINGS / f"{number}.json"
     path.write_text(json.dumps(recording, separators=(",", ":"), ensure_ascii=False), encoding="utf-8", newline="\n")
     print(f"Round {number}, {failure}: {problem or 'complete'}, {len(recorder.frames)} seconds, {path.stat().st_size // 1024} KB", flush=True)
+    return outcome
 
 
 def wait_until_free(browser):
@@ -220,7 +222,8 @@ def main():
         used = evaluation.requests_used()
         if used + evaluation.MAX_REQUESTS_PER_RUN > evaluation.MAX_TOTAL_REQUESTS:
             sys.exit(f"Stopped: {used} of {evaluation.MAX_TOTAL_REQUESTS} model requests are used.")
-        record(number)
+        if record(number) == "quota-reached":
+            sys.exit(f"Stopped: the free limit is used up for now. Go on later with --from {number + 1}.")
     print(f"Requests used in total: {evaluation.requests_used()}")
 
 

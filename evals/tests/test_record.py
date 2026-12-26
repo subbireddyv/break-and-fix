@@ -62,16 +62,16 @@ class RecordTest(unittest.TestCase):
     def test_the_fix_of_the_agent_runs_first_even_when_it_is_wrong(self):
         fixes, _ = self.play(deciding("refresh-stock-statistics"),
                              deciding("refresh-stock-statistics", [failed("refresh-stock-statistics")]),
-                             state("main-finished", truth=TRUTH))
+                             state("main-finished", truth=TRUTH, agent={}))
         self.assertEqual(fixes, ["refresh-stock-statistics", "end-blocking-sessions"])
 
     def test_without_a_suggestion_the_right_fix_runs(self):
-        fixes, _ = self.play(deciding(None), state("main-finished", truth=TRUTH))
+        fixes, _ = self.play(deciding(None), state("main-finished", truth=TRUTH, agent={}))
         self.assertEqual(fixes, ["end-blocking-sessions"])
 
     def test_another_failure_than_planned_is_a_technical_problem(self):
         with self.assertRaises(record.Broken):
-            self.play(deciding(None), state("main-finished", truth={"cause": "payments-errors"}))
+            self.play(deciding(None), state("main-finished", truth={"cause": "payments-errors"}, agent={}))
 
     def test_a_frame_holds_only_what_changed(self):
         game = Game(state("start", order=None), state("start", now=2.0))
