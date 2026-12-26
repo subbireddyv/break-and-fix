@@ -25,7 +25,7 @@ Written by `python evals/games.py` from the files in `evals/games`. Do not edit 
 - With the quick wait the agent sees the last 75 seconds, with the full wait the last 4 minutes. Older rounds without a wait had the full one.
 - The two visitor rounds of the game of 25 December 2026 were played by the author, who built this and knew the possible failures. They do not show how a new visitor would do.
 - The two visitor rounds of the main story of 26 December 2026 were also played by the author. The second one was stopped early.
-- Test rounds were played by a program or by the author while building the page. They say nothing about visitors.
+- Test rounds were played by a program or by the author while building the page, or recorded for the public page. They say nothing about visitors.
 """
 
 
