@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["src", "tests", "*.config.ts"]
+  "include": ["src", "tests", "tests-recorded", "*.config.ts"]
 }

@@ -4,8 +4,11 @@
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && vite build",
+    "build:recorded": "tsc --noEmit && vite build --config vite.recorded.config.ts",
+    "preview:recorded": "vite preview --config vite.recorded.config.ts",
     "test": "vitest run src",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "test:recorded": "playwright test --config playwright.recorded.config.ts"
   },
   "dependencies": {
     "react": "19.3.1",
