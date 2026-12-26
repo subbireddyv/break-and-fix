@@ -11,6 +11,9 @@ and then the page shows whether the agent was right.
 The public page replays recorded rounds. Nothing in it is live. The full version, with a live store
 and a live agent, runs on one laptop. It also has a game: find the failure before the agent does.
 
+New here? Read the [project document](docs/Break-and-Fix-Project-Document.pdf) or look through the
+[presentation](docs/Break-and-Fix-Presentation.pdf). Both explain the project in simple words.
+
 ## How it works
 
 ```mermaid
