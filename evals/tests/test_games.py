@@ -37,7 +37,7 @@ class GamesTest(unittest.TestCase):
             self.assertEqual(games.load("visitor", Path(folder)), [played()])
 
     def test_test_rounds_are_not_visitor_results(self):
-        visitors, tests = games.render([], [played(kind="test")]).split("## Test rounds")
+        visitors, tests = games.render([], [played(kind="test")]).split("## Game: test rounds")
         self.assertIn("- Rounds started by visitors: 0", visitors)
         self.assertIn("- Rounds: 1", tests)
 
@@ -46,6 +46,17 @@ class GamesTest(unittest.TestCase):
         self.assertIn("- Rounds started by visitors: 2", text)
         self.assertIn("- Right cause and service: 1 of 1", text)
         self.assertIn("| abandoned | - |", text)
+
+    def test_main_rounds_are_counted_apart_with_the_decision(self):
+        main = {"visitor": None, "winner": None, "wait": "quick", "main": {"declined": False}}
+        approved = played(kind="main", fixes=[{"fix": "start-inventory-reader"}], repaired_by="start-inventory-reader", **main)
+        other = played(kind="main", fixes=[{"fix": "end-blocking-sessions"}], **main)
+        declined = played(kind="main", **{**main, "main": {"declined": True}})
+        text = games.render([], [], [approved, other, declined], [])
+        self.assertEqual([games.decision(one) for one in (approved, other, declined)], ["approved", "chose another fix", "declined"])
+        self.assertIn("- The visitor declined it: 1 of 3", text)
+        self.assertIn("- A fix repaired the store: 1 of 3", text)
+        self.assertIn("- Rounds started by visitors: 0", text)
 
     def test_an_agent_that_is_wrong_and_sure_is_reported(self):
         self.assertIn("- Wrong with high confidence: 1 of 1", games.render([played()], []))

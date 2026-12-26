@@ -1,6 +1,7 @@
 """Writes evals/games.md from the saved rounds of the game: python evals/games.py
 
-Rounds of visitors and test rounds are counted apart. Rounds with the stand-in never count.
+Rounds of the game and of the main story are counted apart, and so are visitors and tests. Rounds with the stand-in never
+count.
 """
 
 import gzip
@@ -16,11 +17,13 @@ INTRODUCTION = """# Rounds of the game
 
 Written by `python evals/games.py` from the files in `evals/games`. Do not edit it by hand.
 
+- There are two kinds. In the main story the visitor breaks the store, watches the agent and decides about its fix. In the game the visitor looks for the cause as well.
 - The visitor and the agent choose from fixed lists, and the failure is one of three.
 - "Right" means that both the cause and the service are right.
-- The winner is decided by the right cause and service, then the right fix, then speed.
+- The winner of a game is decided by the right cause and service, then the right fix, then speed.
 - Rounds that were stopped, abandoned or failed are listed too.
-- The two visitor rounds of 25 December 2026 were played by the author, who built this and knew the possible failures. They do not show how a new visitor would do.
+- With the quick wait the agent sees the last 75 seconds, with the full wait the last 4 minutes. Older rounds without a wait had the full one.
+- The two visitor rounds of the game of 25 December 2026 were played by the author, who built this and knew the possible failures. They do not show how a new visitor would do.
 - Test rounds were played by a program or by the author while building the page. They say nothing about visitors.
 """
 
@@ -72,13 +75,47 @@ def row(one):
     visitor, agent, run = one["visitor"] or {}, one["agent"] or {}, agent_run(one)
     choice = visitor.get("answer") or {}
     answer = run.get("answer") or {}
-    cells = [
+    return line([
         one["id"], one["failure"], one["outcome"],
         choice.get("cause", "-"), mark(visitor.get("cause_right")), mark(visitor.get("fix_right")), visitor.get("seconds", "-"),
         answer.get("cause") or run.get("outcome") or "-", mark(agent.get("cause_right")), mark(agent.get("fix_right")),
         run.get("seconds", "-"), one["winner"] or "-", ", ".join(fix["fix"] for fix in one["fixes"]) or "-",
         one["repaired_by"] or "-", run.get("model", "-"),
+    ])
+
+
+def decision(one):
+    """What the visitor of a main round did with the fix that the agent suggested."""
+    suggested = (agent_run(one).get("answer") or {}).get("fix", "none")
+    if one["main"]["declined"]:
+        return "declined"
+    if not one["fixes"]:
+        return "-"
+    return "approved" if one["fixes"][0]["fix"] == suggested else "chose another fix"
+
+
+def main_totals(rounds):
+    decisions = [decision(one) for one in rounds]
+    return [
+        f"- Rounds: {len(rounds)}",
+        f"- The visitor approved the agent's fix: {of(decisions.count('approved'), len(rounds))}",
+        f"- The visitor declined it: {of(decisions.count('declined'), len(rounds))}",
+        f"- A fix repaired the store: {of(sum(one['repaired_by'] is not None for one in rounds), len(rounds))}",
     ]
+
+
+def main_row(one):
+    agent, run = one["agent"] or {}, agent_run(one)
+    answer = run.get("answer") or {}
+    return line([
+        one["id"], one["failure"], one["wait"], one["outcome"],
+        answer.get("cause") or run.get("outcome") or "-", mark(agent.get("cause_right")), answer.get("fix", "-"),
+        mark(agent.get("fix_right")), answer.get("confidence", "-"), run.get("seconds", "-"), decision(one),
+        ", ".join(fix["fix"] for fix in one["fixes"]) or "-", one["repaired_by"] or "-", run.get("model", "-"),
+    ])
+
+
+def line(cells):
     return "| " + " | ".join(str(cell) for cell in cells) + " |"
 
 
@@ -88,22 +125,26 @@ def mark(right):
 
 HEADER = """| Time (UTC) | Failure | Outcome | Visitor's cause | Right | Fix right | Seconds | Agent's cause | Right | Fix right | Seconds | Winner | Fixes tried | Repaired by | Model |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"""
+MAIN_HEADER = """| Time (UTC) | Failure | Wait | Outcome | Agent's cause | Right | Agent's fix | Right | Confidence | Seconds | Decision | Fixes tried | Repaired by | Model |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"""
 
 
-def render(visitor_rounds, test_rounds):
+def render(visitor_rounds, test_rounds, main_rounds=(), main_test_rounds=()):
     parts = [INTRODUCTION]
-    for title, rounds, totals in (
-        ("Visitors", visitor_rounds, visitor_totals(visitor_rounds)),
-        ("Test rounds", test_rounds, [f"- Rounds: {len(test_rounds)}"]),
+    for title, rounds, totals, header, to_row in (
+        ("Main story: visitors", main_rounds, main_totals(main_rounds), MAIN_HEADER, main_row),
+        ("Main story: test rounds", main_test_rounds, main_totals(main_test_rounds), MAIN_HEADER, main_row),
+        ("Game: visitors", visitor_rounds, visitor_totals(visitor_rounds), HEADER, row),
+        ("Game: test rounds", test_rounds, [f"- Rounds: {len(test_rounds)}"], HEADER, row),
     ):
         parts.append(f"## {title}\n\n" + "\n".join(totals) + "\n")
         if rounds:
             parts.append("The agent in these rounds:\n\n" + "\n".join(agent_totals(rounds)) + "\n")
-            parts.append("\n".join([HEADER, *map(row, rounds)]) + "\n")
+            parts.append("\n".join([header, *map(to_row, rounds)]) + "\n")
     return "\n".join(parts)
 
 
 if __name__ == "__main__":
-    text = render(load("visitor"), load("test"))
+    text = render(load("visitor"), load("test"), load("main"), load("main-test"))
     (EVALS / "games.md").write_text(text, encoding="utf-8", newline="\n")
     print(text)

@@ -2,14 +2,30 @@
 
 Written by `python evals/games.py` from the files in `evals/games`. Do not edit it by hand.
 
+- There are two kinds. In the main story the visitor breaks the store, watches the agent and decides about its fix. In the game the visitor looks for the cause as well.
 - The visitor and the agent choose from fixed lists, and the failure is one of three.
 - "Right" means that both the cause and the service are right.
-- The winner is decided by the right cause and service, then the right fix, then speed.
+- The winner of a game is decided by the right cause and service, then the right fix, then speed.
 - Rounds that were stopped, abandoned or failed are listed too.
-- The two visitor rounds of 25 December 2026 were played by the author, who built this and knew the possible failures. They do not show how a new visitor would do.
+- With the quick wait the agent sees the last 75 seconds, with the full wait the last 4 minutes. Older rounds without a wait had the full one.
+- The two visitor rounds of the game of 25 December 2026 were played by the author, who built this and knew the possible failures. They do not show how a new visitor would do.
 - Test rounds were played by a program or by the author while building the page. They say nothing about visitors.
 
-## Visitors
+## Main story: visitors
+
+- Rounds: 0
+- The visitor approved the agent's fix: 0 of 0
+- The visitor declined it: 0 of 0
+- A fix repaired the store: 0 of 0
+
+## Main story: test rounds
+
+- Rounds: 0
+- The visitor approved the agent's fix: 0 of 0
+- The visitor declined it: 0 of 0
+- A fix repaired the store: 0 of 0
+
+## Game: visitors
 
 - Rounds started by visitors: 2
 - Rounds with an answer: 2
@@ -30,7 +46,7 @@ The agent in these rounds:
 | 20261225-233213 | consumer-stopped | played | slow-database-queries | no | no | 54.0 | consumer-stopped | yes | yes | 9.9 | agent | - | - | gemini-3.5-flash-lite |
 | 20261225-234854 | consumer-stopped | played | payments-slow | no | no | 53.2 | consumer-stopped | yes | yes | 6.4 | agent | renew-orders-connections | - | gemini-3.5-flash-lite |
 
-## Test rounds
+## Game: test rounds
 
 - Rounds: 3
 
