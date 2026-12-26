@@ -11,7 +11,7 @@ def view(round, now, normal_seconds_needed, agent_starts_after, store, order):
     if round.broke_at is not None and order and order["placed_at"] < round.broke_at:
         # It was bought before the store broke, so it says nothing about what happens now.
         order = None
-    seen = {"kind": round.kind, "wait": round.wait, "store": store, "order": order}
+    seen = {"kind": round.kind, "wait": round.wait, "now": now, "store": store, "order": order}
     if round.phase == GETTING_READY:
         return {**seen, "step": "main-waiting", "seconds_left": round_up(normal_seconds_needed - round.normal_seconds)}
     if round.phase == BROKEN:

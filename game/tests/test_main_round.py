@@ -199,7 +199,7 @@ def test_after_the_end_the_visitor_can_go_back_to_the_shop(world):
     assert shown(world)["step"] == "main-finished"
     world.game.leave("anna")
     world.let_pass(2, "anna")
-    assert shown(world)["step"] == "start"
+    assert (shown(world)["step"], shown(world)["order"]) == ("start", None)
     assert len(world.results()) == 1
 
 

@@ -5,7 +5,7 @@ import threading
 import time
 from datetime import UTC, datetime
 
-from game import main_round
+from game import main_round, plain
 from game import round as rounds
 from game.failures import FAILURES
 from game.round import BROKEN, COLLECTING, FINISHED, GETTING_READY, INVESTIGATING, REPAIRING, Round
@@ -77,7 +77,7 @@ class Game:
             if round and round.phase != FINISHED:
                 return {**common, "step": "busy"}
             return {**common, "step": "start", "normal_seconds": int(self._status.get("normal_seconds", 0)),
-                    "normal_seconds_needed": NORMAL_SECONDS, "store": self._store, "order": self._order_of(player)}
+                    "normal_seconds_needed": NORMAL_SECONDS, "now": now, "store": self._store, "order": self._order_of(player)}
 
     def _order_of(self, player):
         """Without the name of the player, which is a secret of their browser."""
@@ -194,7 +194,8 @@ class Game:
     def _load_choices(self):
         if self._choices is None:
             choices = self._agent.choices()
-            self._choices = {**choices, "fix_effects": self._fixes.descriptions(), "seconds_to_answer": rounds.SECONDS_TO_ANSWER}
+            self._choices = {**choices, "fix_effects": self._fixes.descriptions(), "seconds_to_answer": rounds.SECONDS_TO_ANSWER,
+                             "plain_causes": plain.CAUSES, "plain_fixes": plain.FIXES}
 
     def _keep_orders_flowing(self):
         now = self._clock()
@@ -282,10 +283,10 @@ class Game:
             return
         if round.leave and round.phase in (GETTING_READY, BROKEN, COLLECTING, INVESTIGATING):
             self._end(round, "stopped")
-            self._round = None
+            self._round = self._order = None
             return
         if round.leave and round.phase == FINISHED:
-            self._round = None
+            self._round = self._order = None
             return
         step = {
             GETTING_READY: self._get_ready,

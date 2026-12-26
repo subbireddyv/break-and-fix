@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "game"))
 
 import games
 import run
+from game import plain
 from game.failures import FAILURES
 
 
@@ -27,6 +28,13 @@ def played(kind="visitor", model="real-model", **changes):
 class GamesTest(unittest.TestCase):
     def test_the_game_and_the_evaluation_have_the_same_answers(self):
         self.assertEqual({name: (one["cause"], one["service"], one["fix"]) for name, one in FAILURES.items()}, run.ANSWERS)
+
+    def test_every_cause_and_fix_has_plain_words(self):
+        source = (Path(__file__).resolve().parents[2] / "agent" / "investigator" / "choices.py").read_text(encoding="utf-8")
+        lists = {}
+        exec(source, lists)
+        self.assertEqual(set(plain.CAUSES), set(lists["CAUSES"]))
+        self.assertEqual(set(plain.FIXES), set(lists["FIXES"]))
 
     def test_a_stand_in_round_does_not_count_even_in_the_wrong_folder(self):
         with tempfile.TemporaryDirectory() as folder:
