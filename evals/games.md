@@ -9,14 +9,28 @@ Written by `python evals/games.py` from the files in `evals/games`. Do not edit 
 - Rounds that were stopped, abandoned or failed are listed too.
 - With the quick wait the agent sees the last 75 seconds, with the full wait the last 4 minutes. Older rounds without a wait had the full one.
 - The two visitor rounds of the game of 25 December 2026 were played by the author, who built this and knew the possible failures. They do not show how a new visitor would do.
+- The two visitor rounds of the main story of 26 December 2026 were also played by the author. The second one was stopped early.
 - Test rounds were played by a program or by the author while building the page. They say nothing about visitors.
 
 ## Main story: visitors
 
-- Rounds: 0
-- The visitor approved the agent's fix: 0 of 0
-- The visitor declined it: 0 of 0
-- A fix repaired the store: 0 of 0
+- Rounds: 2
+- The visitor approved the agent's fix: 1 of 2
+- The visitor declined it: 0 of 2
+- A fix repaired the store: 1 of 2
+
+The agent in these rounds:
+
+- Rounds the agent played: 1
+- Right cause and service: 1 of 1
+- Right fix: 1 of 1
+- Wrong with high confidence: 0 of 1
+- Requests to the model: 5
+
+| Time (UTC) | Failure | Wait | Outcome | Agent's cause | Right | Agent's fix | Right | Confidence | Seconds | Decision | Fixes tried | Repaired by | Model |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 20261226-025508 | slow-query | quick | played | slow-database-queries | yes | end-blocking-sessions | yes | high | 9.6 | approved | end-blocking-sessions | end-blocking-sessions | gemini-3.5-flash-lite |
+| 20261226-025922 | consumer-stopped | quick | stopped | - | - | - | - | - | - | - | - | - | - |
 
 ## Main story: test rounds
 
