@@ -69,6 +69,8 @@ program that searches has to compare the time of each step itself.
 | Database query time | `jdbc_query_seconds` |
 | Database connections in use | `hikaricp_connections_active` |
 | Memory use | `jvm_memory_used_bytes` |
+| Time spent on freeing memory | `jvm_gc_pause_seconds` |
+| Time between two checks of the outbox | `outbox_check_interval_seconds` |
 | Database sessions waiting for a lock | `database_sessions_waiting_for_lock` |
 | Messages waiting in the outbox | `outbox_waiting` |
 | Kafka messages waiting to be read | `kafka_consumergroup_lag` |
@@ -81,9 +83,10 @@ are not measured, because they would hide the work done for orders.
 ## Ports
 
 Each service has two ports. The public one (8081, 8082 or 8083) serves only the
-store. Port 9000 serves health, metrics and, in `inventory`, a switch that stops and
-starts a Kafka reader. Compose does not publish port 9000, so it can be reached
-only from other containers.
+store. Port 9000 serves health, metrics and some switches: stop and start a Kafka reader, change how
+often the outbox is checked, skip a message that cannot be read, slow down or change the simulated card
+provider, use up connections or memory, and end the process of `orders`. Compose does not publish port
+9000, so it can be reached only from other containers. The agent is not in their network.
 
 ## Agent
 
@@ -91,7 +94,7 @@ only from other containers.
 |---|---|---|
 | `agent` | Asks the model, runs its tools, checks the evidence and the recovery | Prometheus, Loki, Tempo, `model-gateway` |
 | `model-gateway` | Adds the API key and passes requests for one model to Gemini | The internet |
-| `fixes` | Runs a fix after a person approved it | PostgreSQL, the internal port of `inventory` |
+| `fixes` | Runs a fix after a person approved it | PostgreSQL, the internal ports of the three services |
 
 None of these three publishes a port. `agent` is only in the Docker network `evidence`, which
 has no way out to the internet or to the laptop. `agent` and `fixes` share no network.
@@ -112,8 +115,8 @@ They exchange files on two Docker volumes, and each can write to only one of the
 4. `fixes` accepts a decision only for a run that is waiting, for the fix that the run
    suggested, within two minutes, and once.
 5. After an approved fix the agent reads the metrics for up to 90 seconds. The store has
-   recovered when orders finish, at most five messages wait, no message fails and
-   messages are handled in under a second, twice in a row.
+   recovered when orders finish, at most five messages wait in Kafka and in the outboxes, no message fails,
+   messages are handled in under a second and no service stands still to free memory, twice in a row.
 
 ### Limits of a run
 
@@ -176,8 +179,7 @@ The container opens no port and sends nothing to Prometheus, Loki or Tempo.
 A second socket is for the game. It takes only a few commands and lets a failure last ten
 minutes instead of five.
 
-It uses the database logins of the three services and the internal port of
-`inventory`. It keeps the active failure and its end time in a file on a Docker
+It uses the database logins and the internal ports of the three services. It keeps the active failure and its end time in a file on a Docker
 volume, so it can undo the failure after a crash.
 
 An order made by the flow is deleted only when all of this is true:
@@ -203,7 +205,8 @@ to `9.json`. The fourth replay was lost when the recording program was stopped, 
 
 - One Kafka broker and one copy of each service, all on one machine.
 - A message that a service cannot process is retried forever and holds up the
-  messages behind it. Nothing is skipped silently.
+  messages behind it. Only a message that cannot even be read can be skipped, when a person approves it,
+  and the service logs that.
 - Every order is traced. A busy store would keep only a sample.
 - If a service crashes, its last log lines may be missing from Loki. They are still
   in `docker compose logs`.

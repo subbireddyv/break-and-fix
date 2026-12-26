@@ -55,7 +55,7 @@ waits until it has run normally for 60 seconds:
 docker compose exec controls faults start slow-query
 ```
 
-The other failures are `payment-errors` and `consumer-stopped`. Watch the dashboard,
+`docker compose exec controls faults help` lists the other failures. Watch the dashboard,
 then repair everything:
 
 ```powershell
@@ -117,6 +117,20 @@ python evals\run.py slow-query payment-errors consumer-stopped --rounds 1
 python evals\summary.py
 ```
 
+### The locked test
+
+`evals/final_test.py` tests the agent and a baseline with fixed rules on five failures that the model has never seen, and on a
+healthy store. Everything that can change a result is locked in `evals/lock.json`. The page must be closed.
+
+```powershell
+python evals\final_test.py verify
+python evals\final_test.py run
+python evals\final_test.py report
+```
+
+`run` stops when the requests of the day are used up. The same command goes on the next day with the first run that has no
+result. The report is `evals/final.md`.
+
 ### What is hidden
 
 Two things would give away that a Kafka reader was stopped, so they are switched off
@@ -142,7 +156,7 @@ $env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot'
 ```
 
 This takes about a minute. The failures and fixes have their own tests, which start and
-reset each failure several times and take about 30 minutes:
+reset each failure several times and take more than an hour. Add `-Dfailure=slow-query` to test only one failure:
 
 ```powershell
 .\store\mvnw.cmd -f store\pom.xml test -Pfailures

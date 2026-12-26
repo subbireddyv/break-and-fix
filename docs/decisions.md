@@ -260,3 +260,38 @@ A script approved the fixes: first the one of the agent, and the right one only 
 
 If the visitor declines or picks another fix, the page could guess what would have happened. It would often be right,
 but it would be invented. It says that this was not recorded and offers the rest of the recording.
+
+## A baseline with fixed rules, written first
+
+The results need something to compare with. The baseline reads the same minutes with the same tools and picks from the same
+lists. Its rules were committed before any of the five new failures was tried, and only a crash may be corrected later. The
+cost is that it may be wrong in ways that would be easy to avoid now. It lives in the container of the agent, because only
+that network reaches the monitoring data.
+
+## Everything is locked before the first real run
+
+`evals/lock.json` has fingerprints of the agent, the baseline, the store, the failures, the fixes and the test itself.
+The test refuses to run when one of them differs. The first three failures did not have this, and the agent was improved
+after seeing its results on them.
+
+## A restart needs no access to Docker
+
+`restart-orders` asks the service on its internal port to end itself. Docker then starts the container again because of its
+restart policy. So the fixes can end one process and nothing else. The cost is a restart policy for the three services:
+one that cannot start now tries again and again instead of staying stopped.
+
+## A smaller heap
+
+With half of the 512 MB as heap, a full heap would have pushed `orders` to about the limit of its container. With 30 percent
+it stayed near 400 MB in a test of four minutes. A healthy service uses about 50 MB of the 153 MB.
+
+## Only the connections of a service itself are renewed
+
+At first this fix closed only idle connections. Now it closes the busy ones too, which is what an exhausted pool needs. Other
+programs that use the same login have another application name and are left alone. Otherwise the fix would also end the lock of
+the slow query, and that failure would have two right fixes.
+
+## The evaluation asks whether the cause is gone
+
+Orders can move again for a moment while the cause is still there, for example when an outbox is emptied every 200 seconds. So
+a run counts as repaired only when the controls confirm that the cause is gone.
