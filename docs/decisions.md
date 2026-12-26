@@ -243,3 +243,20 @@ its source. The server sends all of them in every round, so they give no hint.
 
 The page uses Overpass, under the SIL Open Font License, stored in `ui/src/fonts`. A visitor's browser
 asks no other website for it.
+
+## The public page replays recordings
+
+A live version on the internet would need a server for about 15 containers and would use up the free limit of the model.
+Recordings cost nothing, need no key and cannot be misused. The cost is that a visitor can only see what
+happened, not try something new. The page therefore says "Recorded" on every screen.
+
+## Nine rounds in a fixed order, and all of them are shown
+
+Each failure comes three times. The order was committed before the first recording, no round is repeated, and one
+that breaks off is kept with its reason. Otherwise good rounds could be picked without anyone noticing.
+A script approved the fixes: first the one of the agent, and the right one only if that did not help.
+
+## A choice that was not recorded is not simulated
+
+If the visitor declines or picks another fix, the page could guess what would have happened. It would often be right,
+but it would be invented. It says that this was not recorded and offers the rest of the recording.

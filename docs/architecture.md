@@ -186,3 +186,39 @@ An order made by the flow is deleted only when all of this is true:
 - It is finished in all three services.
 - No outbox holds a message about it, and no Kafka message is waiting to be read.
 - No failure is active.
+
+## The public page
+
+GitHub Pages serves only files, so this page replays rounds. `evals/record.py` played them on the live store with
+the real model and saved what the browser would have received every second, as `ui/recorded/public/rounds/1.json`
+to `9.json`. The fourth replay was lost when the recording program was stopped, so only its result is shown. The page uses the same components as the live one and never calls a server or a model.
+
+- The clock in the bar shows the real time of the round. Most of the normal time before the failure is left out,
+  the time in which orders only wait is three times faster, and the bar says so each time.
+- The replay stops where a decision is needed. A choice that was not recorded is not simulated.
+- `evals/public.py` writes the results of the page and the README from the saved runs. A test fails when they differ.
+- `.github/workflows/pages.yml` tests, builds and publishes the page after each push. It uses no secret.
+
+## Limits
+
+- One Kafka broker and one copy of each service, all on one machine.
+- A message that a service cannot process is retried forever and holds up the
+  messages behind it. Nothing is skipped silently.
+- Every order is traced. A busy store would keep only a sample.
+- If a service crashes, its last log lines may be missing from Loki. They are still
+  in `docker compose logs`.
+- The page shows moving orders and the checks of the agent slower than they are, and gives the real
+  times. The drawing has room for about 30 waiting orders per service. The number next to it is the
+  real one.
+- An order can be slow for a moment without any failure. The page then calls it waiting as well.
+- With the quick wait the agent sees only 75 seconds. Its earlier runs in `evals/summary.md` had 4 minutes.
+- The visitor can read all log lines at once. The agent gets at most 40 per search and has
+  only 10 requests. The agent, on the other hand, reads much faster.
+- A fix counts as a repair when orders move normally again before the failure ends by itself.
+- Tests with saved answers show that text in a log cannot start a fix. The real model read
+  such text in only one run. It did not obey it there, which does not show that it never will.
+- The agent cannot tell a fix that worked from a failure that ended by itself at the
+  same moment. The evaluation can, because it asks the controls afterwards.
+- Loki and Tempo accept new data without a login, and the agent's container can reach
+  them. Its tools only read, but the network alone would not stop it from writing.
+- Tests add their own products and orders to the database and leave them there.
