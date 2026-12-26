@@ -198,7 +198,8 @@ Warnings and errors of these libraries are still logged.
 
 ## Test it
 
-The tests run against the started store. Some of them stop containers or make a
+The tests run against the started store. Close every tab with the page first, because an open
+tab keeps orders flowing. Some of them stop containers or make a
 service fail for a few seconds, so stop the order flow and do not use the store
 while they run. Change the path if your Java 21
 is somewhere else. The setting lasts until you close the window.
