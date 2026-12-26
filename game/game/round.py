@@ -8,6 +8,8 @@ from game.failures import FAILURES
 STAND_IN = "stand-in"
 SECONDS_TO_ANSWER = 5 * 60
 MAX_FIXES = 3
+MAIN = "main"
+MAIN_TEST = "main-test"
 # Below this a fix could no longer show that it helped.
 MIN_SECONDS_FOR_A_FIX = 20
 
@@ -26,6 +28,7 @@ class Round:
     kind: str
     failure: str
     asked_at: float
+    wait: str = "full"
     phase: str = GETTING_READY
     normal_seconds: float = 0
     broke_at: float | None = None
@@ -47,6 +50,17 @@ class Round:
     leave: bool = False
     finished_at: float | None = None
     outcome: str | None = None
+    # Only in a main round
+    follows: bool = False
+    declined: bool = False
+    order: dict | None = None
+    repaired_at: float | None = None
+    # Each entry: seconds since 1970 and how many orders waited then.
+    history: list = field(default_factory=list)
+
+    @property
+    def is_main(self):
+        return self.kind in (MAIN, MAIN_TEST)
 
     @property
     def truth(self):
@@ -140,11 +154,12 @@ def record(round):
     run = round.run or {}
     visitor, agent = round.scores()
     stand_in = STAND_IN in (run.get("model"), run.get("model_version"), (round.choices or {}).get("model"))
-    return {
+    saved = {
         "format": 1,
         "id": round.id,
         "kind": STAND_IN if stand_in else round.kind,
         "outcome": round.outcome,
+        "wait": round.wait,
         "failure": round.failure,
         "truth": round.truth,
         "choices": round.choices,
@@ -159,3 +174,7 @@ def record(round):
         "recovery": round.live,
         "evidence": round.evidence,
     }
+    if round.is_main:
+        # The stand-in replaces the kind, so what sort of round it was is kept here.
+        saved["main"] = {"declined": round.declined, "order": round.order, "history": round.history}
+    return saved

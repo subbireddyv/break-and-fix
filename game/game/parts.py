@@ -32,6 +32,17 @@ class Controls:
     def stop_orders(self):
         self._send("orders", "stop")
 
+    def buy(self, sku):
+        """Returns None when the visitor has bought too much."""
+        return self._send("shop", "buy", sku)["order"]
+
+    def follow(self, since):
+        """Returns an order that waits, or None."""
+        return self._send("shop", "follow", str(since))["order"]
+
+    def show(self, order_id):
+        return self._send("shop", "show", order_id)
+
     @staticmethod
     def _send(*command):
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
@@ -62,8 +73,8 @@ class Agent(_Http):
     def choices(self):
         return self._send("GET", "/choices")
 
-    def start(self):
-        return self._send("POST", "/runs", params={"for_game": True})["id"]
+    def start_run(self, window_seconds):
+        return self._send("POST", "/runs", params={"for_game": True, "window_seconds": window_seconds})["id"]
 
     def run(self, run_id):
         return self._send("GET", f"/runs/{run_id}")

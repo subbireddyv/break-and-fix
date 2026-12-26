@@ -1,7 +1,7 @@
 """Answers like Gemini, but follows a fixed script. It is not a model and says so in every reply.
 
 The script reads three metrics and picks a cause with simple rules. Like the real model did in the saved runs, it
-suggests the wrong fix for slow queries. The file /tmp/mode changes how it behaves: wrong, quota or slow.
+suggests the wrong fix for slow queries. The file /tmp/mode changes how it behaves: wrong, not-sure, quota or slow.
 """
 
 import json
@@ -34,6 +34,8 @@ def give_answer(results, mode):
     readers = [float(value) for _, value in values(results, "kafka_readers", "inventory")]
     if mode == "wrong":
         choice = ("memory-pressure", "orders", "renew-orders-connections", "kafka_readers")
+    elif mode == "not-sure":
+        choice = ("not-sure", "not-sure", "none", "kafka_readers")
     elif last("message_errors", "payments") > 0:
         choice = ("payments-errors", "payments", "restore-payments-permissions", "message_errors")
     elif last("database_query_time", "inventory") > 1:
@@ -43,7 +45,7 @@ def give_answer(results, mode):
     else:
         choice = ("no-problem", "none", "none", "kafka_readers")
     cause, service, fix, metric = choice
-    source = "inventory" if service == "none" else service
+    source = "inventory" if service in ("none", "not-sure") else service
     evidence = [
         {"result_id": next(r["id"] for r in results if r["metric"] == metric), "quote": f"{source}: {time}={value}",
          "meaning": "The last value that the script looked at."}
@@ -51,7 +53,7 @@ def give_answer(results, mode):
     ]
     return reply([("give_answer", {
         "explanation": "This answer comes from a script with fixed rules, not from a model.", "cause": cause,
-        "service": service, "fix": fix, "confidence": "high", "evidence": evidence})])
+        "service": service, "fix": fix, "confidence": "low" if mode == "not-sure" else "high", "evidence": evidence})])
 
 
 def answer(request):

@@ -25,7 +25,12 @@ HEADERS = {
 
 
 class Start(BaseModel):
-    kind: Literal["visitor", "test"]
+    kind: Literal["visitor", "test", "main", "main-test"]
+    wait: Literal["quick", "full"] = "full"
+
+
+class Purchase(BaseModel):
+    sku: Literal["keyboard", "mouse", "monitor"]
 
 
 class Answer(BaseModel):
@@ -80,7 +85,7 @@ def create_app(game, page=PAGE):
 
     @app.post("/api/start")
     def start(body: Start, player: str = Cookie()):
-        game.start(player, body.kind)
+        game.start(player, body.kind, body.wait)
         return game.state(player)
 
     @app.post("/api/answer")
@@ -91,6 +96,21 @@ def create_app(game, page=PAGE):
     @app.post("/api/fix")
     def fix(body: Fix, player: str = Cookie()):
         game.approve_fix(player, body.attempt, body.fix)
+        return game.state(player)
+
+    @app.post("/api/decline")
+    def decline(player: str = Cookie()):
+        game.decline(player)
+        return game.state(player)
+
+    @app.post("/api/buy")
+    def buy(body: Purchase, player: str = Cookie()):
+        game.buy(player, body.sku)
+        return game.state(player)
+
+    @app.post("/api/follow")
+    def follow(player: str = Cookie()):
+        game.follow(player)
         return game.state(player)
 
     @app.post("/api/leave")

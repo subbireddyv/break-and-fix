@@ -40,6 +40,7 @@ class World:
         self.run_started_at = None
         self.repairs = {RIGHT_FIX}
         self.repaired_at = None
+        self.too_many_orders = False
 
     # Controls
 
@@ -51,10 +52,7 @@ class World:
         return {"failure": self.failure, "orders": self.orders, "normal_seconds": int(normal),
                 "seconds_left": int(self.failure_ends_at - self.now) if self.failure else None}
 
-    def start(self, failure=None):
-        # The controls and the agent both have a start.
-        if failure is None:
-            return self._start_run()
+    def start(self, failure):
         self.calls.append("break")
         self.failure, self.failure_ends_at, self.repaired_at = failure, self.now + 600, None
         self._may_fail("break")
@@ -74,13 +72,32 @@ class World:
         self.calls.append("orders off")
         self.orders, self.normal_since = "stopped", None
 
+    def buy(self, sku):
+        self._may_fail("buy")
+        self.calls.append(f"buy {sku}")
+        return None if self.too_many_orders else self._new_order(sku)
+
+    def follow(self, since):
+        self.calls.append("follow")
+        return self._new_order("mouse")
+
+    def _new_order(self, sku):
+        self.order_placed_at = self.now
+        return {"id": "order-1", "sku": sku, "placed_at": self.now, "seen": {}}
+
+    def show(self, order_id):
+        waits = self.failure is not None and self.repaired_at is None
+        chosen = {"id": order_id, "status": "PENDING" if waits else "CONFIRMED", "stop": "inventory" if waits else "confirmed", "ahead": 3}
+        return {"waiting": {"orders": 0, "inventory": 40 if waits else 0, "payments": 0}, "latest": [], "chosen": chosen if order_id else None}
+
     # Agent
 
     def choices(self):
         self._may_fail("choices")
         return CHOICES
 
-    def _start_run(self):
+    def start_run(self, window_seconds):
+        self.window_seconds = window_seconds
         self._may_fail("agent")
         self.run_started_at = self.now
         return "20260101-120000"
@@ -143,6 +160,16 @@ class World:
         self.let_pass(310, player)
         assert self.step(player) == "investigating"
         self.game.evidence(player)
+
+    def play_main_until_decision(self, player="anna", wait="quick", buy=True):
+        self.let_pass(5, player)
+        self.game.start(player, "main", wait)
+        self.let_pass(80 if wait == "quick" else 245, player)
+        assert self.step(player) == "main-broken"
+        if buy:
+            self.game.buy(player, "keyboard")
+        self.let_pass(75, player)
+        assert self.step(player) == "main-deciding"
 
     def play_until_repair(self, player="anna", answer=RIGHT):
         self.play_until_evidence(player)
