@@ -19,8 +19,13 @@ CAUSES = {
 FIXES = {
     "end-blocking-sessions": "End the database jobs that block Inventory.",
     "refresh-stock-statistics": "Refresh what the database knows about the stock table.",
+    "renew-inventory-connections": "Give Inventory new connections to its database.",
     "renew-orders-connections": "Give Orders new connections to its database.",
     "renew-payments-connections": "Give Payments new connections to its database.",
+    "reset-service-settings": "Set the settings of all services back to normal.",
+    "restart-orders": "Restart Orders.",
     "restore-payments-permissions": "Set the database rights of Payments back to normal.",
+    "skip-unreadable-message": "Skip a message that a service cannot read.",
     "start-inventory-reader": "Start the part of Inventory that picks up new orders.",
+    "use-backup-card-provider": "Let Payments charge cards through its backup company.",
 }

@@ -15,6 +15,8 @@ def test_recovers_after_two_good_checks(network, clock):
 
 @pytest.mark.parametrize("change, problem", [
     ({"lag": 40}, "40 Kafka messages are waiting"),
+    ({"outbox_waiting": 30}, "30 messages were not sent"),
+    ({"jvm_gc_pause": 0.8}, "a service stands still to free memory"),
     ({"error!=": 1}, "services fail to handle messages"),
     ({"histogram": 3}, "services handle messages slowly"),
     ({'service="orders",error="none"': 0}, "no orders are being finished"),

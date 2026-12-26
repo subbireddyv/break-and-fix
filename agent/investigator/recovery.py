@@ -12,11 +12,15 @@ GOOD_CHECKS_NEEDED = 2
 ORDERS_ARRIVING = 'sum(rate(http_server_requests_seconds_count{service="orders",method="POST",outcome="SUCCESS"}[20s]))'
 ORDERS_FINISHING = 'sum(rate(spring_kafka_listener_seconds_count{service="orders",error="none"}[20s]))'
 MESSAGES_WAITING = "sum(kafka_consumergroup_lag)"
+# The highest value, because the messages can leave in bursts with long pauses.
+MESSAGES_NOT_SENT = "sum(max_over_time(outbox_waiting[20s]))"
+MEMORY_CLEANING = "max(sum by (service) (rate(jvm_gc_pause_seconds_sum[20s])))"
 MESSAGE_ERRORS = 'sum(rate(spring_kafka_listener_seconds_count{error!="none"}[20s]))'
 MESSAGE_TIME = "histogram_quantile(0.95, sum by (le) (rate(spring_kafka_listener_seconds_bucket[20s])))"
 
 MAX_WAITING = 5
 MAX_MESSAGE_SECONDS = 1
+MAX_CLEANING_SHARE = 0.2
 
 
 def problems(http):
@@ -30,6 +34,11 @@ def problems(http):
         waiting = _value(http, MESSAGES_WAITING)
         if waiting > MAX_WAITING:
             found.append(f"{waiting:.0f} Kafka messages are waiting")
+        not_sent = _value(http, MESSAGES_NOT_SENT)
+        if not_sent > MAX_WAITING:
+            found.append(f"{not_sent:.0f} messages were not sent")
+        if _value(http, MEMORY_CLEANING) > MAX_CLEANING_SHARE:
+            found.append("a service stands still to free memory")
         if _value(http, MESSAGE_ERRORS):
             found.append("services fail to handle messages")
         if _value(http, MESSAGE_TIME) > MAX_MESSAGE_SECONDS:

@@ -57,6 +57,9 @@ METRICS = {
     "kafka_readers": (
         "Connections that read from Kafka, per service",
         'sum by (service) (label_replace(kafka_consumergroup_members, "service", "$1", "consumergroup", "(.*)"))', 1),
+    "memory_cleaning_time": (
+        "Share of the time in which a service stands still to free memory, from 0 to 1, per service",
+        "sum by (service) (rate(jvm_gc_pause_seconds_sum[30s]))", 1),
     "memory_limit": (
         "Largest heap in megabytes, per service",
         'sum by (service) (jvm_memory_max_bytes{area="heap"})', 1 / MEGABYTE),
@@ -71,6 +74,9 @@ METRICS = {
     "message_time": (
         "95th percentile of the time to handle a message in seconds, per service",
         _p95("spring_kafka_listener_seconds_bucket"), 1),
+    "outbox_check_interval": (
+        "Seconds between two checks for saved messages that have to be sent, per service",
+        "sum by (service) (outbox_check_interval_seconds)", 1),
     "outbox_messages_waiting": (
         "Saved messages that were not sent to Kafka yet, per service", "sum by (service) (outbox_waiting)", 1),
     "service_up": (

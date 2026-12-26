@@ -8,7 +8,9 @@ NO_FIX = "none"
 CAUSES = {
     "connection-pool-exhausted": "A service has no free database connections left",
     "consumer-stopped": "A service stopped reading messages from Kafka",
-    "malformed-message": "One message has invalid content and blocks the messages behind it",
+    "malformed-message": (
+        "One message has invalid content and blocks the messages behind it. The service with this cause is always the one "
+        "that cannot read the message and whose messages wait, not the one that sent it"),
     "memory-pressure": "A service is short of memory",
     NO_PROBLEM: "The store works normally",
     "payments-errors": "The payments service fails to handle its messages",
@@ -18,12 +20,20 @@ CAUSES = {
 }
 
 FIXES = {
-    "end-blocking-sessions": "End database sessions that block the inventory service",
+    "end-blocking-sessions": "End database sessions that hold a lock the inventory service waits for",
     "refresh-stock-statistics": "Refresh the database statistics of the stock table",
-    "renew-orders-connections": "Close the idle database connections of the orders service, so that it opens new ones",
-    "renew-payments-connections": "Close the idle database connections of the payments service, so that it opens new ones",
+    "renew-inventory-connections": (
+        "Close all database connections of the inventory service, also the busy ones, so that it opens new ones"),
+    "renew-orders-connections": (
+        "Close all database connections of the orders service, also the busy ones, so that it opens new ones"),
+    "renew-payments-connections": (
+        "Close all database connections of the payments service, also the busy ones, so that it opens new ones"),
+    "reset-service-settings": "Set the settings of all three services back to their defaults",
+    "restart-orders": "Restart the orders service",
     "restore-payments-permissions": "Set the database permissions of the payments service back to their defaults",
+    "skip-unreadable-message": "Skip a message that a service cannot read, so that it goes on with the next one",
     "start-inventory-reader": "Start the Kafka reader for new orders in the inventory service",
+    "use-backup-card-provider": "Let the payments service charge cards through its backup provider",
 }
 
 CONFIDENCE = ("high", "medium", "low")
