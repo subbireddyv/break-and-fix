@@ -1,0 +1,9 @@
+# Only for evals/record.py. The real agent and the real model play, and the failures come in the order that is set here.
+services:
+  game:
+    environment:
+      PYTHONPATH: /app:/stand-in
+      FAILURE_ORDER: ${FAILURE_ORDER:?Started by evals/record.py}
+    command: ["uvicorn", "game_in_order:app", "--factory", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+    volumes:
+      - ./infra/stand-in:/stand-in:ro
