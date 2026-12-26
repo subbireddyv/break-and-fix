@@ -20,10 +20,24 @@ Written by `python evals/games.py` from the files in `evals/games`. Do not edit 
 
 ## Main story: test rounds
 
-- Rounds: 0
-- The visitor approved the agent's fix: 0 of 0
-- The visitor declined it: 0 of 0
-- A fix repaired the store: 0 of 0
+- Rounds: 3
+- The visitor approved the agent's fix: 3 of 3
+- The visitor declined it: 0 of 3
+- A fix repaired the store: 1 of 3
+
+The agent in these rounds:
+
+- Rounds the agent played: 3
+- Right cause and service: 2 of 3
+- Right fix: 1 of 3
+- Wrong with high confidence: 0 of 3
+- Requests to the model: 11
+
+| Time (UTC) | Failure | Wait | Outcome | Agent's cause | Right | Agent's fix | Right | Confidence | Seconds | Decision | Fixes tried | Repaired by | Model |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 20261226-015405 | slow-query | quick | played | slow-database-queries | yes | end-blocking-sessions | yes | high | 8.3 | approved | end-blocking-sessions | end-blocking-sessions | gemini-3.5-flash-lite |
+| 20261226-015807 | slow-query | quick | played | slow-database-queries | yes | refresh-stock-statistics | no | medium | 4.3 | approved | refresh-stock-statistics | - | gemini-3.5-flash-lite |
+| 20261226-020129 | payment-errors | quick | played | payments-slow | no | renew-payments-connections | no | medium | 16.3 | approved | renew-payments-connections | - | gemini-3.5-flash-lite |
 
 ## Game: visitors
 
