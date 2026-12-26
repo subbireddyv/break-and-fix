@@ -177,6 +177,7 @@ export interface Decision {
 export interface Ending extends Decision {
   truth: { cause: string; service: Service; fix: string; what_happened: string }
   broke_at: number
+  finished_at: number
   answered_at: number | null
   ended_by_time_limit: boolean
   /** Seconds since 1970 and how many orders waited then. */

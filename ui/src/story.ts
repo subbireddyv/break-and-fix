@@ -100,9 +100,13 @@ function deciding(state: Deciding, choices: Choices): Headline {
   return { tone: 'yellow', title: 'The AI suggests a fix.', lead: `${says} It can be wrong.` }
 }
 
-function lastOrder(order: FollowedOrder | null, repaired: boolean): string {
+function lastOrder({ order, finished_at }: Finished): string {
   if (!order) return ''
-  if (order.status === 'CONFIRMED') return `${orderName(order)} is confirmed after ${seconds(order.seen.finished ?? 0)}.${repaired ? '' : ' That is because the page put the store back in order.'}`
+  if (order.status === 'CONFIRMED') {
+    const took = order.seen.finished ?? 0
+    // The page repairs the store after the round. An order that finished before got through without that.
+    return `${orderName(order)} is confirmed after ${seconds(took)}.${order.placed_at + took > finished_at ? ' That is because the page put the store back in order.' : ''}`
+  }
   if (order.status !== 'PENDING') return `${orderName(order)} was sent back.`
   return `${orderName(order)} is still waiting. The page is putting the store back in order.`
 }
@@ -110,10 +114,11 @@ function lastOrder(order: FollowedOrder | null, repaired: boolean): string {
 function ending(state: Finished, choices: Choices): Headline {
   const { answer, outcome, cause_right, fix_right } = state.agent
   const tone = state.repaired_by ? 'green' : 'yellow'
-  const order = lastOrder(state.order, state.repaired_by !== null)
+  const order = lastOrder(state)
   const say = (title: string, lead = '') => ({ tone, title, lead: [lead, order].filter(Boolean).join(' ') }) as const
   const right = cause_right && fix_right
-  const verdict = right ? 'The AI was right.' : 'The AI was wrong.'
+  const verdict = right ? 'The AI was right.' : cause_right || fix_right ? 'The AI was half right.' : 'The AI was wrong.'
+  const half = right || !(cause_right || fix_right) ? '' : cause_right ? 'It found the reason, but its fix was wrong.' : 'Its fix was right, but it gave the wrong reason.'
 
   const notSure = answer?.cause === choices.not_sure
   if (!answer || notSure) {
@@ -124,10 +129,10 @@ function ending(state: Finished, choices: Choices): Headline {
   }
   if (state.repaired_by) {
     if (state.repaired_by === answer.fix) return right ? say('Fixed. The AI was right.') : say('Fixed, but the AI gave the wrong reason.')
-    return cause_right ? say('Fixed, but not by the AI.', 'It found the reason, but its fix was wrong. You chose a better one.') : say('Fixed. The AI was wrong.', 'You chose a better fix.')
+    return cause_right ? say('Fixed, but not by the AI.', `${half} You chose a better one.`) : say('Fixed. The AI was wrong.', 'You chose a better fix.')
   }
-  if (state.fixes.length) return say(`The fix failed. ${verdict}`, state.fixes[0]!.fix === answer.fix ? '' : 'You did not use the fix of the AI.')
-  if (state.ended_by_time_limit) return say('Time ran out.', `Nobody approved a fix. ${verdict}`)
-  if (state.declined) return say(`You said no. ${verdict}`, right ? 'Its fix would have worked.' : 'It was good that its fix did not run.')
-  return say(verdict, 'No fix was approved.')
+  if (state.fixes.length) return say(`The fix failed. ${verdict}`, [state.fixes[0]!.fix !== answer.fix && 'You did not use the fix of the AI.', half].filter(Boolean).join(' '))
+  if (state.ended_by_time_limit) return say('Time ran out.', `Nobody approved a fix. ${half || verdict}`)
+  if (state.declined) return say(`You said no. ${verdict}`, fix_right ? `${half} Its fix would have worked.`.trim() : `${half} That fix would not have helped.`.trim())
+  return say(verdict, `${half} No fix was approved.`.trim())
 }

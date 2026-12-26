@@ -39,6 +39,7 @@ def view(round, now, normal_seconds_needed, agent_starts_after, store, order):
             step="main-finished",
             truth={name: round.truth[name] for name in ("cause", "service", "fix", "what_happened")},
             broke_at=round.broke_at,
+            finished_at=round.finished_at,
             answered_at=run.get("answered_at"),
             ended_by_time_limit=round.ended_by_time_limit,
             history=round.history,

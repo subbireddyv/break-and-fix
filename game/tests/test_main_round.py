@@ -27,6 +27,7 @@ def test_the_visitor_buys_breaks_approves_and_sees_the_end(world):
     assert (end["step"], end["repaired_by"], end["order"]["status"]) == ("main-finished", RIGHT_FIX, "CONFIRMED")
     assert (end["agent"]["cause_right"], end["agent"]["fix_right"]) == (True, True)
     assert end["truth"]["fix"] == RIGHT_FIX
+    assert end["broke_at"] < end["order"]["placed_at"] + end["order"]["seen"]["finished"] <= end["finished_at"]
 
     world.let_pass(95, "anna")
     [saved] = world.results()

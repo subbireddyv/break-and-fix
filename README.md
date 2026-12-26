@@ -295,6 +295,8 @@ See [docs/architecture.md](docs/architecture.md) for the order flow and
 - The evidence is checked for being real, not for proving the cause. The agent sometimes
   mixes up results: it quotes a real value of one metric and describes it as another. The
   check does not notice this.
+- In 3 test rounds of the main page with the quick wait and `gemini-3.5-flash-lite`, the agent found the
+  cause twice and the right fix once.
 - In 3 test rounds of the game the agent found the cause twice and the right fix once. Once it was
   wrong with high confidence. [evals/games.md](evals/games.md) lists every round.
 - Tests with saved answers show that text in a log cannot start a fix. The real model read

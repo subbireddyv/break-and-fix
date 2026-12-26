@@ -35,7 +35,7 @@ describe('the followed order', () => {
 describe('the ending', () => {
   const finished = (changes: Partial<Ending>, agent: Partial<Ending['agent']> = {}) => headline({
     ...base, step: 'main-finished', order: order({ status: 'CONFIRMED', seen: { finished: 90 } }), steps: [], declined: false, fixes: [], fix_is_running: false,
-    can_try_a_fix: false, max_fixes: 3, repaired_by: null, seconds_left: 0, broke_at: 0, answered_at: 0, ended_by_time_limit: false, history: [],
+    can_try_a_fix: false, max_fixes: 3, repaired_by: null, seconds_left: 0, broke_at: 0, finished_at: 100, answered_at: 0, ended_by_time_limit: false, history: [],
     truth: { cause: 'x', service: 'orders', fix: 'good', what_happened: '' }, ...changes,
     agent: { answer: { cause: 'x', service: 'orders', fix: 'good', confidence: 'high', explanation: '', evidence: [] }, outcome: 'answered', seconds: 9, requests: 2, model: 'm', removed_evidence: 0, cause_right: true, fix_right: true, ...agent },
   } as MainState, choices, true)
@@ -49,6 +49,8 @@ describe('the ending', () => {
     ['Fixed, but not by the AI.', { repaired_by: 'good', fixes: tried('bad', 'good') }, { ...wrong, cause_right: true }],
     ['Fixed, but the AI gave the wrong reason.', { repaired_by: 'good', fixes: tried('good') }, { cause_right: false }],
     ['The fix failed. The AI was wrong.', { fixes: tried('bad') }, wrong],
+    ['The fix failed. The AI was half right.', { fixes: tried('bad') }, { ...wrong, cause_right: true }],
+    ['You said no. The AI was half right.', { declined: true }, { ...wrong, cause_right: true }],
     ['You said no. The AI was right.', { declined: true }, {}],
     ['You said no. The AI was wrong.', { declined: true }, wrong],
     ['The AI was not sure.', {}, notSure],
@@ -61,8 +63,12 @@ describe('the ending', () => {
     expect(shown.title).toBe(title)
     expect(shown.tone).toBe(changes.repaired_by ? 'green' : 'yellow')
     expect(shown.lead).toContain('Your mouse is confirmed')
-    // An order that finished because of the reset is not a success of anyone.
-    expect(shown.lead.includes('the page put the store back')).toBe(!changes.repaired_by)
+  })
+
+  it('says that the reset finished an order only when that is true', () => {
+    // The order was placed at second 70 and finished at second 160.
+    expect(finished({ finished_at: 100 }).lead).toContain('the page put the store back')
+    expect(finished({ finished_at: 170 }).lead).not.toContain('the page put the store back')
   })
 })
 
