@@ -10,6 +10,7 @@ and then the page shows whether the agent was right.
 
 The public page replays recorded rounds. Nothing in it is live. The full version, with a live store
 and a live agent, runs on one laptop. It also has a game: find the failure before the agent does.
+**Want to try it on your own laptop? [Follow these steps](#run-it).**
 
 New here? Read the [project document](docs/Break-and-Fix-Project-Document.pdf) or look through the
 [presentation](docs/Break-and-Fix-Presentation.pdf). Both explain the project in simple words.
@@ -63,24 +64,75 @@ All saved runs of the agent with `gemini-3.5-flash-lite`:
 
 ## Run it
 
+You do not need to install anything to [watch the recorded rounds](https://subbireddyv.github.io/break-and-fix/).
+Follow these steps to run the full version, with the live store and the live agent, on your own laptop.
+
 You need:
 
-- Docker Desktop with at least 6 GB of memory. The containers are limited to about
+- Windows with [Docker Desktop](https://www.docker.com/products/docker-desktop/). Java, Python and Node.js are not
+  needed, because everything runs in containers. macOS and Linux should work too, but were not tested.
+- At least 6 GB of memory for Docker, so a laptop with 16 GB is a good choice. The containers are limited to about
   5.3 GB in total.
-- A free Gemini API key. The free tier is enough. Without a key the page works, but the
-  agent gives no answer.
+- Some gigabytes of free disk space, and internet for the first start
+- A free Gemini API key. Without a key the page works, but the agent gives no answer.
 - Free ports: 3000, 3100, 3200, 5432, 8080, 8081, 8082, 8083, 9090 and 9092
 
-Run all commands in PowerShell from this folder.
+### 1. Install Docker Desktop
+
+Install it, start it and wait until it says that the engine is running. This command must print a version
+for the client and for the server:
+
+```powershell
+docker version
+```
+
+### 2. Download the project
+
+With [Git](https://git-scm.com/downloads), in PowerShell:
+
+```powershell
+git clone https://github.com/subbireddyv/break-and-fix.git
+cd break-and-fix
+```
+
+Without Git: click **Code**, then **Download ZIP** at the top of this page. Unpack the file and open PowerShell in the
+folder that contains `compose.yaml`.
+
+### 3. Add your key
+
+Create a free key at <https://aistudio.google.com/apikey>. Then make your own settings file and open it:
 
 ```powershell
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+```
+
+Write the key directly after `LLM_API_KEY=`, without spaces or quotes, and save the file. Leave the other lines as they
+are. Git ignores `.env`, so the key stays on your laptop. Never share this file.
+
+On macOS or Linux, use `cp .env.example .env` and any text editor.
+
+Google may use what is sent on the free tier to improve its products. The agent sends only the pretend data of this
+store.
+
+### 4. Start it
+
+```powershell
 docker compose up --build --detach --wait
 ```
 
-Put the key into `.env` as `LLM_API_KEY` between the first and the second line, or run the second line again
-afterwards. Then open <http://localhost:8080>. Google may use what is sent on the free tier to improve its
-products, so the agent sends only the pretend data of this store.
+The first start downloads and builds everything, so it can take a while. Later starts are much faster. When the command is
+finished, open <http://localhost:8080>.
+
+### If something does not work
+
+| Problem | What to do |
+|---|---|
+| "Failed to connect to the docker API" or "Cannot connect to the Docker daemon" | Start Docker Desktop and wait until the engine is running |
+| "Port is already allocated" or "bind" | Another program uses one of the ports above. Close it and start again |
+| A container stops or is "unhealthy" | Often Docker has too little memory. Give it at least 6 GB, then start again |
+| The page works, but the agent gives no answer | Check the key in `.env`, then run the command of step 4 again. The free limit may also be used up for now |
+| Something else | `docker compose ps` lists the containers. `docker compose logs --tail 50 agent` shows the last lines of one of them |
 
 ### Use the page
 
@@ -123,6 +175,8 @@ This keeps the orders and the monitoring data. To delete all stored data as well
 ```powershell
 docker compose down --volumes
 ```
+
+To get a newer version later, run `git pull` in the project folder and then the command of step 4 again.
 
 ### More
 
