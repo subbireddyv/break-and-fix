@@ -3,9 +3,9 @@
 import re
 
 from controls import store
+from controls.store import SERVICES
 
 KEEP_SECONDS = 15 * 60
-SERVICES = ("orders", "inventory", "payments")
 KAFKA_METRICS = "http://kafka-exporter:9308/metrics"
 
 # What the three services hold for a finished order: order status, reservation status, payment status.

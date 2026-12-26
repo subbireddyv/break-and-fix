@@ -12,7 +12,7 @@ import sys
 import threading
 import time
 
-from controls import cleanup
+from controls import cleanup, shop
 from controls.failures import FAILURES
 from controls.orders import OrderFlow
 from controls.state import State
@@ -73,6 +73,12 @@ class Controls:
                 return self._start(name, GAME_FAILURE_SECONDS)
             case ["status"] | ["reset"] | ["orders", "start" | "stop"]:
                 return self.handle(command)
+            case ["shop", "buy", sku]:
+                return {"order": shop.buy(self._state, sku)}
+            case ["shop", "follow", since]:
+                return {"order": shop.follow(self._state, float(since))}
+            case ["shop", "show", order_id]:
+                return shop.show(self._state, order_id)
         raise Refused("The game may not do this.")
 
     def _start(self, name, seconds):

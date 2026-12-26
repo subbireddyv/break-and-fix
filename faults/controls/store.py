@@ -5,6 +5,8 @@ import urllib.request
 
 import psycopg
 
+SERVICES = ("orders", "inventory", "payments")
+
 
 def connect(service, **options):
     return psycopg.connect(
