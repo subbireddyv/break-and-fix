@@ -25,7 +25,7 @@ export function GettingReady({ secondsLeft, onLeave }: { secondsLeft: number; on
         <h1 tabIndex={-1}>The store is getting ready</h1>
         <p className="big-number" role="timer">{countdown(secondsLeft)}</p>
         <p className="lead">
-          The store first runs normally for four minutes, so that nothing from before is left in the evidence. Then it breaks. Use
+          The store first runs normally for a while, so that nothing from before is left in the evidence. Then it breaks. Use
           the time to see how to read the evidence. The page goes on by itself.
         </p>
         <button type="button" onClick={onLeave}>Cancel</button>

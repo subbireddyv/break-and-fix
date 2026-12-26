@@ -12,9 +12,10 @@ interface Props {
   evidence: Evidence
   act: Act
   onAgain: () => void
+  onShop: () => void
 }
 
-export function ResultView({ result, choices, evidence, act, onAgain }: Props) {
+export function ResultView({ result, choices, evidence, act, onAgain, onShop }: Props) {
   const finished = result.step === 'finished'
   const cause = `${causeText(choices, result.truth.cause)} (${result.truth.service})`
   return (
@@ -23,11 +24,12 @@ export function ResultView({ result, choices, evidence, act, onAgain }: Props) {
         <div className="hero">
           <h1 tabIndex={-1}>{winnerText(result.winner!)}</h1>
           <p className="lead">{winnerReason(result.winner!, result.visitor, result.agent)}</p>
-          <button type="button" className="primary big" onClick={onAgain}>Play another round</button>
+          <button type="button" className="primary big" onClick={onAgain}>Play another round</button>{' '}
+          <button type="button" className="big" onClick={onShop}>Back to the shop</button>
         </div>
       ) : (
         <div className="complaint">
-          <h1 tabIndex={-1}>The cause: {cause}</h1>
+          <h1 className="long" tabIndex={-1}>The cause: {cause}</h1>
           <p>Now repair the store. Which fix is right, and who wins, is shown after that.</p>
         </div>
       )}

@@ -67,9 +67,9 @@ export function winnerReason(winner: Winner, visitor: Scores, agent: Scores): st
 }
 
 const AGENT_PROBLEMS: Record<string, string> = {
-  'quota-reached': 'The free limit of the AI model is used up for now, so the agent could not play.',
-  'model-failed': 'The AI model could not be reached, so the agent could not play.',
-  'internal-error': 'The agent had a technical problem and could not play.',
+  'quota-reached': 'The free limit of the AI model is used up for now, so the agent could not answer.',
+  'model-failed': 'The AI model could not be reached, so the agent could not answer.',
+  'internal-error': 'The agent had a technical problem and could not answer.',
   'time-limit': 'The agent ran out of time and gave no answer.',
   'request-limit': 'The agent used up its requests and gave no answer.',
 }

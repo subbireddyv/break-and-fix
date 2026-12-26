@@ -6,6 +6,9 @@ export interface Choices {
   services: string[]
   fixes: Record<string, string>
   fix_effects: Record<string, string>
+  /** In everyday words. "{stop}" stands for the name of a service. */
+  plain_causes: Record<string, string>
+  plain_fixes: Record<string, string>
   not_sure: string
   no_problem: string
   no_service: string
@@ -78,6 +81,7 @@ export interface AgentResult extends Score {
 export interface TriedFix {
   attempt: number
   fix: string
+  approved_at: number
   worked: boolean
   detail: string
   result: 'checking' | 'recovered' | 'not-recovered'
@@ -107,12 +111,95 @@ interface Common {
   model: string | null
   ready: boolean
   notice: string | null
-  kind?: 'visitor' | 'test'
+  kind?: Kind
 }
+
+export type Wait = 'quick' | 'full'
+export type Sku = 'keyboard' | 'mouse' | 'monitor'
+export type Stop = Service | 'confirmed' | 'rejected'
+
+export interface LiveOrder {
+  id: string
+  sku: Sku
+  status: string
+  placed_at: number
+  stop: Stop
+}
+
+export interface Store {
+  waiting: Record<Service, number>
+  latest: LiveOrder[]
+}
+
+/** The order that the page follows. Its times are seconds after it was placed. */
+export interface FollowedOrder extends LiveOrder {
+  own: boolean
+  ahead: number
+  seen: { reserved?: number; paid?: number; finished?: number }
+}
+
+export interface AgentStep {
+  id: string
+  tool: string
+  arguments: Record<string, unknown>
+  worked: boolean
+  series?: Partial<Record<Service, [string, number][]>>
+  lines?: number
+}
+
+interface Shop {
+  now: number
+  store: Store | null
+  order: FollowedOrder | null
+}
+
+export interface Decision {
+  steps: AgentStep[]
+  agent: {
+    answer: AgentAnswer | null
+    outcome: string | null
+    seconds: number | null
+    requests: number | null
+    model: string | null
+    removed_evidence: number | null
+    cause_right?: boolean
+    fix_right?: boolean
+  }
+  declined: boolean
+  fixes: TriedFix[]
+  fix_is_running: boolean
+  can_try_a_fix: boolean
+  max_fixes: number
+  repaired_by: string | null
+  seconds_left: number
+}
+
+export interface Ending extends Decision {
+  truth: { cause: string; service: Service; fix: string; what_happened: string }
+  broke_at: number
+  answered_at: number | null
+  ended_by_time_limit: boolean
+  /** Seconds since 1970 and how many orders waited then. */
+  history: [number, number][]
+}
+
+export type StartState = Shop & { step: 'start'; normal_seconds: number; normal_seconds_needed: Record<Wait, number> }
+
+export type MainState = Shop & { wait: Wait } &
+  (
+    | { step: 'main-waiting'; seconds_left: number }
+    | { step: 'main-broken'; seconds_left: number; follows: boolean }
+    | { step: 'main-investigating'; steps: AgentStep[] }
+    | ({ step: 'main-deciding' } & Decision)
+    | ({ step: 'main-finished' } & Ending)
+  )
+
+export type Kind = 'visitor' | 'test' | 'main' | 'main-test'
 
 export type State = Common &
   (
-    | { step: 'start'; normal_seconds: number; normal_seconds_needed: number }
+    | StartState
+    | MainState
     | { step: 'busy' }
     | { step: 'getting-ready'; seconds_left: number }
     | { step: 'investigating'; seconds_left: number }
@@ -138,8 +225,11 @@ export const api = {
   state: () => request<State>('state'),
   choices: () => request<Choices>('choices'),
   evidence: () => request<Evidence>('evidence'),
-  start: (kind: 'visitor' | 'test') => request<State>('start', { kind }),
+  start: (kind: Kind, wait: Wait) => request<State>('start', { kind, wait }),
   answer: (answer: Answer) => request<State>('answer', answer),
   approveFix: (attempt: number, fix: string) => request<State>('fix', { attempt, fix }),
+  buy: (sku: Sku) => request<State>('buy', { sku }),
+  follow: () => request<State>('follow', {}),
+  decline: () => request<State>('decline', {}),
   leave: () => request<State>('leave', {}),
 }

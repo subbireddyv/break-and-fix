@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useId, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import type { Metric, Service } from './api'
 import { SERVICES, axisTop, segments, title } from './data'
 import { amount, clock } from './format'
+import { useWidth } from './useWidth'
 
 const HEIGHT = 110
 const LEFT = 40
@@ -24,17 +25,6 @@ export function Legend() {
       {SERVICES.map(service => <li key={service}><LineKey service={service} /> {service}</li>)}
     </ul>
   )
-}
-
-function useWidth() {
-  const element = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(320)
-  useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(200, entry!.contentRect.width)))
-    observer.observe(element.current!)
-    return () => observer.disconnect()
-  }, [])
-  return [element, width] as const
 }
 
 interface ChartProps {

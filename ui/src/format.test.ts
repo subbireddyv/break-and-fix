@@ -23,7 +23,7 @@ describe('the reason for the winner', () => {
 
 describe('the page source', () => {
   it('does not say which failures exist or how they are made', () => {
-    const source = readdirSync('src').filter(file => !file.includes('.test.')).map(file => readFileSync(`src/${file}`, 'utf8')).join('\n')
+    const source = readdirSync('src').filter(file => /\.(tsx?|css)$/.test(file) && !file.includes('.test.')).map(file => readFileSync(`src/${file}`, 'utf8')).join('\n')
     for (const secret of ['slow-query', 'payment-errors', 'consumer-stopped', 'permission', 'locking', 'was stopped', 'end-blocking', 'restore-', 'start-inventory']) {
       expect(source).not.toContain(secret)
     }
