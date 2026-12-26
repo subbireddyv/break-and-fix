@@ -1,6 +1,11 @@
-"""The failures. Undoing one is safe at any time, also when it was never started."""
+"""The failures. Undoing one is safe at any time, also when it was never started.
 
+Each one can also tell whether its cause is still there. So the evaluation can see that a fix removed it.
+"""
+
+import json
 import threading
+import uuid
 
 import psycopg
 
@@ -29,6 +34,9 @@ class SlowQuery:
             self._thread.join()
             self._thread = None
 
+    def is_present(self):
+        return self._thread is not None and self._thread.is_alive()
+
     def _keep_locking(self):
         while not self._stop.is_set():
             try:
@@ -56,6 +64,11 @@ class PaymentErrors:
     def undo(self):
         self._execute("GRANT INSERT ON payments.payments TO payments")
 
+    def is_present(self):
+        with store.connect("payments") as database:
+            query = "SELECT NOT has_table_privilege('payments', 'payments.payments', 'INSERT')"
+            return database.execute(query).fetchone()[0]
+
     @staticmethod
     def _execute(statement):
         with store.connect("payments") as database:
@@ -72,9 +85,98 @@ class ConsumerStopped:
     def undo(self):
         store.http("POST", LISTENER)
 
+    def is_present(self):
+        return json.loads(store.http("GET", LISTENER)) is False
+
+
+class PoolExhausted:
+    """Long queries use all database connections of inventory, so nothing is left for its orders."""
+
+    def start(self, seconds):
+        _switch("POST", "inventory", "reports", seconds=seconds)
+
+    def undo(self):
+        _switch("DELETE", "inventory", "reports")
+
+    def is_present(self):
+        return _switch("GET", "inventory", "reports") > 0
+
+
+class BadMessage:
+    """A message to orders is cut off in the middle. Orders cannot read it and does not get to the ones behind it."""
+
+    def start(self, seconds):
+        order_id = str(uuid.uuid4())
+        with store.connect("payments") as database:
+            database.execute(
+                "INSERT INTO payments.outbox (topic, message_key, payload) VALUES ('payment-approved', %s, %s)",
+                (order_id, json.dumps({"orderId": order_id})[:-10]),
+            )
+
+    def undo(self):
+        with store.connect("payments") as database:
+            database.execute("DELETE FROM payments.outbox WHERE payload NOT LIKE '%}'")
+        # Orders also skips a message that arrives in the next seconds, in case it is still on its way.
+        _switch("POST", "orders", "unreadable")
+
+    def is_present(self):
+        return _switch("GET", "orders", "unreadable") != {}
+
+
+class PaymentsSlow:
+    """The simulated card provider takes seconds to answer, so payments handles one order after the other slowly."""
+
+    def start(self, seconds):
+        _switch("POST", "payments", "card-provider", answerMillis=3000, seconds=seconds)
+
+    def undo(self):
+        _switch("DELETE", "payments", "card-provider")
+
+    def is_present(self):
+        state = _switch("GET", "payments", "card-provider")
+        return state["slow"] and not state["backup"]
+
+
+class WrongSetting:
+    """Payments looks for messages to send every 200 seconds. Somebody meant 200 milliseconds."""
+
+    def start(self, seconds):
+        _switch("POST", "payments", "settings", outboxCheckMillis=200_000, seconds=seconds)
+
+    def undo(self):
+        _switch("DELETE", "payments", "settings")
+
+    def is_present(self):
+        return _switch("GET", "payments", "settings")["changed"]
+
+
+class MemoryPressure:
+    """The heap of orders is almost full, so the service stands still again and again to free memory."""
+
+    def start(self, seconds):
+        _switch("POST", "orders", "memory", seconds=seconds)
+
+    def undo(self):
+        _switch("DELETE", "orders", "memory")
+
+    def is_present(self):
+        return _switch("GET", "orders", "memory")
+
+
+def _switch(method, service, name, **values):
+    """Every switch of a service ends by itself after the given seconds, even if this program is gone."""
+    body = json.dumps(values).encode() if values else None
+    reply = store.http(method, f"http://{service}:9000/actuator/{name}", body)
+    return json.loads(reply) if reply else None
+
 
 FAILURES = {
     "slow-query": SlowQuery(),
     "payment-errors": PaymentErrors(),
     "consumer-stopped": ConsumerStopped(),
+    "pool-exhausted": PoolExhausted(),
+    "bad-message": BadMessage(),
+    "payments-slow": PaymentsSlow(),
+    "wrong-setting": WrongSetting(),
+    "memory-pressure": MemoryPressure(),
 }

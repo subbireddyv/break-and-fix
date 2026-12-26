@@ -6,9 +6,11 @@ import sys
 import time
 
 from controls.daemon import SOCKET
+from controls.failures import FAILURES
 
 USAGE = """Usage:
-  faults start slow-query | payment-errors | consumer-stopped [--seconds N]
+  faults start FAILURE [--seconds N]    one of: {failures}
+  faults check                          is the cause of the active failure still there?
   faults reset
   faults status
   faults orders start | stop | clean"""
@@ -25,7 +27,7 @@ def send(command):
 def main():
     command = sys.argv[1:]
     if not command or command[0] in ("help", "--help"):
-        print(USAGE)
+        print(USAGE.format(failures=", ".join(FAILURES)))
         return
     reply = send(command)
     give_up_at = time.time() + MAX_WAIT_SECONDS

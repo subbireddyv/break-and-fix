@@ -50,6 +50,8 @@ class Controls:
         match command:
             case ["status"]:
                 return self._status()
+            case ["check"]:
+                return {"cause_present": self._cause_is_present()}
             case ["start", name]:
                 return self._start(name, MAX_FAILURE_SECONDS)
             case ["start", name, "--seconds", seconds]:
@@ -127,6 +129,11 @@ class Controls:
             "orders": "running" if self._orders.running() else "stopped",
             "normal_seconds": int(self._orders.normal_seconds()),
         }
+
+    def _cause_is_present(self):
+        """Also false when a fix removed the cause before the failure ended."""
+        failure = self._state.get("failure")
+        return failure is not None and FAILURES[failure["name"]].is_present()
 
     def _clean(self, older_than_seconds):
         with self._lock:

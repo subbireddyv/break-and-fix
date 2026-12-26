@@ -14,6 +14,9 @@ class Failure:
     def undo(self):
         self.seconds = None
 
+    def is_present(self):
+        return self.seconds is not None
+
 
 @pytest.fixture
 def failure(monkeypatch):
@@ -61,3 +64,12 @@ def test_the_game_can_do_nothing_else(controls, failure, command):
     with pytest.raises(daemon.Refused):
         controls.handle_game(command)
     assert failure.seconds is None
+
+
+def test_the_check_sees_whether_a_fix_removed_the_cause(controls, failure):
+    assert controls.handle(["check"]) == {"cause_present": False}
+    controls.handle(["start", "example"])
+    assert controls.handle(["check"]) == {"cause_present": True}
+    failure.seconds = None
+    assert controls.handle(["check"]) == {"cause_present": False}
+    assert controls.handle(["status"])["failure"] == "example"
