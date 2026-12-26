@@ -283,7 +283,7 @@ one that cannot start now tries again and again instead of staying stopped.
 ## A smaller heap
 
 With half of the 512 MB as heap, a full heap would have pushed `orders` to about the limit of its container. With 30 percent
-it stayed near 400 MB in a test of four minutes. A healthy service uses about 50 MB of the 153 MB.
+it reached 440 MB at most in all tests of the failures. A healthy service uses about 50 MB of the 153 MB.
 
 ## Only the connections of a service itself are renewed
 
