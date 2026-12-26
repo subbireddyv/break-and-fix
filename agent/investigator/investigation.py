@@ -59,7 +59,7 @@ def _ask_until_answered(chat, http, window, record, on_step, started, clock, sle
             if call.name == "give_answer":
                 mistake = _mistake_in(call.arguments)
                 if mistake is None:
-                    return _finish(call.arguments, results, record)
+                    return finish(call.arguments, results, record)
                 replies.append((call, {"error": mistake}))
             elif len(record["tool_calls"]) >= MAX_TOOL_CALLS:
                 replies.append((call, {"error": "No tool calls are left. Call give_answer."}))
@@ -96,7 +96,7 @@ def _mistake_in(answer):
     return None
 
 
-def _finish(answer, results, record):
+def finish(answer, results, record):
     kept = [item for item in answer["evidence"] if evidence.is_real(item, results)]
     record["original_answer"] = json.loads(json.dumps(answer))
     record["removed_evidence"] = len(answer["evidence"]) - len(kept)
