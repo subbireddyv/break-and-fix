@@ -31,6 +31,8 @@ class AgentIsolationTest {
 
     // Every search also looks for something in this file, which proves that the search itself works.
     private static final String KNOWN_FILE = "/app/investigator/choices.py";
+    // The baseline. It is a program in the same container, and no tool of the model can read a file.
+    private static final String BASELINE = "/app/investigator/rules.py";
 
     @Test
     void reachesOnlyTheMonitoringDataAndTheModelGateway() throws Exception {
@@ -66,7 +68,7 @@ class AgentIsolationTest {
                 + "-o -name 'decisions.md' -o -name '.env' -o -name 'compose*.yaml' -o -name 'choices.py' \\) 2>/dev/null; true"))
                 .isEqualTo(KNOWN_FILE);
         assertThat(Container.AGENT.run("sh", "-c", "grep -rliE 'slow-query|payment-errors|permission denied for|"
-                + "restore-payments-permissions' /app; true")).isEqualTo(KNOWN_FILE);
+                + "restore-payments-permissions' /app | sort; true")).isEqualTo(KNOWN_FILE + "\n" + BASELINE);
         assertThat(Container.AGENT.run("sh", "-c", "env | cut -d= -f1")).doesNotContain("KEY", "PASSWORD");
         assertThat(Container.AGENT.tryRun("touch", "/decisions/file").exitValue()).isNotZero();
     }

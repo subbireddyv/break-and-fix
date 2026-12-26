@@ -1,6 +1,5 @@
 package breakandfix.e2e;
 
-import com.jayway.jsonpath.JsonPath;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -42,7 +41,8 @@ final class StoreKafka {
             consumer.seekToBeginning(partitions);
             while (Instant.now().isBefore(deadline)) {
                 for (ConsumerRecord<String, String> message : consumer.poll(Duration.ofMillis(500))) {
-                    UUID orderId = UUID.fromString(JsonPath.read(message.value(), "$.orderId"));
+                    // The key, because the failure tests leave messages behind whose content nobody can read.
+                    UUID orderId = UUID.fromString(message.key());
                     orderIds.add(orderId);
                     if (orderId.equals(lastOrder)) {
                         return orderIds;

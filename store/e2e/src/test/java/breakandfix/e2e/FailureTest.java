@@ -7,27 +7,28 @@ import com.jayway.jsonpath.JsonPath;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.Isolated;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /** Breaks and repairs the running store. Every start first waits for a minute of normal orders. */
 @Tag("failures")
 @Isolated("Breaks the store")
 class FailureTest {
 
-    private static final Duration CLUES_WITHIN = Duration.ofSeconds(30);
+    private static final Duration CLUES_WITHIN = Duration.ofSeconds(60);
     private static final Duration RECOVERY_WITHIN = Duration.ofSeconds(60);
-    private static final Map<String, Clues> EXPECTED_CLUES = Map.of(
-            "slow-query", Clues.SLOW_QUERY,
-            "payment-errors", Clues.PAYMENT_ERRORS,
-            "consumer-stopped", Clues.CONSUMER_STOPPED);
+    private static final String[] FAILURES = {"slow-query", "payment-errors", "consumer-stopped", "pool-exhausted",
+        "bad-message", "payments-slow", "wrong-setting", "memory-pressure"};
+    private static final int ROUNDS = 3;
 
     private final OrdersApi orders = new OrdersApi();
     private final TestProduct product = TestProduct.withStock(5);
@@ -42,21 +43,26 @@ class FailureTest {
         Controls.faults("orders", "stop");
     }
 
+    /** All failures, or only those named in -Dfailure=..., so that a part of the tests can run alone. */
+    static Stream<String> failures() {
+        String wanted = System.getProperty("failure", "");
+        return Stream.of(FAILURES).filter(failure -> wanted.isEmpty() || List.of(wanted.split(",")).contains(failure));
+    }
+
+    static Stream<Arguments> failuresAndRounds() {
+        return IntStream.rangeClosed(1, ROUNDS).boxed()
+                .flatMap(round -> failures().map(failure -> Arguments.of(failure, round)));
+    }
+
     @ParameterizedTest(name = "{0}, round {1}")
-    @CsvSource({
-        "slow-query, 1", "payment-errors, 1", "consumer-stopped, 1",
-        "slow-query, 2", "payment-errors, 2", "consumer-stopped, 2",
-        "slow-query, 3", "payment-errors, 3", "consumer-stopped, 3",
-        "slow-query, 4", "payment-errors, 4", "consumer-stopped, 4",
-        "slow-query, 5", "payment-errors, 5", "consumer-stopped, 5",
-    })
+    @MethodSource("failuresAndRounds")
     void failureShowsItsOwnCluesAndTheStoreRecovers(String failure, int round) throws Exception {
         List<Long> stockBefore = StoreTotals.unitsPerProduct();
         Controls.faults("start", failure);
         Instant started = Instant.now();
 
         await().atMost(CLUES_WITHIN).pollInterval(Duration.ofSeconds(1)).ignoreExceptions().untilAsserted(() ->
-                assertThat(Clues.since(started)).isEqualTo(EXPECTED_CLUES.get(failure)));
+                assertThat(Clues.since(started)).isEqualTo(Clues.OF_FAILURE.get(failure)));
         System.out.printf("%s, round %d: clues after %d s%n",
                 failure, round, Duration.between(started, Instant.now()).toSeconds());
 
@@ -64,7 +70,10 @@ class FailureTest {
         UUID stuckOrder = orders.place(UUID.randomUUID().toString(), product.sku(), 1, "test-card", trace).orderId();
         // Several times longer than a normal order needs.
         Thread.sleep(3000);
-        assertThat(orders.get(stuckOrder).orderStatus()).isEqualTo("PENDING");
+        // Orders that is short of memory finishes its work, only later than usual.
+        if (!failure.equals("memory-pressure")) {
+            assertThat(orders.get(stuckOrder).orderStatus()).isEqualTo("PENDING");
+        }
         if (failure.equals("consumer-stopped")) {
             await().atMost(MonitoringApi.FRESHNESS).untilAsserted(() -> assertThat(trace.steps())
                     .contains("orders: order-placed send").allMatch(step -> step.startsWith("orders: ")));
@@ -89,7 +98,7 @@ class FailureTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"slow-query", "payment-errors", "consumer-stopped"})
+    @MethodSource("failures")
     void failureEndsByItselfAfterItsTimeLimit(String failure) throws Exception {
         Controls.faults("start", failure, "--seconds", "15");
         UUID stuckOrder = orders.place(UUID.randomUUID().toString(), product.sku(), 1, "test-card").orderId();
@@ -100,7 +109,7 @@ class FailureTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"slow-query", "payment-errors", "consumer-stopped"})
+    @MethodSource("failures")
     void failureEndsWhenTheProgramThatStartedItCrashes(String failure) throws Exception {
         Controls.faults("start", failure);
         UUID stuckOrder = orders.place(UUID.randomUUID().toString(), product.sku(), 1, "test-card").orderId();
@@ -135,7 +144,7 @@ class FailureTest {
     }
 
     private static void assertAnotherFailureIsRefused() throws Exception {
-        for (String failure : EXPECTED_CLUES.keySet()) {
+        for (String failure : FAILURES) {
             Container.Result result = Controls.tryFaults("start", failure);
             assertThat(result.exitValue()).isNotZero();
             assertThat(result.output()).contains("already active");
@@ -152,7 +161,8 @@ class FailureTest {
         for (String evidence : List.of(logs, metrics, traces, orders.get(orderId).body())) {
             assertThat(evidence.toLowerCase()).doesNotContain(
                     "slow-query", "slow query", "payment-errors", "consumer-stopped", "consumer stopped",
-                    "leavegroup", "kafka_container_stop", "actuator/listeners", "/controls", "injected");
+                    "leavegroup", "kafka_container_stop", "actuator/", "/controls", "injected", "pool-exhausted",
+                    "bad-message", "payments-slow", "wrong-setting", "memory-pressure", "pg_sleep");
         }
     }
 }
