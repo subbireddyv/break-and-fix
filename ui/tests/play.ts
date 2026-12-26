@@ -4,6 +4,8 @@ import { expect, type Browser, type Page } from '@playwright/test'
 
 export const DESKTOP = { width: 1280, height: 900 }
 export const PHONE = { width: 390, height: 844 }
+export const SHOP = '/?test'
+export const GAME = '/?test#game'
 const SCREENSHOTS = 'screenshots'
 
 export function compose(...command: string[]): string {
@@ -24,8 +26,8 @@ export interface Seen {
 }
 
 /** Opens the page and notes everything that reaches the browser. */
-export async function open(browser: Browser, viewport = DESKTOP, address = '/?test'): Promise<[Page, Seen]> {
-  const context = await browser.newContext({ viewport, hasTouch: viewport === PHONE })
+export async function open(browser: Browser, viewport = DESKTOP, address = GAME, reducedMotion: 'reduce' | 'no-preference' = 'no-preference'): Promise<[Page, Seen]> {
+  const context = await browser.newContext({ viewport, hasTouch: viewport === PHONE, reducedMotion })
   const page = await context.newPage()
   const seen: Seen = { replies: [], console: [] }
   page.on('console', message => seen.console.push(message.text()))
@@ -38,14 +40,31 @@ export async function open(browser: Browser, viewport = DESKTOP, address = '/?te
   return [page, seen]
 }
 
-/** Two pictures: what fits on the screen, and the whole page. */
+/** The whole page on a computer and on a phone. */
 export async function picture(page: Page, name: string) {
   mkdirSync(SCREENSHOTS, { recursive: true })
-  const size = page.viewportSize()!.width < 600 ? 'phone' : 'computer'
-  await page.screenshot({ path: `${SCREENSHOTS}/${name}-${size}.png` })
-  await page.screenshot({ path: `${SCREENSHOTS}/${name}-${size}-full.png`, fullPage: true })
-  // Nothing may stick out to the side.
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  const before = page.viewportSize()!
+  for (const [size, viewport] of [['computer', { width: 1440, height: 900 }], ['phone', PHONE]] as const) {
+    await page.setViewportSize(viewport)
+    // The charts need a moment to fit the new width.
+    await page.waitForTimeout(300)
+    await page.screenshot({ path: `${SCREENSHOTS}/${name}-${size}.png`, fullPage: true })
+    // Nothing may stick out to the side.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  }
+  await page.setViewportSize(before)
+}
+
+/** Reaches something with Tab and uses it with Enter. */
+export async function press(page: Page, name: string | RegExp, role: 'button' | 'link' | 'tab' = 'button') {
+  const target = page.getByRole(role, { name })
+  await expect(target).toBeVisible()
+  for (let i = 0; i < 80; i++) {
+    if (await target.evaluate(element => element === document.activeElement)) break
+    await page.keyboard.press('Tab')
+  }
+  await expect(target).toBeFocused()
+  await page.keyboard.press('Enter')
 }
 
 export const heading = (page: Page) => page.getByRole('heading', { level: 1 })
@@ -79,5 +98,9 @@ export function expectNoSecrets(seen: Seen) {
   const secrets = ['slow-query', 'payment-errors', '"what_happened":', '"broke_at":', '"cause_right":', '"clues":', '"explanation":', '"confidence":"', 'fixed rules']
   // Only the names, because the whole text would fill the screen when this fails.
   expect(secrets.filter(secret => everything.includes(secret))).toEqual([])
+  const duringTheRound = seen.replies.filter(reply => reply.includes('"kind":"test"'))
+  expect(duringTheRound.length).toBeGreaterThan(10)
+  // Where orders wait would help the visitor of a game, and the agent does not get it like this.
+  expect(duringTheRound.filter(reply => reply.includes('"store":') || reply.includes('"order":') || reply.includes('"history":'))).toEqual([])
   expect(seen.console).toEqual([])
 }
