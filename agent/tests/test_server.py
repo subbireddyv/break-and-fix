@@ -77,3 +77,20 @@ def test_a_run_of_a_game_ends_with_the_answer(client, network):
     assert record["answer"]["fix"] == "restore-payments-permissions"
     assert "approve_before" not in record
     assert "decision" not in record
+
+
+def test_the_tools_and_the_evidence_use_the_shorter_time_of_a_quick_round(client, network):
+    network.model_replies = [saved_reply(("read_metric", {"name": "message_rate"})), saved_reply(("give_answer", answer()))]
+    run_id = client.post("/runs?for_game=true&window_seconds=75").json()["id"]
+    record = wait_for(client, run_id, "finished")
+    client.get(f"/runs/{run_id}/evidence")
+
+    asked = [request.url.params for request in network.requests if request.url.host == "prometheus"]
+    assert len(asked) > 1
+    assert all(abs(float(one["end"]) - float(one["start"]) - 75) < 1 for one in asked)
+    assert record["window_seconds"] == 75
+
+
+@pytest.mark.parametrize("seconds", [10, 241])
+def test_the_time_that_a_run_can_see_has_limits(client, seconds):
+    assert client.post(f"/runs?window_seconds={seconds}").status_code == 422

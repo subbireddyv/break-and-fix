@@ -90,8 +90,8 @@ class Window:
     end: float
 
     @classmethod
-    def ending(cls, end):
-        return cls(end - WINDOW_SECONDS, end)
+    def ending(cls, end, seconds=WINDOW_SECONDS):
+        return cls(end - seconds, end)
 
     def contains(self, seconds):
         return self.start <= seconds <= self.end

@@ -8,11 +8,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 
 from investigator import instructions, investigation, recovery, visitor
 from investigator.gemini import GeminiChat
-from investigator.tools import Window
+from investigator.tools import WINDOW_SECONDS, Window
 
 PROVIDERS = {"gemini": GeminiChat}
 RUNS = Path("/runs")
@@ -20,6 +20,8 @@ RUNS = Path("/runs")
 DECISIONS = Path("/decisions")
 SECONDS_TO_APPROVE = 120
 SECONDS_TO_RUN_FIX = 30
+# With less there would be no normal orders to compare with.
+MIN_WINDOW_SECONDS = 60
 
 
 class Runs:
@@ -31,8 +33,8 @@ class Runs:
         self._model = model
         self._busy = threading.Lock()
 
-    def start(self, for_game=False):
-        """In a game the visitor chooses the fix, so the run ends with the answer."""
+    def start(self, for_game=False, window_seconds=WINDOW_SECONDS):
+        """In a game the visitor decides about the fix on the page, so the run ends with the answer."""
         if not self._busy.acquire(blocking=False):
             return None
         now = time.time()
@@ -41,6 +43,7 @@ class Runs:
             "status": "investigating",
             "started_at": now,
             "for_game": for_game,
+            "window_seconds": window_seconds,
             "provider": self._provider,
             "model": self._model,
             "instructions_version": instructions.version(),
@@ -56,7 +59,7 @@ class Runs:
             return None
 
     def evidence(self, record):
-        return visitor.evidence(self._http, Window.ending(record["started_at"]))
+        return visitor.evidence(self._http, _window(record))
 
     def live(self, since):
         return visitor.live(self._http, since)
@@ -69,8 +72,7 @@ class Runs:
             chat = PROVIDERS[self._provider](
                 self._http, self._model, instructions.INSTRUCTIONS, instructions.TOOL_DECLARATIONS, instructions.COMPLAINT
             )
-            window = Window.ending(record["started_at"])
-            investigation.investigate(chat, self._http, window, record, on_step=lambda: self._save(record))
+            investigation.investigate(chat, self._http, _window(record), record, on_step=lambda: self._save(record))
             record["answered_at"] = time.time()
             if not record["for_game"] and record["outcome"] == "answered" and record["answer"]["fix"] != "none":
                 self._follow_fix(record)
@@ -110,12 +112,16 @@ class Runs:
         os.replace(temporary, path)
 
 
+def _window(record):
+    return Window.ending(record["started_at"], record["window_seconds"])
+
+
 def create_app(runs):
     app = FastAPI(openapi_url=None)
 
     @app.post("/runs")
-    def start(for_game: bool = False):
-        run_id = runs.start(for_game)
+    def start(for_game: bool = False, window_seconds: int = Query(WINDOW_SECONDS, ge=MIN_WINDOW_SECONDS, le=WINDOW_SECONDS)):
+        run_id = runs.start(for_game, window_seconds)
         if run_id is None:
             raise HTTPException(409, "An investigation is already running or waiting for approval.")
         return {"id": run_id}
