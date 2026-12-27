@@ -9,6 +9,8 @@ INTRODUCTION = """# Results
 
 Written by `python evals/summary.py` from the saved runs in `evals`. Do not edit it by hand.
 
+- These are the older runs, on the first three failures. The agent was improved on these failures. The newer test, on five
+  failures that it had never seen, is in [final.md](final.md).
 - This is a small test. It shows that the agent can work, not how often it works.
 - The agent chooses its cause and its fix from fixed lists, which is easier than finding them freely.
 - "Correct" means that both the cause and the service are right. On a healthy store it means "no-problem".
