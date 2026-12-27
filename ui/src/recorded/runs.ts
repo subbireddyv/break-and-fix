@@ -35,7 +35,27 @@ export interface Group {
   runs: Run[]
 }
 
-export const results = saved as unknown as { groups: Group[]; current: Totals; total: Totals; causes: Record<string, string>; fixes: Record<string, string> }
+/** The agent and the program with fixed rules on the same runs. */
+export interface SideBySide { agent: Totals; rules: Totals }
+
+export interface LockedRun extends Run {
+  number: number
+  /** Whether the agent read data in which the cause can be seen. Null on a store without a failure. */
+  opened_the_cause: boolean | null
+  checks: number
+  repeats: number
+  rules: Pick<Run, 'cause' | 'service' | 'fix' | 'confidence' | 'cause_right' | 'fix_right'>
+}
+
+export interface LockedTest {
+  failures: SideBySide
+  healthy: SideBySide
+  by_failure: (SideBySide & { truth: NonNullable<Run['truth']> })[]
+  misses: { runs: number; never_opened: number; checks: number; repeats: number }
+  runs: LockedRun[]
+}
+
+export const results = saved as unknown as { locked: LockedTest; groups: Group[]; version_2: Totals; total: Totals; causes: Record<string, string>; fixes: Record<string, string> }
 
 export const group = (name: string) => results.groups.find(one => one.name === name)!
 

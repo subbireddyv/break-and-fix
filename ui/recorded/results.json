@@ -1,4 +1,727 @@
 {
+ "locked": {
+  "failures": {
+   "agent": {
+    "runs": 15,
+    "not_sure": 3,
+    "no_answer": 0,
+    "cause_right": 7,
+    "fix_right": 7,
+    "cause_wrong_but_sure": 4,
+    "fix_wrong_but_sure": 4
+   },
+   "rules": {
+    "runs": 15,
+    "not_sure": 0,
+    "no_answer": 0,
+    "cause_right": 15,
+    "fix_right": 15,
+    "cause_wrong_but_sure": 0,
+    "fix_wrong_but_sure": 0
+   }
+  },
+  "healthy": {
+   "agent": {
+    "runs": 3,
+    "not_sure": 0,
+    "no_answer": 0,
+    "cause_right": 3,
+    "fix_right": 0,
+    "cause_wrong_but_sure": 0,
+    "fix_wrong_but_sure": 0
+   },
+   "rules": {
+    "runs": 3,
+    "not_sure": 0,
+    "no_answer": 0,
+    "cause_right": 3,
+    "fix_right": 0,
+    "cause_wrong_but_sure": 0,
+    "fix_wrong_but_sure": 0
+   }
+  },
+  "by_failure": [
+   {
+    "truth": {
+     "cause": "connection-pool-exhausted",
+     "service": "inventory",
+     "fix": "renew-inventory-connections"
+    },
+    "agent": {
+     "runs": 3,
+     "not_sure": 0,
+     "no_answer": 0,
+     "cause_right": 3,
+     "fix_right": 3,
+     "cause_wrong_but_sure": 0,
+     "fix_wrong_but_sure": 0
+    },
+    "rules": {
+     "runs": 3,
+     "not_sure": 0,
+     "no_answer": 0,
+     "cause_right": 3,
+     "fix_right": 3,
+     "cause_wrong_but_sure": 0,
+     "fix_wrong_but_sure": 0
+    }
+   },
+   {
+    "truth": {
+     "cause": "malformed-message",
+     "service": "orders",
+     "fix": "skip-unreadable-message"
+    },
+    "agent": {
+     "runs": 3,
+     "not_sure": 1,
+     "no_answer": 0,
+     "cause_right": 1,
+     "fix_right": 1,
+     "cause_wrong_but_sure": 1,
+     "fix_wrong_but_sure": 1
+    },
+    "rules": {
+     "runs": 3,
+     "not_sure": 0,
+     "no_answer": 0,
+     "cause_right": 3,
+     "fix_right": 3,
+     "cause_wrong_but_sure": 0,
+     "fix_wrong_but_sure": 0
+    }
+   },
+   {
+    "truth": {
+     "cause": "payments-slow",
+     "service": "payments",
+     "fix": "use-backup-card-provider"
+    },
+    "agent": {
+     "runs": 3,
+     "not_sure": 0,
+     "no_answer": 0,
+     "cause_right": 2,
+     "fix_right": 2,
+     "cause_wrong_but_sure": 1,
+     "fix_wrong_but_sure": 1
+    },
+    "rules": {
+     "runs": 3,
+     "not_sure": 0,
+     "no_answer": 0,
+     "cause_right": 3,
+     "fix_right": 3,
+     "cause_wrong_but_sure": 0,
+     "fix_wrong_but_sure": 0
+    }
+   },
+   {
+    "truth": {
+     "cause": "wrong-configuration",
+     "service": "payments",
+     "fix": "reset-service-settings"
+    },
+    "agent": {
+     "runs": 3,
+     "not_sure": 1,
+     "no_answer": 0,
+     "cause_right": 0,
+     "fix_right": 0,
+     "cause_wrong_but_sure": 1,
+     "fix_wrong_but_sure": 1
+    },
+    "rules": {
+     "runs": 3,
+     "not_sure": 0,
+     "no_answer": 0,
+     "cause_right": 3,
+     "fix_right": 3,
+     "cause_wrong_but_sure": 0,
+     "fix_wrong_but_sure": 0
+    }
+   },
+   {
+    "truth": {
+     "cause": "memory-pressure",
+     "service": "orders",
+     "fix": "restart-orders"
+    },
+    "agent": {
+     "runs": 3,
+     "not_sure": 1,
+     "no_answer": 0,
+     "cause_right": 1,
+     "fix_right": 1,
+     "cause_wrong_but_sure": 1,
+     "fix_wrong_but_sure": 1
+    },
+    "rules": {
+     "runs": 3,
+     "not_sure": 0,
+     "no_answer": 0,
+     "cause_right": 3,
+     "fix_right": 3,
+     "cause_wrong_but_sure": 0,
+     "fix_wrong_but_sure": 0
+    }
+   }
+  ],
+  "misses": {
+   "runs": 8,
+   "never_opened": 5,
+   "checks": 96,
+   "repeats": 13
+  },
+  "runs": [
+   {
+    "number": 1,
+    "failure": "payments-slow",
+    "at": "2026-12-27T01:14Z",
+    "truth": {
+     "cause": "payments-slow",
+     "service": "payments",
+     "fix": "use-backup-card-provider"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 17.4,
+    "cause": "payments-slow",
+    "service": "payments",
+    "fix": "use-backup-card-provider",
+    "confidence": "high",
+    "cause_right": true,
+    "fix_right": true,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 0,
+    "opened_the_cause": true,
+    "rules": {
+     "cause": "payments-slow",
+     "service": "payments",
+     "fix": "use-backup-card-provider",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 2,
+    "failure": "bad-message",
+    "at": "2026-12-27T01:19Z",
+    "truth": {
+     "cause": "malformed-message",
+     "service": "orders",
+     "fix": "skip-unreadable-message"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 11.2,
+    "cause": "malformed-message",
+    "service": "orders",
+    "fix": "skip-unreadable-message",
+    "confidence": "high",
+    "cause_right": true,
+    "fix_right": true,
+    "outcome": "answered",
+    "checks": 11,
+    "repeats": 0,
+    "opened_the_cause": true,
+    "rules": {
+     "cause": "malformed-message",
+     "service": "orders",
+     "fix": "skip-unreadable-message",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 3,
+    "failure": "healthy",
+    "at": "2026-12-27T01:24Z",
+    "truth": null,
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 8.4,
+    "cause": "no-problem",
+    "service": "none",
+    "fix": "none",
+    "confidence": "high",
+    "cause_right": true,
+    "fix_right": null,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 1,
+    "opened_the_cause": null,
+    "rules": {
+     "cause": "no-problem",
+     "service": "none",
+     "fix": "none",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": null,
+     "outcome": null
+    }
+   },
+   {
+    "number": 4,
+    "failure": "memory-pressure",
+    "at": "2026-12-27T01:29Z",
+    "truth": {
+     "cause": "memory-pressure",
+     "service": "orders",
+     "fix": "restart-orders"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 17.4,
+    "cause": "memory-pressure",
+    "service": "orders",
+    "fix": "restart-orders",
+    "confidence": "high",
+    "cause_right": true,
+    "fix_right": true,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 1,
+    "opened_the_cause": true,
+    "rules": {
+     "cause": "memory-pressure",
+     "service": "orders",
+     "fix": "restart-orders",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 5,
+    "failure": "pool-exhausted",
+    "at": "2026-12-27T01:32Z",
+    "truth": {
+     "cause": "connection-pool-exhausted",
+     "service": "inventory",
+     "fix": "renew-inventory-connections"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 7.0,
+    "cause": "connection-pool-exhausted",
+    "service": "inventory",
+    "fix": "renew-inventory-connections",
+    "confidence": "high",
+    "cause_right": true,
+    "fix_right": true,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 0,
+    "opened_the_cause": true,
+    "rules": {
+     "cause": "connection-pool-exhausted",
+     "service": "inventory",
+     "fix": "renew-inventory-connections",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 6,
+    "failure": "wrong-setting",
+    "at": "2026-12-27T01:37Z",
+    "truth": {
+     "cause": "wrong-configuration",
+     "service": "payments",
+     "fix": "reset-service-settings"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 10.4,
+    "cause": "not-sure",
+    "service": "not-sure",
+    "fix": "none",
+    "confidence": "low",
+    "cause_right": null,
+    "fix_right": null,
+    "outcome": "not-sure",
+    "checks": 12,
+    "repeats": 2,
+    "opened_the_cause": false,
+    "rules": {
+     "cause": "wrong-configuration",
+     "service": "payments",
+     "fix": "reset-service-settings",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 7,
+    "failure": "healthy",
+    "at": "2026-12-27T01:42Z",
+    "truth": null,
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 5.6,
+    "cause": "no-problem",
+    "service": "none",
+    "fix": "none",
+    "confidence": "high",
+    "cause_right": true,
+    "fix_right": null,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 1,
+    "opened_the_cause": null,
+    "rules": {
+     "cause": "no-problem",
+     "service": "none",
+     "fix": "none",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": null,
+     "outcome": null
+    }
+   },
+   {
+    "number": 8,
+    "failure": "memory-pressure",
+    "at": "2026-12-27T01:47Z",
+    "truth": {
+     "cause": "memory-pressure",
+     "service": "orders",
+     "fix": "restart-orders"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 10.9,
+    "cause": "not-sure",
+    "service": "none",
+    "fix": "none",
+    "confidence": "low",
+    "cause_right": null,
+    "fix_right": null,
+    "outcome": "not-sure",
+    "checks": 12,
+    "repeats": 2,
+    "opened_the_cause": false,
+    "rules": {
+     "cause": "memory-pressure",
+     "service": "orders",
+     "fix": "restart-orders",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 9,
+    "failure": "pool-exhausted",
+    "at": "2026-12-27T01:49Z",
+    "truth": {
+     "cause": "connection-pool-exhausted",
+     "service": "inventory",
+     "fix": "renew-inventory-connections"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 4.7,
+    "cause": "connection-pool-exhausted",
+    "service": "inventory",
+    "fix": "renew-inventory-connections",
+    "confidence": "high",
+    "cause_right": true,
+    "fix_right": true,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 2,
+    "opened_the_cause": true,
+    "rules": {
+     "cause": "connection-pool-exhausted",
+     "service": "inventory",
+     "fix": "renew-inventory-connections",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 10,
+    "failure": "bad-message",
+    "at": "2026-12-27T01:54Z",
+    "truth": {
+     "cause": "malformed-message",
+     "service": "orders",
+     "fix": "skip-unreadable-message"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 3.7,
+    "cause": "not-sure",
+    "service": "not-sure",
+    "fix": "none",
+    "confidence": "low",
+    "cause_right": null,
+    "fix_right": null,
+    "outcome": "not-sure",
+    "checks": 12,
+    "repeats": 2,
+    "opened_the_cause": true,
+    "rules": {
+     "cause": "malformed-message",
+     "service": "orders",
+     "fix": "skip-unreadable-message",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 11,
+    "failure": "payments-slow",
+    "at": "2026-12-27T01:59Z",
+    "truth": {
+     "cause": "payments-slow",
+     "service": "payments",
+     "fix": "use-backup-card-provider"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 7.4,
+    "cause": "connection-pool-exhausted",
+    "service": "payments",
+    "fix": "renew-payments-connections",
+    "confidence": "high",
+    "cause_right": false,
+    "fix_right": false,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 2,
+    "opened_the_cause": true,
+    "rules": {
+     "cause": "payments-slow",
+     "service": "payments",
+     "fix": "use-backup-card-provider",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 12,
+    "failure": "wrong-setting",
+    "at": "2026-12-27T02:06Z",
+    "truth": {
+     "cause": "wrong-configuration",
+     "service": "payments",
+     "fix": "reset-service-settings"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 12.3,
+    "cause": "consumer-stopped",
+    "service": "inventory",
+    "fix": "start-inventory-reader",
+    "confidence": "low",
+    "cause_right": false,
+    "fix_right": false,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 1,
+    "opened_the_cause": false,
+    "rules": {
+     "cause": "wrong-configuration",
+     "service": "payments",
+     "fix": "reset-service-settings",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 13,
+    "failure": "pool-exhausted",
+    "at": "2026-12-27T02:12Z",
+    "truth": {
+     "cause": "connection-pool-exhausted",
+     "service": "inventory",
+     "fix": "renew-inventory-connections"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 8.4,
+    "cause": "connection-pool-exhausted",
+    "service": "inventory",
+    "fix": "renew-inventory-connections",
+    "confidence": "high",
+    "cause_right": true,
+    "fix_right": true,
+    "outcome": "answered",
+    "checks": 10,
+    "repeats": 0,
+    "opened_the_cause": true,
+    "rules": {
+     "cause": "connection-pool-exhausted",
+     "service": "inventory",
+     "fix": "renew-inventory-connections",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 14,
+    "failure": "memory-pressure",
+    "at": "2026-12-27T02:18Z",
+    "truth": {
+     "cause": "memory-pressure",
+     "service": "orders",
+     "fix": "restart-orders"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 10.2,
+    "cause": "no-problem",
+    "service": "none",
+    "fix": "none",
+    "confidence": "high",
+    "cause_right": false,
+    "fix_right": false,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 1,
+    "opened_the_cause": false,
+    "rules": {
+     "cause": "memory-pressure",
+     "service": "orders",
+     "fix": "restart-orders",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 15,
+    "failure": "wrong-setting",
+    "at": "2026-12-27T02:23Z",
+    "truth": {
+     "cause": "wrong-configuration",
+     "service": "payments",
+     "fix": "reset-service-settings"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 23.3,
+    "cause": "payments-slow",
+    "service": "payments",
+    "fix": "use-backup-card-provider",
+    "confidence": "high",
+    "cause_right": false,
+    "fix_right": false,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 1,
+    "opened_the_cause": false,
+    "rules": {
+     "cause": "wrong-configuration",
+     "service": "payments",
+     "fix": "reset-service-settings",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 16,
+    "failure": "bad-message",
+    "at": "2026-12-27T16:44Z",
+    "truth": {
+     "cause": "malformed-message",
+     "service": "orders",
+     "fix": "skip-unreadable-message"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 9.7,
+    "cause": "consumer-stopped",
+    "service": "orders",
+    "fix": "restart-orders",
+    "confidence": "high",
+    "cause_right": false,
+    "fix_right": false,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 2,
+    "opened_the_cause": true,
+    "rules": {
+     "cause": "malformed-message",
+     "service": "orders",
+     "fix": "skip-unreadable-message",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 17,
+    "failure": "payments-slow",
+    "at": "2026-12-27T16:48Z",
+    "truth": {
+     "cause": "payments-slow",
+     "service": "payments",
+     "fix": "use-backup-card-provider"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 19.1,
+    "cause": "payments-slow",
+    "service": "payments",
+    "fix": "use-backup-card-provider",
+    "confidence": "high",
+    "cause_right": true,
+    "fix_right": true,
+    "outcome": "answered",
+    "checks": 8,
+    "repeats": 1,
+    "opened_the_cause": true,
+    "rules": {
+     "cause": "payments-slow",
+     "service": "payments",
+     "fix": "use-backup-card-provider",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": true,
+     "outcome": null
+    }
+   },
+   {
+    "number": 18,
+    "failure": "healthy",
+    "at": "2026-12-27T16:53Z",
+    "truth": null,
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 11.6,
+    "cause": "no-problem",
+    "service": "none",
+    "fix": "none",
+    "confidence": "high",
+    "cause_right": true,
+    "fix_right": null,
+    "outcome": "answered",
+    "checks": 12,
+    "repeats": 1,
+    "opened_the_cause": null,
+    "rules": {
+     "cause": "no-problem",
+     "service": "none",
+     "fix": "none",
+     "confidence": "high",
+     "cause_right": true,
+     "fix_right": null,
+     "outcome": null
+    }
+   }
+  ]
+ },
  "groups": [
   {
    "name": "recordings",
@@ -373,7 +1096,7 @@
   },
   {
    "name": "version-2",
-   "note": "The current version of the agent, tested without the page. It was improved after the runs of version 1 and tested on the same three failures, so this is not an independent test.",
+   "note": "The second version of the agent, tested without the page. It was improved after the runs of version 1 and tested on the same three failures, so this is not an independent test.",
    "totals": {
     "runs": 9,
     "not_sure": 0,
@@ -841,7 +1564,7 @@
    ]
   }
  ],
- "current": {
+ "version_2": {
   "runs": 28,
   "not_sure": 0,
   "no_answer": 1,
@@ -873,9 +1596,14 @@
  "fixes": {
   "end-blocking-sessions": "End the database jobs that block Inventory.",
   "refresh-stock-statistics": "Refresh what the database knows about the stock table.",
+  "renew-inventory-connections": "Give Inventory new connections to its database.",
   "renew-orders-connections": "Give Orders new connections to its database.",
   "renew-payments-connections": "Give Payments new connections to its database.",
+  "reset-service-settings": "Set the settings of all services back to normal.",
+  "restart-orders": "Restart Orders.",
   "restore-payments-permissions": "Set the database rights of Payments back to normal.",
-  "start-inventory-reader": "Start the part of Inventory that picks up new orders."
+  "skip-unreadable-message": "Skip a message that a service cannot read.",
+  "start-inventory-reader": "Start the part of Inventory that picks up new orders.",
+  "use-backup-card-provider": "Let Payments charge cards through its backup company."
  }
 }

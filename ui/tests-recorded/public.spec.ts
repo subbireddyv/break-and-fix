@@ -120,10 +120,27 @@ test('the replay can be paused', async ({ page }) => {
 test('the results show every saved run', async ({ page }) => {
   await page.goto('./#results')
   const count = results.groups.reduce((sum: number, group: { runs: unknown[] }) => sum + group.runs.length, 0)
-  await expect(page.locator('.runs tbody tr')).toHaveCount(count)
+  await expect(page.locator('.runs tbody tr')).toHaveCount(count + results.locked.runs.length)
   await expect(page.getByRole('heading', { name: 'Version 1, tested without the page' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'A store without a failure' })).toBeVisible()
   await expect(page.getByText('Model: gemini-3.5-flash-lite.')).toBeVisible()
+})
+
+test('the locked test comes first and shows the saved numbers', async ({ page }) => {
+  const { failures, healthy, misses } = results.locked
+  const of = (one: { cause_right: number; runs: number }) => `${one.cause_right} of ${one.runs}`
+  await page.goto('./')
+  await expect(page.getByText(`${of(failures.agent)} runs`)).toBeVisible()
+  await page.goto('./#results')
+  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText('The locked test: five new failures')
+  const row = (name: string) => page.locator('.versus.main tr', { hasText: name }).locator('td')
+  await expect(row('Right reason')).toHaveText([of(failures.agent), of(failures.rules)])
+  await expect(row('Right fix')).toHaveText([failures.agent, failures.rules].map(one => `${one.fix_right} of ${one.runs}`))
+  await expect(row('Wrong reason with high confidence')).toHaveText([failures.agent, failures.rules].map(one => String(one.cause_wrong_but_sure)))
+  await expect(row('nothing is wrong')).toHaveText([of(healthy.agent), of(healthy.rules)])
+  await expect(page.getByText('The fixed rules did better than the AI.')).toBeVisible()
+  await expect(page.getByText(`In ${misses.never_opened} of the ${misses.runs} runs`)).toBeVisible()
+  await expect(page.getByText(`${misses.repeats} of its ${misses.checks} checks`)).toBeVisible()
 })
 
 test('the game is only mentioned, with a way to run it', async ({ page }) => {

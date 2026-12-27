@@ -13,7 +13,8 @@ and a live agent, runs on one laptop. It also has a game: find the failure befor
 **Want to try it on your own laptop? [Follow these steps](#run-it).**
 
 New here? Read the [project document](docs/Break-and-Fix-Project-Document.pdf) or look through the
-[presentation](docs/Break-and-Fix-Presentation.pdf). Both explain the project in simple words.
+[presentation](docs/Break-and-Fix-Presentation.pdf). Both explain the project in simple words. They are older than the locked
+test and describe the first three failures. For the newest results, read this page.
 
 ## How it works
 
@@ -34,8 +35,9 @@ flowchart LR
 
 - **Store**: three services in Java 21 and Spring Boot 4 pass each order on through Kafka and keep it in
   PostgreSQL. Each writes its data and its message in one transaction, so a service that stops in between loses no message.
-- **Failures**: a slow database query, a payments service that returns errors, and a stopped Kafka
-  consumer. Each one can be repeated, ends by itself and is always reset.
+- **Failures**: the page and the game use three: a slow database query, a payments service that returns errors, and a
+  stopped Kafka consumer. Five more were made for the locked test and can be started from the command line. Each one can
+  be repeated, ends by itself and is always reset.
 - **Agent**: a Python program that gives Gemini read-only tools, at most 10 requests per round and fixed
   lists of causes and fixes. It is not told which failure runs. Its quotes are checked against the data.
 - **Fixes**: they run in another container. The server refuses a fix that nobody approved.
@@ -46,7 +48,37 @@ reasons. [docs/failures.md](docs/failures.md) explains each failure and gives th
 ## Results
 
 <!-- results: written by evals/public.py -->
-All saved runs of the agent with `gemini-3.5-flash-lite`:
+### The locked test, on five new failures
+
+The agent with `gemini-3.5-flash-lite` was [locked](evals/lock.json) and then tested on five failures that it had never seen. A small
+program with fixed rules got the same data, the same tools and the same lists.
+
+| | AI agent | Fixed rules |
+|---|---|---|
+| Right cause | 7 of 15 | 15 of 15 |
+| Right fix | 7 of 15 | 15 of 15 |
+| Wrong cause with high confidence | 4 | 0 |
+| Not sure | 3 | 0 |
+| No answer | 0 | 0 |
+| Healthy store: said that nothing is wrong | 3 of 3 | 3 of 3 |
+
+**The fixed rules did better than the AI agent.** But their author knew which failures were planned. So this does not show
+how fixed rules would do on a problem that nobody expected.
+
+What this shows:
+
+- **The agent often did not look in the right place.** In 5 of the 8 runs in which it missed the cause, it never opened the data that shows it.
+- **It repeated itself.** In these 8 runs, 13 of its 96 checks asked again for data that it already had.
+- Both were counted after the test, to understand the misses. They were not part of the locked rules.
+
+[evals/final.md](evals/final.md) lists every run and everything that did not go as planned.
+
+### Older results, on the first three failures
+
+The agent was improved on these three failures after its first results. So this is not an independent test, and the numbers
+cannot be compared with the ones above. The page and the game still use only these three failures.
+
+All older runs of the agent with `gemini-3.5-flash-lite`:
 
 | Runs | Right cause | Right fix | High confidence, wrong cause | High confidence, wrong fix | Not sure or no answer |
 |---|---|---|---|---|---|
@@ -58,9 +90,8 @@ All saved runs of the agent with `gemini-3.5-flash-lite`:
 | Slow queries with false orders in the logs | 1 of 3 | 0 of 3 | 0 | 1 | 2 |
 <!-- end of results -->
 
-- These are few runs, and the agent was improved on the same three failures. This is not an independent test.
-- [evals/summary.md](evals/summary.md) and [evals/games.md](evals/games.md) list every run, also the wrong and the
-  stopped ones.
+All of these are few runs. [evals/summary.md](evals/summary.md) and [evals/games.md](evals/games.md) list every older run,
+also the wrong and the stopped ones.
 
 ## Run it
 
@@ -185,8 +216,9 @@ dashboard, start a failure by hand and run the tests.
 
 ## Known limits
 
-- There are three failures so far, and the agent picks its answer from fixed lists. That is easier than finding
-  a new problem in a real system.
+- There are eight failures, and the page and the game use only the first three. The agent picks its answer from fixed
+  lists. That is easier than finding a new problem in a real system.
+- A small program with fixed rules did better than the agent in the locked test.
 - The agent sometimes names a problem in a store that works. The results above count these runs.
 - In a slow database it often finds the cause and suggests the wrong fix.
 - There is no login. Ports are open only to the local machine.

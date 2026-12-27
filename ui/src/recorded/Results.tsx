@@ -1,6 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { plainCause, plainFix } from '../plain'
 import { day } from './frames'
+import { Locked } from './Locked'
+import { Mark } from './Mark'
 import { group, results, words, type Group, type Run, type Totals } from './runs'
 
 const TITLES: Record<string, string> = {
@@ -12,17 +14,13 @@ const TITLES: Record<string, string> = {
   hostile: 'Log lines that lie to the AI',
 }
 
-export function Mark({ right }: { right: boolean }) {
-  return right ? <b className="mark-right">✓ Right</b> : <b className="mark-wrong">✗ Wrong</b>
-}
-
 const healthy = (group: Group) => group.name === 'healthy'
 
 export function Results({ nav }: { nav: ReactNode }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus({ preventScroll: true }) }, [])
-  const { current, total } = results
-  const models = [...new Set(results.groups.flatMap(one => one.runs.map(run => run.model)).filter(Boolean))]
+  const { locked, version_2, total } = results
+  const models = [...new Set([locked, ...results.groups].flatMap(one => one.runs.map(run => run.model)).filter(Boolean))]
   const noFailure = group('healthy').totals
   return (
     <div className="results">
@@ -31,12 +29,15 @@ export function Results({ nav }: { nav: ReactNode }) {
         <h1 ref={heading} tabIndex={-1}>How often the AI was right</h1>
         <p className="lead">All saved runs, also the bad ones. Model: {models.join(', ')}.</p>
       </div>
-      <Sum title="All runs with a failure" totals={total} />
-      <Sum title="Only the current version of the agent" totals={current} />
+      <Locked test={locked} />
+      <h2 className="older">Older results, on the first three failures</h2>
       <p className="warning">
-        These are few runs, and the same three failures were used to improve the agent. The numbers show that it can work, not how
-        well it does on new problems. On a store without a failure it was right only {noFailure.cause_right} of {noFailure.runs} times.
+        The agent was improved on these three failures after its first results. The numbers show that it can work, not how well it does
+        on new problems. On a store without a failure it was right only {noFailure.cause_right} of {noFailure.runs} times. The rounds of
+        this page and the game still use only these three failures.
       </p>
+      <Sum title="All older runs with a failure" totals={total} />
+      <Sum title="Only version 2 of the agent" totals={version_2} />
       {results.groups.map(one => (
         <section key={one.name}>
           <h2>{TITLES[one.name]}</h2>

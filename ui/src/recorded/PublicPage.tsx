@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { REPOSITORY } from './links'
 import { RecordedBar } from './RecordedBar'
 import { Replay } from './Replay'
 import { Results } from './Results'
@@ -6,7 +7,6 @@ import { StartPage } from './StartPage'
 import { completeRounds, group } from './runs'
 import type { Recording } from './frames'
 
-export const REPOSITORY = 'https://github.com/subbireddyv/break-and-fix'
 const RUN_IT = `${REPOSITORY}#run-it`
 
 function useHash(): string {

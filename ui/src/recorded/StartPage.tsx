@@ -5,6 +5,7 @@ import { completeRounds, group, results } from './runs'
 
 export function StartPage({ nav, onWatch }: { nav: ReactNode; onWatch: () => void }) {
   const { runs, totals } = group('recordings')
+  const { agent, rules } = results.locked.failures
   return (
     <StoryFrame screen="start" nav={nav} store={null} order={null} now={0}
       words={{
@@ -16,9 +17,13 @@ export function StartPage({ nav, onWatch }: { nav: ReactNode; onWatch: () => voi
           <button type="button" className="primary big" onClick={onWatch}>Watch a recorded round</button>
           <p className="quiet">About two minutes, picked at random from {completeRounds.length} replays.</p>
           <p>
-            In all {results.total.runs} saved runs with a failure, the AI found the right reason <b>{results.total.cause_right} times</b> and the
-            right fix <b>{results.total.fix_right} times</b>. In the {totals.runs} rounds below: {totals.cause_right} and {totals.fix_right}.{' '}
+            In a test with five new failures, the AI found the right reason in <b>{agent.cause_right} of {agent.runs}</b> runs. A small program
+            with fixed rules found it in <b>{rules.cause_right} of {rules.runs}</b>, but its author knew the planned failures.{' '}
             <a href="#results">See every result</a>
+          </p>
+          <p className="quiet">
+            The rounds below use only the first three failures, on which the AI was improved. There it was right about the reason
+            in {totals.cause_right} of {totals.runs}.
           </p>
         </>
       }>

@@ -31,6 +31,13 @@ form .link { display: block; margin-top: 8px; }
 .sums div { display: flex; flex-direction: column; justify-content: space-between; padding: 16px 18px 10px; background: var(--surface); border-top: 6px solid var(--ink); }
 .sums dt { font-weight: 500; }
 .sums dd { margin: 4px 0 0; font-size: 34px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.results > .older { margin-top: 64px; padding-top: 22px; border-top: 3px solid var(--ink); }
+.versus { width: 100%; max-width: 860px; border-collapse: collapse; background: var(--surface); }
+.versus :is(th, td) { padding: 11px 16px 8px; text-align: left; font-weight: 400; border-bottom: 1px solid var(--edge); }
+.versus thead th { background: var(--ink); color: #fff; font-weight: 700; }
+.versus td { width: 24%; white-space: nowrap; font-weight: 800; font-variant-numeric: tabular-nums; }
+.versus.main td { font-size: 28px; line-height: 1.1; }
+.results ul { max-width: 860px; margin-bottom: 14px; }
 .warning { margin: 24px 0 0; padding: 16px 20px 13px; background: var(--warn-soft); }
 .runs { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--surface); font-size: 16px; }
 .runs :is(th, td) { padding: 11px 14px 9px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--edge); font-weight: 400; overflow-wrap: anywhere; }
@@ -59,4 +66,6 @@ form .link { display: block; margin-top: 8px; }
   .rounds { grid-template-columns: 1fr 1fr; }
   .buttons a.button { width: 100%; text-align: center; }
   .results-top h1 { margin-top: 14px; }
+  .versus :is(th, td) { padding: 9px 10px 7px; }
+  .versus.main td { font-size: 20px; }
 }
