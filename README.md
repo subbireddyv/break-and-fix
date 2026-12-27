@@ -13,8 +13,8 @@ and a live agent, runs on one laptop. It also has a game: find the failure befor
 **Want to try it on your own laptop? [Follow these steps](#run-it).**
 
 New here? Read the [project document](docs/Break-and-Fix-Project-Document.pdf) or look through the
-[presentation](docs/Break-and-Fix-Presentation.pdf). Both explain the project in simple words. They are older than the locked
-test and describe the first three failures. For the newest results, read this page.
+[presentation](docs/Break-and-Fix-Presentation.pdf). Both explain the project in simple words, with the
+results of the locked test.
 
 ## How it works
 
