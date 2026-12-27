@@ -107,7 +107,7 @@ test('slow queries: the wrong fix of the agent first, then the right one', async
   await waitForEvidence(page)
   await page.getByRole('checkbox', { name: 'Show as tables' }).check()
   await expect(page.getByRole('table').first()).toBeVisible()
-  await expect(page.getByRole('figure')).toHaveCount(17)
+  await expect(page.getByRole('figure')).toHaveCount(19)
   expectNoSecrets(seen)
 
   await giveAnswer(page, 'slow-database-queries', 'inventory', 'end-blocking-sessions')

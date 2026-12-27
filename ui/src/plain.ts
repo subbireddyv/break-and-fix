@@ -28,11 +28,13 @@ const METRICS: Record<string, [string, (value: string) => string, number]> = {
   http_request_time: ['How fast does the shop answer?', value => `${value} seconds`, 0.05],
   kafka_messages_waiting: ['Where are orders waiting?', value => `${value} waiting`, 2],
   kafka_readers: ['Does every stop still pick up its orders?', value => `${value} reading orders`, 1],
+  memory_cleaning_time: ['How long does each stop stand still to free memory?', value => `${value} of the time`, 0.05],
   memory_limit: ['How much memory may each stop use?', value => `${value} MB`, 50],
   memory_used: ['How much memory is in use?', value => `${value} MB`, 60],
   message_errors: ['Which stop has failed tries?', value => `${value} per second`, 0.05],
   message_rate: ['How many orders does each stop handle?', value => `${value} per second`, 0.3],
   message_time: ['How long does each stop need per order?', value => `${value} seconds`, 0.05],
+  outbox_check_interval: ['How often does each stop look for messages to send?', value => `every ${value} seconds`, 1],
   outbox_messages_waiting: ['Is anything stuck on the way out?', value => `${value} stuck`, 2],
   service_up: ['Is every stop running?', value => (value === '1' ? 'running' : 'not running'), 1],
 }
