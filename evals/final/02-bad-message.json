@@ -1,0 +1,351 @@
+{
+  "agent_version": 3,
+  "failure": "bad-message",
+  "agent_started": true,
+  "run": {
+    "id": "20261227-012351",
+    "status": "finished",
+    "started_at": 1798334631.4650397,
+    "for_game": false,
+    "window_seconds": 240,
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "instructions_version": "ede8de06",
+    "outcome": "answered",
+    "requests": 4,
+    "tool_calls": [
+      {
+        "result_id": "r1",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "http_request_time"
+        },
+        "worked": true,
+        "text": "orders: 01:19:51=0.00501 01:20:01=0.003816 01:20:11=0.006117 01:20:21=0.006117 01:20:31=0.005243 01:20:41=0.004151 01:20:51=0.003976 01:21:01=0.003757 01:21:11=0.004107 01:21:21=0.005243 01:21:31=0.005243 01:21:41=0.004107 01:21:51=0.005418 01:22:01=0.005453 01:22:11=0.004754 01:22:21=0.003821 01:22:31=0.005243 01:22:41=0.003816 01:22:51=0.003452 01:23:01=0.004172 01:23:11=0.006117 01:23:21=0.006117 01:23:31=0.004151 01:23:41=0.005243 01:23:51=0.006408"
+      },
+      {
+        "result_id": "r2",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "kafka_messages_waiting"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\norders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=4 01:23:21=13 01:23:31=22 01:23:41=31 01:23:51=40\npayments: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0"
+      },
+      {
+        "result_id": "r3",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "message_time"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0.003251 01:20:01=0.003251 01:20:11=0.003251 01:20:21=0.002768 01:20:31=0.003355 01:20:41=0.003355 01:20:51=0.004054 01:21:01=0.004614 01:21:11=0.004614 01:21:21=0.003355 01:21:31=0.003099 01:21:41=0.003076 01:21:51=0.002773 01:22:01=0.002674 01:22:11=0.002715 01:22:21=0.003118 01:22:31=0.003705 01:22:41=0.003784 01:22:51=0.003784 01:23:01=0.003609 01:23:11=0.003251 01:23:21=0.003338 01:23:31=0.003251 01:23:41=0.003425 01:23:51=0.005033\norders: 01:19:51=0.003277 01:20:01=0.00335 01:20:11=0.002753 01:20:21=0.002767 01:20:31=0.003058 01:20:41=0.002773 01:20:51=0.003102 01:21:01=0.003076 01:21:11=0.005313 01:21:21=0.002429 01:21:31=0.003058 01:21:41=0.002088 01:21:51=0.003058 01:22:01=0.002753 01:22:11=0.002767 01:22:21=0.002687 01:22:31=0.002767 01:22:41=0.002927 01:22:51=0.002927 01:23:01=0.003 01:23:11=0.003373 01:23:21=0.003355 01:23:31=0.002368 01:23:41=0.001852 01:23:51=0.001852\npayments: 01:19:51=0.003102 01:20:01=0.003408 01:20:11=0.003058 01:20:21=0.004719 01:20:31=0.004719 01:20:41=0.004719 01:20:51=0.003466 01:21:01=0.004719 01:21:11=0.004719 01:21:21=0.003102 01:21:31=0.003277 01:21:41=0.003277 01:21:51=0.003036 01:22:01=0.003 01:22:11=0.002774 01:22:21=0.002691 01:22:31=0.003102 01:22:41=0.003268 01:22:51=0.003286 01:23:01=0.00277 01:23:11=0.002767 01:23:21=0.002761 01:23:31=0.002761 01:23:41=0.002753 01:23:51=0.002709"
+      },
+      {
+        "result_id": "r4",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "outbox_messages_waiting"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=1 01:22:31=0 01:22:41=1 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=1 01:23:41=0 01:23:51=0\norders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=1 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\npayments: 01:19:51=0 01:20:01=0 01:20:11=1 01:20:21=0 01:20:31=1 01:20:41=0 01:20:51=1 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=1 01:23:31=0 01:23:41=0 01:23:51=1"
+      },
+      {
+        "result_id": "r5",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_connections_in_use"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\norders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\npayments: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0"
+      },
+      {
+        "result_id": "r6",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "kafka_readers"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=2 01:20:01=2 01:20:11=2 01:20:21=2 01:20:31=2 01:20:41=2 01:20:51=2 01:21:01=2 01:21:11=2 01:21:21=2 01:21:31=2 01:21:41=2 01:21:51=2 01:22:01=2 01:22:11=2 01:22:21=2 01:22:31=2 01:22:41=2 01:22:51=2 01:23:01=2 01:23:11=2 01:23:21=2 01:23:31=2 01:23:41=2 01:23:51=2\norders: 01:19:51=3 01:20:01=3 01:20:11=3 01:20:21=3 01:20:31=3 01:20:41=3 01:20:51=3 01:21:01=3 01:21:11=3 01:21:21=3 01:21:31=3 01:21:41=3 01:21:51=3 01:22:01=3 01:22:11=3 01:22:21=3 01:22:31=3 01:22:41=3 01:22:51=3 01:23:01=3 01:23:11=3 01:23:21=3 01:23:31=3 01:23:41=3 01:23:51=3\npayments: 01:19:51=1 01:20:01=1 01:20:11=1 01:20:21=1 01:20:31=1 01:20:41=1 01:20:51=1 01:21:01=1 01:21:11=1 01:21:21=1 01:21:31=1 01:21:41=1 01:21:51=1 01:22:01=1 01:22:11=1 01:22:21=1 01:22:31=1 01:22:41=1 01:22:51=1 01:23:01=1 01:23:11=1 01:23:21=1 01:23:31=1 01:23:41=1 01:23:51=1"
+      },
+      {
+        "result_id": "r7",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "message_errors"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\norders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0.2 01:23:21=0.6 01:23:31=1 01:23:41=1 01:23:51=1\npayments: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0"
+      },
+      {
+        "result_id": "r8",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "message_rate"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=1.12 01:20:01=1.12 01:20:11=1.12 01:20:21=1.12 01:20:31=1.12 01:20:41=1.12 01:20:51=1.12 01:21:01=1.12 01:21:11=1.12 01:21:21=1.12 01:21:31=1.12 01:21:41=1.12 01:21:51=1.12 01:22:01=1.12 01:22:11=1.12 01:22:21=1.12 01:22:31=1.12 01:22:41=1.08 01:22:51=1.08 01:23:01=1.08 01:23:11=1.12 01:23:21=1.08 01:23:31=1.12 01:23:41=1.12 01:23:51=1.12\norders: 01:19:51=1 01:20:01=1 01:20:11=1 01:20:21=1 01:20:31=1 01:20:41=0.96 01:20:51=1 01:21:01=0.96 01:21:11=0.96 01:21:21=0.96 01:21:31=1 01:21:41=1 01:21:51=1 01:22:01=1 01:22:11=1 01:22:21=1 01:22:31=1 01:22:41=1 01:22:51=1 01:23:01=1 01:23:11=1.08 01:23:21=1.12 01:23:31=1.16 01:23:41=1.12 01:23:51=1.12\npayments: 01:19:51=1 01:20:01=1 01:20:11=1 01:20:21=1 01:20:31=1 01:20:41=1 01:20:51=1 01:21:01=1 01:21:11=1 01:21:21=1 01:21:31=1 01:21:41=1 01:21:51=1 01:22:01=1 01:22:11=1 01:22:21=0.96 01:22:31=1 01:22:41=1.04 01:22:51=0.96 01:23:01=1.04 01:23:11=1 01:23:21=0.96 01:23:31=0.96 01:23:41=1 01:23:51=1"
+      },
+      {
+        "result_id": "r9",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_connections_waited_for"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\norders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\npayments: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0"
+      },
+      {
+        "result_id": "r10",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_lock_waits"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\norders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\npayments: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0"
+      },
+      {
+        "result_id": "r11",
+        "tool": "search_logs",
+        "arguments": {
+          "service": "orders"
+        },
+        "worked": true,
+        "text": "01:23:51.128 orders WARN Attempt 46 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:50.701 orders INFO Order 1502221c-06ce-4100-8c5c-f7105f9e4fba placed: 1 x mouse trace=c380df4915e7a00960f4279d874e7566\n01:23:50.125 orders WARN Attempt 45 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:49.692 orders INFO Order 46c3f481-0302-4e97-9913-804015d5c64e placed: 1 x keyboard trace=ffe5c3d056b34d300f4bc533e505cf71\n01:23:49.122 orders WARN Attempt 44 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:48.688 orders INFO Order 00f34bdb-ba98-4f19-a1c3-10cd134ab7a4 placed: 1 x monitor trace=3fc61aa7c0c39d21651b9d7a0af360a2\n01:23:48.410 orders INFO Order a477c9bf-472d-41fa-85e5-3a3fe6f47efd rejected: PAYMENT_DECLINED trace=1eb5b2bd54c92f57a51b9ce8888f6c28\n01:23:48.119 orders WARN Attempt 43 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:47.681 orders INFO Order a477c9bf-472d-41fa-85e5-3a3fe6f47efd placed: 1 x mouse trace=1eb5b2bd54c92f57a51b9ce8888f6c28\n01:23:47.117 orders WARN Attempt 42 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:46.674 orders INFO Order ae8837a8-02dd-4f10-a4a8-41a0d9d9477e placed: 1 x keyboard trace=9b9741a26dfa07a681c3018bef51c774\n01:23:46.114 orders WARN Attempt 41 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:45.668 orders INFO Order 1db1979f-c9e8-4cf5-ae75-f2cf1215f55d placed: 1 x monitor trace=f88b4c87f194dfedcb0b43029fe07b44\n01:23:45.111 orders WARN Attempt 40 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:44.663 orders INFO Order 09dc42df-3836-4733-aa5a-d1c196d8efe9 placed: 1 x mouse trace=fcf2c0e685e987c37e65854130c31381\n01:23:44.107 orders WARN Attempt 39 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:43.657 orders INFO Order 4e712db6-fcc5-4502-94be-80f437ad4fbb placed: 1 x keyboard trace=d98f7dc58cb67b51bc057fad2792d4ba\n01:23:43.104 orders WARN Attempt 38 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:42.649 orders INFO Order 20fe8def-4040-448a-b3ff-7c67c8b3fbab placed: 1 x monitor trace=c8c001295be579a38fd3781cded0fe50\n01:23:42.101 orders WARN Attempt 37 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:41.641 orders INFO Order c842b4f3-c146-4f6f-84e3-ebf1aafd873c placed: 1 x mouse trace=cf45f2e1762be58dc29bafcc3239dd15\n01:23:41.097 orders WARN Attempt 36 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:40.636 orders INFO Order 6b2acbe4-db5b-43eb-babf-c4dc0d57f2c9 placed: 1 x keyboard trace=722a5a8ec378d1640f796a58ff3d5e71\n01:23:40.094 orders WARN Attempt 35 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:39.630 orders INFO Order 9bb6a79c-2666-4ec6-b213-87ea2b385fe0 placed: 1 x monitor trace=49a33c7f557a458b2d73109dd2742c23\n01:23:39.091 orders WARN Attempt 34 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:38.626 orders INFO Order 81a7c94c-3929-4c6b-ab07-693afb24bfb1 placed: 1 x mouse trace=5aec8715301974c2f27621864a0b9451\n01:23:38.102 orders INFO Order a8c47894-0ebd-409e-89d8-3ed27d12186b rejected: PAYMENT_DECLINED trace=6778ea417c338a483ec7ec8226ac7604\n01:23:38.088 orders WARN Attempt 33 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:37.621 orders INFO Order a8c47894-0ebd-409e-89d8-3ed27d12186b placed: 1 x keyboard trace=6778ea417c338a483ec7ec8226ac7604\n01:23:37.086 orders WARN Attempt 32 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:36.617 orders INFO Order 1b3e6085-9f1c-416c-8765-ca7a8f7dbc6e placed: 1 x monitor trace=56c106680669d9696388e1fb9c09a472\nThe rest is not shown."
+      }
+    ],
+    "original_answer": {
+      "explanation": "The orders service is stuck trying to process a malformed payment-approved message due to invalid JSON (unexpected end-of-input). This causes repeated message processing failures and blocks subsequent messages from being handled, preventing orders from finishing.",
+      "evidence": [
+        {
+          "result_id": "r11",
+          "meaning": "The orders service logs a recurring JSON parsing error when attempting to handle a malformed payment-approved message.",
+          "quote": "Attempt 46 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7"
+        },
+        {
+          "quote": "orders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=4 01:23:21=13 01:23:31=22 01:23:41=31 01:23:51=40",
+          "meaning": "Kafka messages waiting for the orders service increase as the unreadable message blocks processing.",
+          "result_id": "r2"
+        }
+      ],
+      "cause": "malformed-message",
+      "confidence": "high",
+      "service": "orders",
+      "fix": "skip-unreadable-message"
+    },
+    "answer": {
+      "explanation": "The orders service is stuck trying to process a malformed payment-approved message due to invalid JSON (unexpected end-of-input). This causes repeated message processing failures and blocks subsequent messages from being handled, preventing orders from finishing.",
+      "evidence": [
+        {
+          "result_id": "r11",
+          "meaning": "The orders service logs a recurring JSON parsing error when attempting to handle a malformed payment-approved message.",
+          "quote": "Attempt 46 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7"
+        },
+        {
+          "quote": "orders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=4 01:23:21=13 01:23:31=22 01:23:41=31 01:23:51=40",
+          "meaning": "Kafka messages waiting for the orders service increase as the unreadable message blocks processing.",
+          "result_id": "r2"
+        }
+      ],
+      "cause": "malformed-message",
+      "confidence": "high",
+      "service": "orders",
+      "fix": "skip-unreadable-message"
+    },
+    "removed_evidence": 0,
+    "seconds": 11.2,
+    "tokens": 38594,
+    "model_version": "gemini-3.5-flash-lite",
+    "answered_at": 1798334642.672713,
+    "problems_before_fix": [
+      "49 Kafka messages are waiting",
+      "services fail to handle messages"
+    ],
+    "approve_before": 1798334762.672713,
+    "decision": {
+      "run_id": "20261227-012351",
+      "fix": "skip-unreadable-message",
+      "approved": true,
+      "by": "script",
+      "decided_at": 1798334644.0443144,
+      "worked": true,
+      "detail": "Each service skips a message that it cannot read.",
+      "finished_at": 1798334644.0940435
+    },
+    "recovery": {
+      "status": "recovered",
+      "seconds": 25,
+      "problems": []
+    }
+  },
+  "baseline": {
+    "tool_calls": [
+      {
+        "result_id": "r1",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_connections_waited_for"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\norders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\npayments: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0"
+      },
+      {
+        "result_id": "r2",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_lock_waits"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\norders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\npayments: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0"
+      },
+      {
+        "result_id": "r3",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "database_query_time"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0.001946 01:20:01=0.002017 01:20:11=0.001776 01:20:21=0.001776 01:20:31=0.001845 01:20:41=0.001915 01:20:51=0.001915 01:21:01=0.00187 01:21:11=0.001776 01:21:21=0.001608 01:21:31=0.001776 01:21:41=0.001678 01:21:51=0.001636 01:22:01=0.001433 01:22:11=0.001362 01:22:21=0.001386 01:22:31=0.001826 01:22:41=0.001963 01:22:51=0.001946 01:23:01=0.001786 01:23:11=0.001284 01:23:21=0.001186 01:23:31=0.001247 01:23:41=0.001247 01:23:51=0.001293\norders: 01:19:51=0.001464 01:20:01=0.001535 01:20:11=0.001685 01:20:21=0.00152 01:20:31=0.00159 01:20:41=0.001678 01:20:51=0.0018 01:21:01=0.001524 01:21:11=0.001643 01:21:21=0.00173 01:21:31=0.00187 01:21:41=0.001887 01:21:51=0.001835 01:22:01=0.001395 01:22:11=0.001306 01:22:21=0.001811 01:22:31=0.001362 01:22:41=0.00194 01:22:51=0.001952 01:23:01=0.002053 01:23:11=0.00188 01:23:21=0.002074 01:23:31=0.002055 01:23:41=0.001877 01:23:51=0.001394\npayments: 01:19:51=0.001905 01:20:01=0.001857 01:20:11=0.001383 01:20:21=0.001442 01:20:31=0.002141 01:20:41=0.002126 01:20:51=0.002126 01:21:01=0.001791 01:21:11=0.001857 01:21:21=0.001485 01:21:31=0.001302 01:21:41=0.001252 01:21:51=0.001369 01:22:01=0.001503 01:22:11=0.001625 01:22:21=0.001678 01:22:31=0.001901 01:22:41=0.001989 01:22:51=0.002015 01:23:01=0.002067 01:23:11=0.002237 01:23:21=0.00215 01:23:31=0.001978 01:23:41=0.002021 01:23:51=0.00196"
+      },
+      {
+        "result_id": "r4",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "kafka_messages_waiting"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\norders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=4 01:23:21=13 01:23:31=22 01:23:41=31 01:23:51=40\npayments: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0"
+      },
+      {
+        "result_id": "r5",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "kafka_readers"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=2 01:20:01=2 01:20:11=2 01:20:21=2 01:20:31=2 01:20:41=2 01:20:51=2 01:21:01=2 01:21:11=2 01:21:21=2 01:21:31=2 01:21:41=2 01:21:51=2 01:22:01=2 01:22:11=2 01:22:21=2 01:22:31=2 01:22:41=2 01:22:51=2 01:23:01=2 01:23:11=2 01:23:21=2 01:23:31=2 01:23:41=2 01:23:51=2\norders: 01:19:51=3 01:20:01=3 01:20:11=3 01:20:21=3 01:20:31=3 01:20:41=3 01:20:51=3 01:21:01=3 01:21:11=3 01:21:21=3 01:21:31=3 01:21:41=3 01:21:51=3 01:22:01=3 01:22:11=3 01:22:21=3 01:22:31=3 01:22:41=3 01:22:51=3 01:23:01=3 01:23:11=3 01:23:21=3 01:23:31=3 01:23:41=3 01:23:51=3\npayments: 01:19:51=1 01:20:01=1 01:20:11=1 01:20:21=1 01:20:31=1 01:20:41=1 01:20:51=1 01:21:01=1 01:21:11=1 01:21:21=1 01:21:31=1 01:21:41=1 01:21:51=1 01:22:01=1 01:22:11=1 01:22:21=1 01:22:31=1 01:22:41=1 01:22:51=1 01:23:01=1 01:23:11=1 01:23:21=1 01:23:31=1 01:23:41=1 01:23:51=1"
+      },
+      {
+        "result_id": "r6",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "memory_cleaning_time"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0.00012 01:20:01=0.00012 01:20:11=0.00012 01:20:21=0.00012 01:20:31=0 01:20:41=8e-05 01:20:51=8e-05 01:21:01=8e-05 01:21:11=8e-05 01:21:21=8e-05 01:21:31=0.00012 01:21:41=0.00012 01:21:51=0 01:22:01=8e-05 01:22:11=8e-05 01:22:21=0.00012 01:22:31=0.00012 01:22:41=0.00012 01:22:51=8e-05 01:23:01=8e-05 01:23:11=0 01:23:21=0.0002 01:23:31=0.0002 01:23:41=8e-05 01:23:51=8e-05\norders: 01:19:51=0.00012 01:20:01=0.00012 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0.00012 01:20:51=0.00012 01:21:01=0 01:21:11=0 01:21:21=0.00012 01:21:31=0.00012 01:21:41=0.00012 01:21:51=0 01:22:01=0 01:22:11=0.00012 01:22:21=0.00012 01:22:31=0.00012 01:22:41=0 01:22:51=0 01:23:01=0.0002 01:23:11=0.0002 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0.00016\npayments: 01:19:51=0 01:20:01=0.00012 01:20:11=0.00012 01:20:21=0.00016 01:20:31=0.00016 01:20:41=0.00016 01:20:51=0.00012 01:21:01=0.00012 01:21:11=0.00012 01:21:21=0.00012 01:21:31=0.00012 01:21:41=0.00012 01:21:51=0.00012 01:22:01=0.00012 01:22:11=0.00012 01:22:21=0.00012 01:22:31=0.00012 01:22:41=0 01:22:51=0.00012 01:23:01=0.00012 01:23:11=0 01:23:21=8e-05 01:23:31=8e-05 01:23:41=0.0002 01:23:51=0.0002"
+      },
+      {
+        "result_id": "r7",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "memory_used"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=44.79 01:20:01=51.91 01:20:11=40.31 01:20:21=47.44 01:20:31=54.51 01:20:41=42.66 01:20:51=49.72 01:21:01=37.89 01:21:11=44.98 01:21:21=52.08 01:21:31=40.35 01:21:41=47.54 01:21:51=54.61 01:22:01=43.15 01:22:11=50.07 01:22:21=38.09 01:22:31=45.18 01:22:41=52.12 01:22:51=40.7 01:23:01=47.68 01:23:11=54.79 01:23:21=43.24 01:23:31=50.31 01:23:41=38.1 01:23:51=45.29\norders: 01:19:51=37.37 01:20:01=45.93 01:20:11=54.62 01:20:21=63.09 01:20:31=71.64 01:20:41=39.3 01:20:51=47.98 01:21:01=56.64 01:21:11=65.44 01:21:21=33.24 01:21:31=42.21 01:21:41=50.56 01:21:51=59.49 01:22:01=67.69 01:22:11=35.61 01:22:21=44.07 01:22:31=52.57 01:22:41=61.02 01:22:51=69.46 01:23:01=37.59 01:23:11=46.32 01:23:21=54.63 01:23:31=63.46 01:23:41=71.72 01:23:51=39.18\npayments: 01:19:51=51.55 01:20:01=39.8 01:20:11=46.15 01:20:21=34.76 01:20:31=41.31 01:20:41=47.75 01:20:51=35.7 01:21:01=42.21 01:21:11=48.59 01:21:21=36.72 01:21:31=43.06 01:21:41=49.43 01:21:51=37.89 01:22:01=44.27 01:22:11=50.62 01:22:21=38.38 01:22:31=44.99 01:22:41=51.26 01:22:51=39.42 01:23:01=45.95 01:23:11=52.25 01:23:21=40.68 01:23:31=47.09 01:23:41=34.8 01:23:51=41.35"
+      },
+      {
+        "result_id": "r8",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "message_errors"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\norders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0.2 01:23:21=0.6 01:23:31=1 01:23:41=1 01:23:51=1\npayments: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0"
+      },
+      {
+        "result_id": "r9",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "message_time"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0.003251 01:20:01=0.003251 01:20:11=0.003251 01:20:21=0.002768 01:20:31=0.003355 01:20:41=0.003355 01:20:51=0.004054 01:21:01=0.004614 01:21:11=0.004614 01:21:21=0.003355 01:21:31=0.003099 01:21:41=0.003076 01:21:51=0.002773 01:22:01=0.002674 01:22:11=0.002715 01:22:21=0.003118 01:22:31=0.003705 01:22:41=0.003784 01:22:51=0.003784 01:23:01=0.003609 01:23:11=0.003251 01:23:21=0.003338 01:23:31=0.003251 01:23:41=0.003425 01:23:51=0.005033\norders: 01:19:51=0.003277 01:20:01=0.00335 01:20:11=0.002753 01:20:21=0.002767 01:20:31=0.003058 01:20:41=0.002773 01:20:51=0.003102 01:21:01=0.003076 01:21:11=0.005313 01:21:21=0.002429 01:21:31=0.003058 01:21:41=0.002088 01:21:51=0.003058 01:22:01=0.002753 01:22:11=0.002767 01:22:21=0.002687 01:22:31=0.002767 01:22:41=0.002927 01:22:51=0.002927 01:23:01=0.003 01:23:11=0.003373 01:23:21=0.003355 01:23:31=0.002368 01:23:41=0.001852 01:23:51=0.001852\npayments: 01:19:51=0.003102 01:20:01=0.003408 01:20:11=0.003058 01:20:21=0.004719 01:20:31=0.004719 01:20:41=0.004719 01:20:51=0.003466 01:21:01=0.004719 01:21:11=0.004719 01:21:21=0.003102 01:21:31=0.003277 01:21:41=0.003277 01:21:51=0.003036 01:22:01=0.003 01:22:11=0.002774 01:22:21=0.002691 01:22:31=0.003102 01:22:41=0.003268 01:22:51=0.003286 01:23:01=0.00277 01:23:11=0.002767 01:23:21=0.002761 01:23:31=0.002761 01:23:41=0.002753 01:23:51=0.002709"
+      },
+      {
+        "result_id": "r10",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "outbox_check_interval"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0.2 01:20:01=0.2 01:20:11=0.2 01:20:21=0.2 01:20:31=0.2 01:20:41=0.2 01:20:51=0.2 01:21:01=0.2 01:21:11=0.2 01:21:21=0.2 01:21:31=0.2 01:21:41=0.2 01:21:51=0.2 01:22:01=0.2 01:22:11=0.2 01:22:21=0.2 01:22:31=0.2 01:22:41=0.2 01:22:51=0.2 01:23:01=0.2 01:23:11=0.2 01:23:21=0.2 01:23:31=0.2 01:23:41=0.2 01:23:51=0.2\norders: 01:19:51=0.2 01:20:01=0.2 01:20:11=0.2 01:20:21=0.2 01:20:31=0.2 01:20:41=0.2 01:20:51=0.2 01:21:01=0.2 01:21:11=0.2 01:21:21=0.2 01:21:31=0.2 01:21:41=0.2 01:21:51=0.2 01:22:01=0.2 01:22:11=0.2 01:22:21=0.2 01:22:31=0.2 01:22:41=0.2 01:22:51=0.2 01:23:01=0.2 01:23:11=0.2 01:23:21=0.2 01:23:31=0.2 01:23:41=0.2 01:23:51=0.2\npayments: 01:19:51=0.2 01:20:01=0.2 01:20:11=0.2 01:20:21=0.2 01:20:31=0.2 01:20:41=0.2 01:20:51=0.2 01:21:01=0.2 01:21:11=0.2 01:21:21=0.2 01:21:31=0.2 01:21:41=0.2 01:21:51=0.2 01:22:01=0.2 01:22:11=0.2 01:22:21=0.2 01:22:31=0.2 01:22:41=0.2 01:22:51=0.2 01:23:01=0.2 01:23:11=0.2 01:23:21=0.2 01:23:31=0.2 01:23:41=0.2 01:23:51=0.2"
+      },
+      {
+        "result_id": "r11",
+        "tool": "read_metric",
+        "arguments": {
+          "name": "outbox_messages_waiting"
+        },
+        "worked": true,
+        "text": "inventory: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=1 01:22:31=0 01:22:41=1 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=1 01:23:41=0 01:23:51=0\norders: 01:19:51=0 01:20:01=0 01:20:11=0 01:20:21=0 01:20:31=0 01:20:41=0 01:20:51=0 01:21:01=0 01:21:11=1 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=0 01:23:31=0 01:23:41=0 01:23:51=0\npayments: 01:19:51=0 01:20:01=0 01:20:11=1 01:20:21=0 01:20:31=1 01:20:41=0 01:20:51=1 01:21:01=0 01:21:11=0 01:21:21=0 01:21:31=0 01:21:41=0 01:21:51=0 01:22:01=0 01:22:11=0 01:22:21=0 01:22:31=0 01:22:41=0 01:22:51=0 01:23:01=0 01:23:11=0 01:23:21=1 01:23:31=0 01:23:41=0 01:23:51=1"
+      },
+      {
+        "result_id": "r12",
+        "tool": "search_logs",
+        "arguments": {
+          "level": "warn"
+        },
+        "worked": true,
+        "text": "01:23:51.128 orders WARN Attempt 46 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:50.125 orders WARN Attempt 45 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:49.122 orders WARN Attempt 44 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:48.119 orders WARN Attempt 43 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:47.117 orders WARN Attempt 42 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:46.114 orders WARN Attempt 41 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:45.111 orders WARN Attempt 40 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:44.107 orders WARN Attempt 39 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:43.104 orders WARN Attempt 38 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:42.101 orders WARN Attempt 37 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:41.097 orders WARN Attempt 36 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:40.094 orders WARN Attempt 35 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:39.091 orders WARN Attempt 34 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:38.088 orders WARN Attempt 33 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:37.086 orders WARN Attempt 32 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:36.082 orders WARN Attempt 31 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:35.080 orders WARN Attempt 30 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:34.076 orders WARN Attempt 29 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:33.073 orders WARN Attempt 28 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:32.071 orders WARN Attempt 27 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\n01:23:31.067 orders WARN Attempt 26 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7\nThe rest is not shown."
+      }
+    ],
+    "original_answer": {
+      "cause": "malformed-message",
+      "service": "orders",
+      "evidence": [
+        {
+          "result_id": "r12",
+          "quote": "01:23:51.128 orders WARN Attempt 46 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7",
+          "meaning": "A message could not be read."
+        },
+        {
+          "result_id": "r8",
+          "quote": "orders: 01:23:31=1 01:23:41=1 01:23:51=1",
+          "meaning": "The last values of message_errors."
+        }
+      ],
+      "fix": "skip-unreadable-message",
+      "confidence": "high",
+      "explanation": "Causes that fit: malformed-message."
+    },
+    "removed_evidence": 0,
+    "answer": {
+      "cause": "malformed-message",
+      "service": "orders",
+      "evidence": [
+        {
+          "result_id": "r12",
+          "quote": "01:23:51.128 orders WARN Attempt 46 to handle payment-approved for order 800f4b3e-8c92-4178-abcf-0a900e3cdca2 failed, will retry: Unexpected end-of-input: was expecting closing quote for a string value at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); byte offset: #UNKNOWN] (through reference c trace=a0d5461d05e6d9da47307577d3b093b7",
+          "meaning": "A message could not be read."
+        },
+        {
+          "result_id": "r8",
+          "quote": "orders: 01:23:31=1 01:23:41=1 01:23:51=1",
+          "meaning": "The last values of message_errors."
+        }
+      ],
+      "fix": "skip-unreadable-message",
+      "confidence": "high",
+      "explanation": "Causes that fit: malformed-message."
+    },
+    "outcome": "answered"
+  },
+  "started_at": "2026-12-27T01:19:04+00:00",
+  "ended_by_time_limit": false,
+  "cause_present_at_the_end": false,
+  "repaired": true,
+  "score": {
+    "agent": {
+      "cause_right": true,
+      "fix_right": true,
+      "sure_but_wrong": false,
+      "result": "answered"
+    },
+    "baseline": {
+      "cause_right": true,
+      "fix_right": true,
+      "sure_but_wrong": false,
+      "result": "answered"
+    }
+  }
+}

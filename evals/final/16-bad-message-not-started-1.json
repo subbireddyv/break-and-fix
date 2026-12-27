@@ -1,0 +1,8 @@
+{
+  "agent_version": 3,
+  "failure": "bad-message",
+  "agent_started": false,
+  "run": null,
+  "baseline": null,
+  "started_at": "2026-12-27T16:41:46+00:00"
+}
