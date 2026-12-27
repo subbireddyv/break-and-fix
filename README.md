@@ -219,6 +219,8 @@ dashboard, start a failure by hand and run the tests.
 - There are eight failures, and the page and the game use only the first three. The agent picks its answer from fixed
   lists. That is easier than finding a new problem in a real system.
 - A small program with fixed rules did better than the agent in the locked test.
+- The response time that the store measures itself often misses the pauses of a service that is short of memory. So in the
+  locked memory runs this clue came and went. The memory metrics showed the problem clearly in all three runs.
 - The agent sometimes names a problem in a store that works. The results above count these runs.
 - In a slow database it often finds the cause and suggests the wrong fix.
 - There is no login. Ports are open only to the local machine.

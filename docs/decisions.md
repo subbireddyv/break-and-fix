@@ -122,8 +122,8 @@ a question nobody thought of.
 
 This makes answers easy to compare and keeps the fixes safe. It is also easier than
 finding a cause without a list, and the published results say so. The agent also names the
-service, because "slow database queries" alone would be right for the wrong service. Both lists have entries
-that do not fit any of the current failures.
+service, because "slow database queries" alone would be right for the wrong service. The list of fixes has
+entries that repair none of the failures.
 
 ## Evidence has to be quoted
 

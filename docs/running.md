@@ -108,7 +108,7 @@ To see everything the model is told:
 docker compose exec agent investigate --instructions
 ```
 
-[evals/summary.md](../evals/summary.md) lists every saved run with the real model,
+[evals/summary.md](../evals/summary.md) lists every older run with the real model,
 including wrong ones. An answer counts as correct only when both the cause and the
 service are right. To add more runs, which takes about 6 minutes each:
 
@@ -120,7 +120,8 @@ python evals\summary.py
 ### The locked test
 
 `evals/final_test.py` tests the agent and a baseline with fixed rules on five failures that the model has never seen, and on a
-healthy store. Everything that can change a result is locked in `evals/lock.json`. The page must be closed.
+healthy store. Everything that can change a result is locked in `evals/lock.json`. All 18 runs are done, and
+[evals/final.md](../evals/final.md) shows them. These commands were used, with the page closed:
 
 ```powershell
 python evals\final_test.py verify
@@ -128,8 +129,17 @@ python evals\final_test.py run
 python evals\final_test.py report
 ```
 
-`run` stops when the requests of the day are used up. The same command goes on the next day with the first run that has no
-result. The report is `evals/final.md`.
+`run` stopped when the requests of the day were used up. The same command went on the next day with the first run that had no
+result. Now it only says that all runs are done.
+
+`verify` now refuses, for two reasons:
+
+- The `store` folder is part of the lock. After the test, the check of the memory failure in `store/e2e` was corrected,
+  because it relied on a number that often misses the pauses. The services, the failures, the fixes, the agent and the
+  baseline are still the locked ones.
+- It also compares the container images, and every new build makes new ones.
+
+The tag `locked-test-v3` has the locked version.
 
 ### What is hidden
 
