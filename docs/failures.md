@@ -10,7 +10,6 @@ explains what was really done to the store, and is shown afterwards.
 | `slow-query` | Slow database queries in `inventory` | Another job kept locking the stock table for 3 seconds at a time, so each update of the stock had to wait. |
 | `payment-errors` | `payments` fails to handle every charge | The database login of `payments` was no longer allowed to insert payments. |
 | `consumer-stopped` | `inventory` stopped reading new orders from Kafka | The Kafka reader for new orders was stopped. The rest of the service kept running. |
-
 | `pool-exhausted` | `inventory` has no free database connections | A background job ran ten long queries at once and used all database connections of `inventory`. |
 | `bad-message` | A malformed message blocks `orders` | A message from `payments` to `orders` was cut off in the middle. `orders` could not read it and tried it again and again. |
 | `payments-slow` | `payments` handles its messages slowly | The simulated card provider took 3 seconds for each charge. |
