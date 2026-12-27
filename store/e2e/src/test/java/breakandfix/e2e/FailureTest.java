@@ -58,13 +58,17 @@ class FailureTest {
     @MethodSource("failuresAndRounds")
     void failureShowsItsOwnCluesAndTheStoreRecovers(String failure, int round) throws Exception {
         List<Long> stockBefore = StoreTotals.unitsPerProduct();
+        UUID earlierOrder = orders.place(UUID.randomUUID().toString(), product.sku(), 1, "test-card").orderId();
+        Duration answerBefore = AnswerTime.typical(orders, earlierOrder);
+        assertThat(answerBefore).isLessThan(AnswerTime.SLOW);
         Controls.faults("start", failure);
         Instant started = Instant.now();
 
         await().atMost(CLUES_WITHIN).pollInterval(Duration.ofSeconds(1)).ignoreExceptions().untilAsserted(() ->
-                assertThat(Clues.since(started)).isEqualTo(Clues.OF_FAILURE.get(failure)));
+                assertThat(Clues.since(started, orders, earlierOrder)).isEqualTo(Clues.OF_FAILURE.get(failure)));
         System.out.printf("%s, round %d: clues after %d s%n",
                 failure, round, Duration.between(started, Instant.now()).toSeconds());
+        Duration answerDuring = AnswerTime.typical(orders, earlierOrder);
 
         TestTrace trace = TestTrace.create();
         UUID stuckOrder = orders.place(UUID.randomUUID().toString(), product.sku(), 1, "test-card", trace).orderId();
@@ -92,6 +96,10 @@ class FailureTest {
         });
         System.out.printf("%s, round %d: recovered after %d s%n",
                 failure, round, Duration.between(reset, Instant.now()).toSeconds());
+        Duration answerAfter = AnswerTime.typical(orders, earlierOrder);
+        System.out.printf("%s, round %d: orders answered in %d ms before, %d ms during and %d ms after the failure%n",
+                failure, round, answerBefore.toMillis(), answerDuring.toMillis(), answerAfter.toMillis());
+        assertThat(answerAfter).isLessThan(AnswerTime.SLOW);
         assertThat(StoreTotals.unitsPerProduct()).isEqualTo(stockBefore);
         assertThat(StoreTotals.ordersWithWrongPayment(started, reset)).isEmpty();
         assertThat(Controls.faults("status")).contains("\"failure\": null", "\"orders\": \"running\"");

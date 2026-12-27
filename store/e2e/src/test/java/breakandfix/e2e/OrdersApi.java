@@ -49,6 +49,12 @@ final class OrdersApi {
         return send(HttpRequest.newBuilder(URI.create(ORDERS + "/" + orderId)));
     }
 
+    /** Many of these would otherwise push the traces of real orders out of a search. */
+    Response getWithoutTrace(UUID orderId) {
+        return send(HttpRequest.newBuilder(URI.create(ORDERS + "/" + orderId))
+                .header("traceparent", TestTrace.create().notRecordedHeader()));
+    }
+
     private Response send(HttpRequest.Builder request) {
         try {
             HttpResponse<String> response = http.send(

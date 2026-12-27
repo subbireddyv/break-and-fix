@@ -52,6 +52,10 @@ record TestTrace(String traceId, String rootSpanId) {
         return "00-" + traceId + "-" + rootSpanId + "-01";
     }
 
+    String notRecordedHeader() {
+        return "00-" + traceId + "-" + rootSpanId + "-00";
+    }
+
     List<String> steps() {
         return spans().stream().map(span -> span.service() + ": " + span.name()).toList();
     }

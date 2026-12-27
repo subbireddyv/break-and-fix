@@ -6,8 +6,9 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
-/** What the monitoring data shows about the store since a given moment. Each failure has its own set of clues. */
+/** What the monitoring data and the answers of orders show since a given moment. Each failure has its own set of clues. */
 record Clues(Set<Clue> seen) {
 
     enum Clue {
@@ -38,17 +39,17 @@ record Clues(Set<Clue> seen) {
         return new Clues(EnumSet.copyOf(List.of(clues)));
     }
 
-    static Clues since(Instant start) {
+    static Clues since(Instant start, OrdersApi orders, UUID orderId) {
         Set<Clue> seen = EnumSet.noneOf(Clue.class);
         for (Clue clue : Clue.values()) {
-            if (isSeen(clue, start)) {
+            if (isSeen(clue, start, orders, orderId)) {
                 seen.add(clue);
             }
         }
         return new Clues(seen);
     }
 
-    private static boolean isSeen(Clue clue, Instant start) {
+    private static boolean isSeen(Clue clue, Instant start, OrdersApi orders, UUID orderId) {
         return switch (clue) {
             case INVENTORY_QUERIES_ARE_SLOW -> p95("jdbc_query_seconds", "inventory") > 1;
             case INVENTORY_WAITS_FOR_A_LOCK ->
@@ -76,8 +77,7 @@ record Clues(Set<Clue> seen) {
             case PAYMENTS_CHECKS_RARELY -> MonitoringApi.metric("outbox_check_interval_seconds{service='payments'}") > 10;
             case ORDERS_CLEANS_MEMORY ->
                     MonitoringApi.metric("sum(rate(jvm_gc_pause_seconds_sum{service='orders'}[20s]))") > 0.3;
-            case ORDERS_ANSWERS_SLOWLY -> p95("http_server_requests_seconds", "orders") > 0.1
-                    || p95("spring_kafka_listener_seconds", "orders") > 0.1;
+            case ORDERS_ANSWERS_SLOWLY -> AnswerTime.typical(orders, orderId).compareTo(AnswerTime.SLOW) > 0;
         };
     }
 
