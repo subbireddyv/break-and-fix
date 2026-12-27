@@ -83,6 +83,16 @@ class FinalTest(unittest.TestCase):
         self.assertIn("## Not counted", text)
         self.assertIn("finding the right fix is easier here", " ".join(text.split()))
 
+    def test_the_report_gives_the_reason_of_each_problem(self):
+        self.assertEqual(final_report.problems_of(saved_run()), [])
+        stopped = saved_run(run={"outcome": "model-failed", "requests": 3, "problem": "The model answered 503:\n busy"})
+        self.assertEqual(final_report.problems_of(stopped), ["No answer of the agent: model-failed. The model answered 503: busy"])
+        without_evidence = {**record("not-sure", "not-sure", "none", "low"), "original_answer": record()["answer"]}
+        self.assertIn("with high confidence", final_report.problems_of(saved_run(run=without_evidence))[0])
+        broken = saved_run(baseline={"problem": "no data"}, runner_problem="RuntimeError: x", ended_by_time_limit=True)
+        self.assertEqual(final_report.problems_of(broken), ["No answer of the baseline: no data",
+                                                            "The failure reached its time limit.", "Problem of the runner: RuntimeError: x"])
+
 
 if __name__ == "__main__":
     unittest.main()

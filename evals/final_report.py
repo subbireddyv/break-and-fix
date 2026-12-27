@@ -67,6 +67,36 @@ def one_row(name, one):
             run.get("requests", "-"), run.get("seconds", "-"), *described(one["baseline"])]
 
 
+def problems_of(one):
+    """Everything in a run that did not go as planned, in the order in which it happened."""
+    run, baseline = one["run"] or {}, one["baseline"] or {}
+    problem = " ".join(str(run.get("problem") or "").split())
+    found = []
+    if not one["agent_started"]:
+        found.append("The attempt ended before the agent started."
+                     + ("" if one.get("runner_problem") else " The runner was interrupted and could not save a reason."))
+    elif not run.get("answer"):
+        found.append(f"No answer of the agent: {run.get('outcome') or 'the run has no end'}. {problem}".strip())
+    elif problem:
+        found.append(f"The agent asked again after a problem with the model: {problem}")
+    original = run.get("original_answer")
+    if original and original["cause"] != run["answer"]["cause"]:
+        found.append(f"The model answered `{original['cause']}` for `{original['service']}` with {original['confidence']} "
+                     "confidence, but gave no evidence that is in the tool results. So the answer became `not-sure`.")
+    if one["agent_started"] and not baseline.get("answer"):
+        found.append(f"No answer of the baseline: {' '.join(str(baseline.get('problem', 'it did not run')).split())}")
+    if one.get("ended_by_time_limit"):
+        found.append("The failure reached its time limit.")
+    if one.get("runner_problem"):
+        found.append(f"Problem of the runner: {' '.join(one['runner_problem'].split())}")
+    return found
+
+
+def problem_section(results):
+    lines = [f"- {name.removesuffix('.json')}: {problem}" for name, one in results.items() for problem in problems_of(one)]
+    return ["", "## What did not go as planned", "", *(lines or ["Nothing."])]
+
+
 def section(title, runs):
     lines = ["", f"## {title}", ""]
     if not runs:
@@ -98,9 +128,10 @@ def render(results, checks, lock):
     lines += ["", "## Every run", "", *table(header, [one_row(name, one) for name, one in counted.items()])]
     others = {**{name: one for name, one in results.items() if not one["agent_started"]}, **checks}
     if others:
-        lines += ["", "## Not counted", "", "Attempts in which the store broke before the agent started, and the one run on an old "
+        lines += ["", "## Not counted", "", "Attempts that ended before the agent started, and the one run on an old "
                   "failure that showed whether the model accepts the locked tools.", "",
                   *table(header, [one_row(name, one) for name, one in others.items()])]
+    lines += problem_section({**results, **checks})
     return "\n".join(lines) + "\n"
 
 
