@@ -44,6 +44,7 @@ flowchart LR
 
 [docs/architecture.md](docs/architecture.md) has the details and [docs/decisions.md](docs/decisions.md) the
 reasons. [docs/failures.md](docs/failures.md) explains each failure and gives the answers.
+[docs/words.md](docs/words.md) explains the technical words in simple English.
 
 ## Results
 
