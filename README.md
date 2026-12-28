@@ -115,6 +115,8 @@ tested there, with three runs for each failure.
 with high confidence, and in 1 a wrong answer with low confidence. The other 3 count as "not sure". In 2 of these 3 the model
 did name an answer, but gave no evidence that is in the data, so the program did not accept it. High confidence alone is
 therefore no reason to approve a fix. [evals/final.md](evals/final.md) lists every run.
+[docs/lessons.md](docs/lessons.md) says what the test taught, and [docs/missed-runs.md](docs/missed-runs.md) explains
+missed runs step by step.
 
 ## Run it
 
