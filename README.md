@@ -93,6 +93,29 @@ All older runs of the agent with `gemini-3.5-flash-lite`:
 All of these are few runs. [evals/summary.md](evals/summary.md) and [evals/games.md](evals/games.md) list every older run,
 also the wrong and the stopped ones.
 
+## Questions and answers
+
+**Is it live?** The public page is not. It replays nine recorded rounds. The full version on a laptop is live: the store
+really breaks and the agent really asks the model.
+
+**Does the AI know the answer?** No. It always gets the same complaint, also when the store is healthy. It cannot reach the
+program that breaks the store. But it picks from [fixed lists](docs/decisions.md#answers-come-from-fixed-lists) of causes and
+fixes, and that is easier than finding a cause without a list.
+
+**Can the AI change the store?** No. It can only read and suggest. A fix runs in another container, after an approval. In the
+page and the game a person approves. In the recorded rounds and the locked test a script did it.
+
+**Did the AI lose against the fixed rules?** Yes. In the locked test the agent found 7 of 15 causes and the rules found all 15.
+
+**What does that mean?** For these five failures, simple rules were the better tool. It does not show that rules are always
+better: their author knew which failures were planned. It also does not show how other models would do, because only one was
+tested there, with three runs for each failure.
+
+**What happened when the AI did not find the cause?** This was so in 8 of the 15 runs. In 4 of them it gave a wrong answer
+with high confidence, and in 1 a wrong answer with low confidence. The other 3 count as "not sure". In 2 of these 3 the model
+did name an answer, but gave no evidence that is in the data, so the program did not accept it. High confidence alone is
+therefore no reason to approve a fix. [evals/final.md](evals/final.md) lists every run.
+
 ## Run it
 
 You do not need to install anything to [watch the recorded rounds](https://subbireddyv.github.io/break-and-fix/).
