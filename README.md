@@ -48,6 +48,10 @@ reasons. [docs/failures.md](docs/failures.md) explains each failure and gives th
 
 ## Results
 
+The locked test in one picture, drawn from the table in [evals/final.md](evals/final.md#five-new-failures):
+
+![Runs of the locked test with the right cause. AI agent: pool-exhausted 3 of 3, bad-message 1 of 3, payments-slow 2 of 3, wrong-setting 0 of 3, memory-pressure 1 of 3, together 7 of 15. Fixed rules: 3 of 3 for every failure, together 15 of 15.](docs/locked-test.svg)
+
 <!-- results: written by evals/public.py -->
 ### The locked test, on five new failures
 
