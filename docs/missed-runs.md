@@ -3,7 +3,56 @@
 In the [locked test](../evals/final.md) the agent did not find the cause in 8 of 15 runs. This page explains these runs one
 by one, from the saved files in `evals/final`. The names of the failures are the answers, so play first if you want to play.
 
-Explained so far: 1 of 8.
+Explained so far: 2 of 8.
+
+## Run 6: `wrong-setting`
+
+**What was broken:** `payments` looked for messages to send every 200 seconds instead of every 200 milliseconds. So orders
+were paid, but `orders` did not hear about it in time.
+
+**What the agent answered:** not sure. The model itself had named `payments-slow` in `payments`, with medium confidence, but
+the program did not accept its quote. The named cause was wrong too.
+
+**What the fixed rules answered:** `wrong-configuration` in `payments`, with the right fix `reset-service-settings`.
+
+### What the agent read
+
+It used all 12 checks that a run allows:
+
+| Check | What it showed |
+|---|---|
+| Messages waiting in the outbox | `payments`: 3, 13, 23, 33 and 43 in the last five values. The other two services: at most 1 |
+| Messages handled per second | `payments` stayed at about 1. `orders` fell from 1 to 0 |
+| Handling time of messages | `payments` never needed more than about 0.005 seconds |
+| Messages waiting in Kafka, read twice | At most 1 |
+| Failed messages, read twice | None |
+| Response time, Kafka readers, threads waiting for a connection, lock waits | Normal |
+| Log lines with errors | None |
+
+### What it did not open
+
+It never read `outbox_check_interval`, the time between two looks into the outbox. The rules read it for the same minutes:
+
+| Time (UTC) | `payments` | `orders` and `inventory` | Messages in the outbox of `payments` |
+|---|---|---|---|
+| 01:41:21 | 0.2 seconds | 0.2 seconds | 0 |
+| 01:41:31 | 200 seconds | 0.2 seconds | 3 |
+| 01:41:41 | 200 seconds | 0.2 seconds | 13 |
+| 01:42:11 | 200 seconds | 0.2 seconds | 43 |
+
+The rules report a wrong setting when one service waits more than 5 times as long as the shortest of the three.
+
+### Why it was missed
+
+- The agent found the right place, the outbox of `payments`, but not the reason. Its explanation says that `payments` is
+  "processing and sending messages slowly". The first half does not fit its own second check: the handling time was normal.
+- Two of the 12 checks asked again for the same data. One look at the interval would have fitted in their place.
+- The quote was almost right. The model copied the outbox line with 25 values and wrote 0 for two of them, at 01:39:01 and
+  01:39:21, where the data says 1. The five values that matter were correct.
+- The program accepts a quote only if every value in it is real. This was the only quote, so the answer became "not sure".
+  That did not cost a right answer. It kept a wrong cause and a wrong fix from being suggested.
+
+Source: [evals/final/06-wrong-setting.json](../evals/final/06-wrong-setting.json)
 
 ## Run 14: `memory-pressure`
 
