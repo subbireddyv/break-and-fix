@@ -3,7 +3,7 @@
 In the [locked test](../evals/final.md) the agent did not find the cause in 8 of 15 runs. This page explains these runs one
 by one, from the saved files in `evals/final`. The names of the failures are the answers, so play first if you want to play.
 
-Explained so far: 2 of 8.
+Explained so far: 3 of 8.
 
 ## Run 6: `wrong-setting`
 
@@ -53,6 +53,54 @@ The rules report a wrong setting when one service waits more than 5 times as lon
   That did not cost a right answer. It kept a wrong cause and a wrong fix from being suggested.
 
 Source: [evals/final/06-wrong-setting.json](../evals/final/06-wrong-setting.json)
+
+## Run 10: `bad-message`
+
+**What was broken:** a message from `payments` to `orders` was cut off in the middle. `orders` could not read it and tried it
+again and again, so the messages behind it had to wait.
+
+**What the agent answered:** not sure. The model itself had said that nothing is wrong (`no-problem`), with high confidence,
+but it gave no quote at all, and the program does not accept an answer without one. That answer was wrong too.
+
+**What the fixed rules answered:** `malformed-message` in `orders`, with the right fix `skip-unreadable-message`.
+
+### What the agent read
+
+It used all 12 checks that a run allows:
+
+| Check | What it showed |
+|---|---|
+| Messages waiting in Kafka, read twice | `orders`: 5, 14, 23, 32 and 41 in the last five values. The other two services: 0 |
+| Failed attempts to handle a message, per second | `orders`: 0.4504, 0.7838, 1 and 1 in the last four values. The other two services: 0 |
+| Response time | Between 0.005 and 0.007 seconds |
+| Handling time of messages | `orders` needed about 0.002 seconds at the end |
+| Database connections in use, read twice, and their limit | At most 1 of 10 |
+| Messages waiting in the outbox | At most 1 |
+| Threads waiting for a connection, lock waits, query time | Normal |
+
+### What it did not open
+
+It never opened the logs. The rules did, and the newest warning names the problem:
+
+| Time (UTC) | Service | Log line, shortened |
+|---|---|---|
+| 01:59:19.759 | `orders` | Attempt 45 to handle payment-approved [...] failed, will retry: Unexpected end-of-input |
+| 01:59:20.763 | `orders` | Attempt 46 to handle payment-approved [...] failed, will retry: Unexpected end-of-input |
+
+The rules name this cause when a service has failed attempts and also a warning about a message that it cannot read.
+
+### Why it was missed
+
+- The agent had two clear signs of a problem in its second and third check: a growing queue and failed attempts, both in
+  `orders`. Its explanation says "The store works normally and orders finish in the usual time" and mentions neither.
+- The checks that looked normal could not show this failure. The response time ends when an order is saved, before the
+  payment. The handling time was short because an attempt that fails at once is short too.
+- Two of the 12 checks asked again for the same data. One look at the logs would have fitted in their place.
+- In [run 2](../evals/final/02-bad-message.json), with the same failure, the agent saw the same two signs, then opened the
+  logs of `orders` and found the cause. In run 10 it used all its checks on metrics.
+- The program did not repair the answer, but it stopped a wrong "nothing is wrong" with high confidence.
+
+Source: [evals/final/10-bad-message.json](../evals/final/10-bad-message.json)
 
 ## Run 14: `memory-pressure`
 
