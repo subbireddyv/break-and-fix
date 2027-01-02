@@ -3,7 +3,7 @@
 In the [locked test](../evals/final.md) the agent did not find the cause in 8 of 15 runs. This page explains these runs one
 by one, from the saved files in `evals/final`. The names of the failures are the answers, so play first if you want to play.
 
-Explained so far: 3 of 8.
+Explained so far: 4 of 8.
 
 ## Run 6: `wrong-setting`
 
@@ -53,6 +53,62 @@ The rules report a wrong setting when one service waits more than 5 times as lon
   That did not cost a right answer. It kept a wrong cause and a wrong fix from being suggested.
 
 Source: [evals/final/06-wrong-setting.json](../evals/final/06-wrong-setting.json)
+
+## Run 8: `memory-pressure`
+
+**What was broken:** the same as in [run 14](#run-14-memory-pressure). Nine tenths of the heap of `orders` were filled, so the
+service stood still again and again to free memory.
+
+**What the agent answered:** not sure, with low confidence. This was the model's own answer. In runs 6 and 10 the program
+turned another answer into "not sure".
+
+**What the fixed rules answered:** `memory-pressure` in `orders`, with the right fix `restart-orders`.
+
+### What the agent read
+
+It used all 12 checks that a run allows:
+
+| Check | What it showed for `orders` |
+|---|---|
+| Response time | Below 0.016 seconds in 24 values, then 0.3087 seconds in the last one |
+| Handling time of messages | From about 0.003 to about 0.008 seconds. Still fast |
+| Messages waiting in Kafka, read twice | 0, and 1 in the last value |
+| Database connections in use, read twice, and their limit | At most 1 of 10 |
+| Messages waiting in the outbox | At most 1 |
+| Lock waits | None |
+| Failed messages | No line for `orders`. The other two services: 0 |
+| Newest log lines | Orders finished 0.6 to 0.7 seconds after they were placed |
+| Log lines with errors | None |
+
+### What it did not open
+
+It never read `memory_used` or `memory_cleaning_time`. The rules read both. The last column is what the agent saw:
+
+| Time (UTC) | Memory used by `orders` | Share of the time spent on freeing memory | Response time of `orders` |
+|---|---|---|---|
+| 01:48:20 | 34.42 MB | 0.00016 | 0.007515 seconds |
+| 01:48:30 | 145.4 MB | 0.1704 | 0.01202 seconds |
+| 01:48:40 | 145 MB | 0.466 | 0.01388 seconds |
+| 01:48:50 | 145.1 MB | 0.7471 | 0.01484 seconds |
+| 01:49:00 | 144.8 MB | 0.8787 | 0.01533 seconds |
+| 01:49:10 | 145 MB | 0.8792 | 0.3087 seconds |
+
+The memory showed the problem 40 seconds before the response time jumped. The rules call more than 5 percent of the time a
+problem, and the value was already 17 percent at 01:48:30.
+
+### Why it was missed
+
+- The agent saw the jump and quoted it correctly, but called it "a slight increase". The last value is about 20 times the
+  value before it.
+- It also called the handling time of messages in `orders` "stable". It was low, but it almost tripled in the last five values.
+- The jump was in only one of 25 values, so the sign was weaker than in [run 4](../evals/final/04-memory-pressure.json), with
+  the same failure. There the response time was above 0.3 seconds in three of the last four values. The agent read
+  `memory_used` as its tenth check and found the cause.
+- Two of the 12 checks asked again for the same data. One look at the memory would have fitted in their place.
+- "Not sure" was the honest answer for what the agent had read. It did not find the cause, but it also did not suggest a
+  wrong fix.
+
+Source: [evals/final/08-memory-pressure.json](../evals/final/08-memory-pressure.json)
 
 ## Run 10: `bad-message`
 
